@@ -27,7 +27,7 @@ A plugin is a replaceable implementation of a defined job. A strategy is the par
 | Review | Optional observation hook receives copies of observed values and chosen indices | Count actual substitutions without changing draws |
 | Reporting | `analysis` reads immutable results, `render` converts tables to an offline report, `weather` independently reads station observations | Compare to the independent Blood sum and table audit |
 
-Arrays use world × candidate × feature before aggregation. Hidden truth is never supplied as a selector argument. This is an interface boundary for trusted code, not a security boundary. The current engine assumes equal cohort sizes, fixed-length portfolios, a fixed outcome schema and a final burden column. The experiment assembler currently chooses the measured scoring strategy by policy name. General crop substitution still needs a typed trait dictionary, variable-duration calendar and budget adapter. Keep these changes tied to the next real study. Do not add a framework for every function.
+Arrays use world × candidate × feature before aggregation. Hidden truth is never supplied as a selector argument. This is an interface boundary for trusted code, not a security boundary. The current engine assumes equal cohort sizes, fixed-length portfolios, a fixed outcome schema and a final burden column. Each rule can supply a factory, a function that creates its measured scoring strategy. Names have no effect on behavior. General crop substitution still needs a typed trait dictionary, variable-duration calendar and budget adapter. Keep these changes tied to the next real study. Do not add a framework for every function.
 
 ## Duplication audit
 

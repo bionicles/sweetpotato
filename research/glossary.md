@@ -1,0 +1,67 @@
+# Term guide
+
+Here “synthetic” or “in silico” means made by computer simulation. A **digital twin** is a model repeatedly checked and updated against a particular real program. We have simulated examples and a plan to build that link. No measured crop response enters the pilot.
+
+## Plant and trial terms
+
+| Term | Meaning here |
+|---|---|
+| Sweetpotato, storage root, accession | Sweetpotato is *Ipomoea batatas*. The enlarged edible part is a storage root. An accession is an identifiable sample maintained in a collection. Germplasm is plant material retained for breeding. |
+| Trait, phenotype, genotype | A trait is an attribute of interest. Its observable expression is a phenotype. Genotype refers to inherited makeup. The same genotype can perform differently in different settings. |
+| Clone, propagation, cultivar | A clone is a vegetatively copied plant. Propagation makes more plants. A cultivar is a named cultivated variety. A clone can be evaluated without becoming a cultivar. |
+| Family, pedigree, cross, offspring | A family shares parents. A pedigree lists ancestors. A cross combines parents through reproduction. Offspring are the resulting plants. |
+| Parent value and clone value | Parent or breeding value estimates what a plant will pass on on average. Clone value includes combinations of traits retained when the whole plant is copied. |
+| Compatibility, selfing, fertility | Whether a given pair can produce offspring, whether an individual can fertilize itself, and its ability to reproduce. |
+| Chromosome, ploidy, hexaploid, diploid | Chromosomes carry inherited information. Ploidy counts sets of chromosomes. Hexaploid means six sets and diploid two. Each sweetpotato set contains 15 chromosomes. |
+| Locus, allele, marker, dosage | A locus is a position on inherited material. An allele is a variant there. A marker is a measurable inherited feature. Dosage counts copies of a particular allele, from zero to six here. |
+| Gamete, segregation, inheritance | A gamete contributes half the chromosome sets. Segregation is how copies separate when gametes form. Inheritance describes transmission to offspring. |
+| Linkage, recombination, phasing | Nearby variants tend to travel together. Recombination reshuffles sections of chromosomes. Phasing finds which variants reside on the same copy. |
+| Pairing and double reduction | Copies may associate in pairs or larger groups before separation. Double reduction occurs when copies derived from one parental chromosome segment enter the same gamete. The pilot omits this. |
+| Additive, dominance, interaction | Additive effects sum. Dominance changes the effect of replacing a copy depending on other copies at that position. An interaction means the effect of one factor depends on another. |
+| Diversity, relatedness, inbreeding | Diversity is inherited variation. Relatedness measures ancestry in common. Inbreeding brings together copies from shared ancestors. The pilot's diversity measure averages the chance two independent allele draws differ. |
+| Selection, generation, cycle, cohort | Selection chooses entries. A generation is a parent-to-offspring step. A cycle here scores one cohort, meaning a group considered together. There are 24 evaluations and 23 offspring transitions. |
+| Trial, plot, block, replicate, check | A trial compares plants. A plot is a field unit. Blocks group similar plots. Replicates repeat a treatment in distinct units. A check is a known comparison variety. |
+| Yield, dry matter, stress | Yield is harvest per area. Dry matter is what remains after removing water. A stress is a condition such as drought that may reduce performance. |
+| Assay, batch, proxy, screen, cutoff | An assay is a measurement. A batch is a set measured together. A proxy is a stand-in. A screen uses a rule to pass or reject. A cutoff is its boundary. Latent means hidden from the observer. |
+| Curing, postharvest, salinity | Curing allows wounds to heal after harvest. Postharvest covers handling and storage. Salinity describes salt content. |
+| Pest, pathogen, nematode, wireworm | A pest causes harm. A pathogen causes disease. Nematodes are roundworms, some of which damage roots. Wireworms are beetle larvae that can injure roots. |
+| Resistance, tolerance, exposure | Resistance reduces injury at comparable pressure. Tolerance preserves performance despite injury. Exposure is the pressure actually experienced. |
+
+## Decisions and statistics
+
+| Term | Meaning here |
+|---|---|
+| Policy, heuristic, strategy, portfolio | A policy is a decision rule. A heuristic is a practical shortcut without guaranteed optimality. A strategy implements a rule. The portfolio is the group chosen together. An arm is one approach in a comparison. |
+| Utility, scalar, weight, index | Utility assigns value to an outcome. A scalar is one number. An index is a combined score in which weights express the importance of each benefit. |
+| Elite, truncation, uniform sampling | Elite or truncation selection takes the top fixed number by score. Uniform sampling gives each eligible entry the same chance. Random search can instead mean randomly trying different settings for a rule. |
+| Pareto front, domination, backfill | One entry dominates another if it is at least as good on every benefit and better on one. The first front contains all undominated entries. Backfill fills remaining places after priorities are met. |
+| Mixture, exploration, contribution | A mixture combines rules. Exploration reserves some capacity for uncertain alternatives. A parent's contribution is its share of the next generation's ancestry. |
+| World, scenario, paired, stream | A world is one randomly generated case. A scenario changes conditions for that case. Pairing compares two rules within the same case. A stream is a reproducible sequence of random numbers, initialized by a seed. |
+| Development, validation, holdout, leakage | Development data help choose settings. A holdout is kept separate to test the chosen method in validation. Leakage means information reached the decision before it should have. |
+| Baseline, benchmark, state of the art | A baseline is a comparison method. A benchmark is a defined test. State of the art (SOTA) means the strongest relevant current methods, which must be identified and tested fairly. |
+| Mean, median, quantile, tail | Mean is the arithmetic average. Median divides ordered values in half. A quantile marks a specified fraction of ordered results. Tails are the extremes of the distribution. |
+| Variance, standard deviation, correlation, covariance | Variance is average squared spread around the mean. Standard deviation is its square root. Covariance describes how variables move together. Correlation scales this to between −1 and 1. |
+| Normal distribution, Φ, standardization | The normal distribution is bell-shaped. Φ gives the fraction below a specified value in a normal distribution centered on zero with unit standard deviation. Standardization centers a variable and scales its spread. |
+| Monte Carlo, confidence interval, paired t interval | Monte Carlo estimates an average using random simulations. In repeated comparable studies, a valid 95% interval covers the target about 95% of the time. The paired t method uses the spread of within-world differences and adjusts for estimating that spread. |
+| Interaction, sensitivity, leave-one-out | Interaction measures how an effect changes with another factor. Sensitivity tests what happens under other assumptions. Leave-one-out removes one world at a time and recalculates the estimate. |
+| Calibration, coverage, Brier loss | Calibration compares forecast probabilities with observed frequencies. Coverage counts how often intervals contain actual outcomes. Brier loss averages squared differences between a probability and a zero-or-one event. |
+| Prior, posterior, Bayesian, variational inference | A prior describes initial uncertainty. Bayesian updating combines it with information in observations to give a posterior. Variational inference fits a simpler approximation to that updated distribution. |
+| Causal effect, confounding, randomization | A causal effect is the change that intervening would produce. Confounding occurs when a shared cause affects both the decision and outcome. Randomization assigns strategies by chance to reduce systematic differences. |
+| Regret, value of information, counterfactual | Regret is loss relative to a better decision. Value of information is expected loss avoided by learning more. A counterfactual is what would have happened under a different action. |
+| Anytime validity, α, multiple testing | A guarantee valid across repeated looks. Alpha (α) is the allowed chance of a false positive under specified assumptions. Testing many claims can raise that chance unless the allowance is managed across claims. |
+| Genomic prediction, mixed model, simulation | Genomic prediction estimates performance from inherited markers. A mixed model estimates shared patterns and differences among groups. Simulation generates possible outcomes using stated rules. |
+
+## Reproduction and software
+
+| Term | Meaning here |
+|---|---|
+| Autoresearch, optimization, grid | Repeatedly propose changes, measure them and keep or reject them. Optimization seeks the best settings under constraints. A grid is a finite list of settings to try. |
+| Representation, evaluation, algorithm | Representation encodes information. Evaluation measures results. An algorithm is a sequence of computational steps. |
+| Plugin, interface, adapter, registry | A replaceable component, its agreed inputs and outputs, a translator between formats, and a list of available choices. |
+| DRY, ADR | “Do not repeat yourself” means one authoritative source per rule. An architecture decision record explains a design choice and when to reconsider it. |
+| Repository, branch, commit, tag, revision | A repository stores project history. A branch is a line of work. A commit saves a version. A tag names one revision, such as v0.1.0. GitHub Pages publishes the web version. |
+| Checksum, SHA-256, byte | A checksum is a compact identifier calculated from file contents. SHA-256 is the standard algorithm used here. A byte is a unit of digital data. Matching files byte for byte means exactly the same contents. |
+| CSV, JSON, NPY, HTML, PDF | A table of comma-separated values, structured text data, a NumPy numerical array, a web page and a printable document, respectively. A tensor here is an array indexed on several axes. |
+| Python, NumPy, SciPy, Blood | Python is the primary programming language. NumPy handles numerical arrays and SciPy statistical functions. Blood is an experimental language used for a separate arithmetic check. |
+| Compiler, LLVM IR, GCC, fixed point | A compiler translates programs into executable instructions. LLVM is a compiler toolkit and IR is its intermediate representation. GCC is the GNU compiler collection used to link the executable. Fixed point stores decimals as scaled integers. |
+| PCG64, BLAS, CPU | PCG64 is the numerical random-sequence generator. BLAS is a collection of basic linear algebra operations. CPU means the computer's main processor. A thread is one sequence of work on a processor. |

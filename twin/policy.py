@@ -22,6 +22,7 @@ class Select:
     name: str
     reserve: int
     rank: object
+    profile_factory: object = None
 
     def __call__(self, x, scores, eligible, lottery, k):
         if not 0 <= self.reserve <= k:
@@ -43,8 +44,11 @@ def pareto_rank(x, scores, pool, lottery):
     return scores + 2*front(x, pool)
 
 
+ELITE = Select("elite", 0, None)
+
+
 def policies(k):
-    controls = [Select("random", k, lottery_rank), Select("elite", 0, None),
+    controls = [Select("random", k, lottery_rank), ELITE,
                 Select("front", k, pareto_rank)]
     grid = [Select(f"{label}-{n}", n, rank) for label, rank in
             [("lottery", lottery_rank), ("pareto", pareto_rank)] for n in (1, 2, 4) if n < k]

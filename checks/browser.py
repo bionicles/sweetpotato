@@ -24,6 +24,7 @@ with sync_playwright() as pw:
                 assert 'NaN' not in page.locator('#trajectory').inner_html()
         page.locator('#pos').fill('13')
         assert page.inner_text('#cycle') == '13'
+        page.mouse.move(0, 0)
         page.locator('#year').fill('2025')
         page.locator('#month').fill('9')
         assert '24.9 mm' in page.inner_text('#climate')

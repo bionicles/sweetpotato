@@ -7,8 +7,7 @@ import sys
 import numpy as np
 from scipy.stats import t
 
-from .study import OUT, DESIGN, CELLS, STUDIES, run, write
-from .discount import measured_profile
+from .study import OUT, DESIGN, CELLS, STUDIES, SPLITS, run, write, measured_profile
 from .weather import climate
 
 
@@ -35,7 +34,7 @@ def load(out, phase):
 
 def overlap(out, name):
     meta, data = load(out, 'development')
-    factory = next(f for f, offset in STUDIES.values() if offset+1 == meta['split'])
+    factory = next(f for f, offset in STUDIES.values() if offset+SPLITS['development'][0] == meta['split'])
     controls, grid = factory(DESIGN.parents)
     base = next(p for p in controls if p.name == 'elite')
     mix = next(p for p in grid if p.name == name)
@@ -94,15 +93,15 @@ def summarize(out=OUT):
     if wx:
         export(wx, out/'climate.csv')
     q = (data['active']-data['exceed'])[..., -1].mean(2)
-    m = v.mean(2)/q
+    m = np.divide(v.mean(2), q, out=np.zeros_like(q), where=q > 0)
     excess = data['exceed'][a]-data['exceed'][b]
     cells = []
     for j, cell in enumerate(scenarios):
         def decompose(x, y):
             return (x[a, j]-x[b, j])*(y[a, j]+y[b, j])/2
         cells.append(dict(cell=cell, **interval(delta[j]), terminal=excess[j, :, -1].mean(),
-                          cumulative=excess[j].mean(), clear_share=decompose(q, m),
-                          clear_benefit=decompose(m, q)))
+                          cumulative=excess[j].mean(), clear_share=decompose(q, m) if min(q[a,j], q[b,j]) else None,
+                          clear_benefit=decompose(m, q) if min(q[a,j], q[b,j]) else None))
     primary = interval(d)
     result = dict(**meta, **lock, primary=primary, cells=cells, min_active=min(r['active_worlds'] for r in metrics),
                   advance=bool(primary['low'] > .01 and max(c['terminal'] for c in cells) <= .005),

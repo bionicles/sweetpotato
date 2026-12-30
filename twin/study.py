@@ -1,4 +1,4 @@
-"""SP-01 composition root. Run developmental search and validation separately."""
+"""Shared composition root. Run developmental search and validation separately."""
 import argparse
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict
@@ -6,9 +6,9 @@ from pathlib import Path
 import json
 import numpy as np
 
-from .model import Assay, Design, Dosage, Scenario
+from .model import Assay, Design, Dosage, Scenario, Profile
 from .policy import policies
-from .discount import discount_grid, measured_profile
+from .discount import discount_grid
 from .engine import simulate, METRICS
 
 DESIGN = Design()
@@ -18,9 +18,14 @@ OUT = Path('reports')
 STUDIES = {'SP01': (policies, 0), 'SP02': (discount_grid, 2)}
 
 
+def measured_profile(policy, scenario):
+    return policy.profile_factory(scenario.noise) if policy.profile_factory else Profile()
+
+
 def run(task, observer=None):
     policy, scenario, split, n = task
-    return simulate(DESIGN, scenario, policy, n, split, crop=Dosage(), assay=Assay(), profile=measured_profile(policy, scenario), observer=observer)
+    return simulate(DESIGN, scenario, policy, n, split, crop=Dosage(), assay=Assay(),
+                    profile=measured_profile(policy, scenario), observer=observer)
 
 
 def write(path, obj):

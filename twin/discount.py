@@ -1,7 +1,8 @@
 """SP-02 extends the composition root without changing the simulator."""
+from functools import partial
 from scipy.special import ndtr
 from .model import Profile
-from .policy import Select
+from .policy import ELITE, Select
 
 
 class Discount(Profile):
@@ -15,11 +16,6 @@ class Discount(Profile):
 
 
 def discount_grid(k):
-    return [Select('elite', 0, None)], [
-        Select(f'discount-{power}', 0, None) for power in (.25, .5, 1, 2)]
-
-
-def measured_profile(policy, scenario):
-    if policy.name.startswith('discount-'):
-        return Discount(float(policy.name.split('-')[1]), scenario.noise)
-    return Profile()
+    return [ELITE], [
+        Select(f'discount-{power}', 0, None, partial(Discount, power))
+        for power in (.25, .5, 1, 2)]

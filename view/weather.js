@@ -34,7 +34,7 @@ function terrain(){
  $('marker').innerHTML=line(u,v,u,v-21,'white',2)+dot(u,v-21,'#ed7449',5);
  }
  const pick=e=>{let g=e.target.closest('[data-id]');if(g)focus(+g.dataset.id)};
- $('terrain').onpointerover=pick;$('terrain').onclick=pick;
+ $('terrain').onpointermove=pick;$('terrain').onclick=pick;
  $('year').oninput=$('month').oninput=()=>focus((+$('year').value-1991)*5+(+$('month').value-5));
  $('year').oninput()
 }
