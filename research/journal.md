@@ -8,3 +8,6 @@ SP-01 locks sample counts, objective and decision before development. Using NumP
 
 ### 03 · SP-01 validation and review
 Validation split 2 gave +0.001059 [−0.005079, +0.007197]. No advancement. No retirements. Fresh adversarial review prompted a same-pool substitution audit, accounting decomposition, both exceedance windows and a leave-one-world-out check. These are post hoc. The protocol did not explicitly choose the window for exceedance. Both windows pass, neither changes the decision. Terminal is reported first. The review exposed an important design lesson. Counting nominal explorer slots overstated intervention intensity. The next experiment changes ranking near the screen, without granting latent information. See SP02.md for the new lock.
+
+### 04 · SP-02 development
+Split 3 selected λ = 0.25, development value 0.958108 versus 0.932267. Small differences across positive exponents do not establish an optimum. Fix this choice before the new holdout. No SP-01 outcome was used as an observation in SP-02.

@@ -14,7 +14,7 @@ def simulate(d, s, policy, worlds, split, *, crop, assay, profile):
         observed = assay.observe(truth, s, split, cycle)
         brier, frequency = assay.score(truth, observed, s, d, split, cycle)
         weights = profile.weights(s, d, cycle)
-        x, scores, passed = profile.evaluate(observed, weights, d.cutoff)
+        x, scores, passed = profile.measured(observed, weights, d.cutoff)
         assayed = alive.copy()
         alive = alive & (passed.sum(1) >= d.parents)
         # Inactive rows carry dummy indices only. Keep array sizes and streams paired.

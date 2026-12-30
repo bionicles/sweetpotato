@@ -99,6 +99,9 @@ class Profile:
             return np.array([.2, .2, .6])
         return np.array([.5, .3, .2])
 
+    def measured(self, values, weights, cutoff):
+        return self.evaluate(values, weights, cutoff)
+
     def evaluate(self, values, weights, cutoff):
         benefits = (1 + np.tanh(values[..., :-1]/2))/2
         return benefits, benefits @ weights, values[..., -1] <= cutoff

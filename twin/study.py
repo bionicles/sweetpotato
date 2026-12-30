@@ -6,29 +6,33 @@ from pathlib import Path
 import json
 import numpy as np
 
-from .model import Assay, Design, Dosage, Profile, Scenario
+from .model import Assay, Design, Dosage, Scenario
 from .policy import policies
+from .discount import discount_grid, measured_profile
 from .engine import simulate, METRICS
 
 DESIGN = Design()
 CELLS = [Scenario(noise, shift) for shift in (False, True) for noise in (.45, 1.10)]
 SPLITS = {"development": (1, 48), "validation": (2, 192)}
 OUT = Path('reports')
+STUDIES = {'SP01': (policies, 0), 'SP02': (discount_grid, 2)}
 
 
 def run(task):
     policy, scenario, split, n = task
-    return simulate(DESIGN, scenario, policy, n, split, crop=Dosage(), assay=Assay(), profile=Profile())
+    return simulate(DESIGN, scenario, policy, n, split, crop=Dosage(), assay=Assay(), profile=measured_profile(policy, scenario))
 
 
 def write(path, obj):
     path.write_text(json.dumps(obj, indent=2, allow_nan=False)+'\n')
 
 
-def study(phase, out=OUT, workers=4):
+def study(phase, out=OUT, workers=4, study_id='SP01'):
     out.mkdir(exist_ok=True, parents=True)
     split, n = SPLITS[phase]
-    controls, grid = policies(DESIGN.parents)
+    factory, offset = STUDIES[study_id]
+    split += offset
+    controls, grid = factory(DESIGN.parents)
     lock = out/'choice.json'
     if phase == "validation":
         chosen = json.loads(lock.read_text())['chosen']
@@ -53,5 +57,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('phase', choices=SPLITS)
     parser.add_argument('--out', type=Path, default=OUT)
+    parser.add_argument('--study', choices=STUDIES, default='SP01')
     args = parser.parse_args()
-    study(args.phase, args.out)
+    study(args.phase, args.out, study_id=args.study)

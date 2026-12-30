@@ -2,12 +2,15 @@
 import csv
 import json
 from pathlib import Path
+import sys
 
 import numpy as np
 from scipy.stats import t
 
-from .study import OUT, DESIGN, CELLS, SPLITS, run, write
-from .policy import policies
+from .study import OUT, DESIGN, CELLS, STUDIES, run, write
+from .discount import measured_profile
+from .model import Assay, Dosage
+from .engine import simulate
 from .weather import climate
 
 
@@ -33,22 +36,33 @@ def load(out, phase):
 
 
 def overlap(out, name):
-    controls, grid = policies(DESIGN.parents)
+    meta, data = load(out, 'development')
+    factory = next(f for f, offset in STUDIES.values() if offset+1 == meta['split'])
+    controls, grid = factory(DESIGN.parents)
     base = next(p for p in controls if p.name == 'elite')
     mix = next(p for p in grid if p.name == name)
-    split, n = SPLITS['development']
-    meta, data = load(out, 'development')
+    split, n = meta['split'], meta['worlds']
     counts = []
     for j, scenario in enumerate(CELLS):
         swaps = []
 
+        # SP-02 uses different scores, so record the original for the same-pool control.
+        profile = measured_profile(mix, scenario)
+        original = profile.measured
+        baseline = measured_profile(base, scenario)
+        def measure(*args):
+            nonlocal_scores[:] = [baseline.measured(*args)[1]]
+            return original(*args)
+        nonlocal_scores = []
+        profile.measured = measure
+
         def paired(*args):
             chosen = mix(*args)
-            same = (chosen[:, :, None] == base(*args)[:, None, :]).any(2)
+            same = (chosen[:, :, None] == base(args[0], nonlocal_scores[0], *args[2:])[:, None, :]).any(2)
             swaps.append((~same).sum(1))
             return chosen
 
-        replay = run((paired, scenario, split, n))
+        replay = simulate(DESIGN, scenario, paired, n, split, crop=Dosage(), assay=Assay(), profile=profile)
         idx = meta['arms'].index(name)
         if not np.array_equal(replay[..., 0], data['value'][idx, j]):
             raise ValueError("overlap replay drift")
@@ -86,8 +100,9 @@ def summarize(out=OUT):
     export(metrics, out/'trajectories.csv')
     export([dict(world=i, **{s: delta[j, i] for j, s in enumerate(scenarios)}, paired=x)
             for i, x in enumerate(d)], out/'paired.csv')
-    wx = climate()
-    export(wx, out/'climate.csv')
+    wx = climate() if meta['split'] == 2 else []
+    if wx:
+        export(wx, out/'climate.csv')
     q = (data['active']-data['exceed'])[..., -1].mean(2)
     m = v.mean(2)/q
     excess = data['exceed'][a]-data['exceed'][b]
@@ -109,4 +124,4 @@ def summarize(out=OUT):
 
 
 if __name__ == '__main__':
-    summarize(Path(__import__('sys').argv[1]) if len(__import__('sys').argv) > 1 else OUT)
+    summarize(Path(sys.argv[1]) if len(sys.argv) > 1 else OUT)
