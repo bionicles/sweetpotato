@@ -1,0 +1,33 @@
+{
+  "design": {
+    "cycles": 24,
+    "candidates": 48,
+    "parents": 8,
+    "loci": 30,
+    "ploidy": 6,
+    "cutoff": 1.5
+  },
+  "arms": [
+    "random",
+    "elite",
+    "front",
+    "pareto-4"
+  ],
+  "scenarios": [
+    "stable-0.45",
+    "stable-1.10",
+    "shift-0.45",
+    "shift-1.10"
+  ],
+  "metrics": [
+    "value",
+    "diversity",
+    "exceed",
+    "active",
+    "brier",
+    "frequency",
+    "assayed"
+  ],
+  "split": 2,
+  "worlds": 192
+}
