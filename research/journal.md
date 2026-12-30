@@ -11,3 +11,9 @@ Validation split 2 gave +0.001059 [−0.005079, +0.007197]. No advancement. No r
 
 ### 04 · SP-02 development
 Split 3 selected λ = 0.25, development value 0.958108 versus 0.932267. Small differences across positive exponents do not establish an optimum. Fix this choice before the new holdout. No SP-01 outcome was used as an observation in SP-02.
+
+### 05 · SP-02 validation
+Split 4 gave +0.014005 [0.008312, 0.019697]. Positive average with insufficient evidence of the required magnitude. The discount reduces true synthetic exceedances at a cost to average benefit among clear slots in all cells. Mechanism decomposition is arithmetic, not a mediated causal effect. Compare rare-event tails with repeated measurements next. An unplanned rerun on these splits may test software equivalence only.
+
+### 06 · Verification notes
+Used the pinned Blood seed with its matching archive. Direct linking initially produced a duplicate runtime symbol. Followed the upstream linker's muldefs setting after emitting LLVM IR and compiling with LLVM 19. Both independent integer reductions matched. Replaced an exploratory profile wrapper with a read-only-by-copy observation hook. Replay checks guard against numerical drift. No external lab records or private breeding data were used.

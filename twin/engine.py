@@ -5,7 +5,7 @@ from .model import gather, stream
 METRICS = ('value', 'diversity', 'exceed', 'active', 'brier', 'frequency', 'assayed')
 
 
-def simulate(d, s, policy, worlds, split, *, crop, assay, profile):
+def simulate(d, s, policy, worlds, split, *, crop, assay, profile, observer=None):
     g, state = crop.start(d, worlds, split)
     alive = np.ones(worlds, dtype=bool)
     history = []
@@ -24,6 +24,8 @@ def simulate(d, s, policy, worlds, split, *, crop, assay, profile):
                 or (np.diff(np.sort(idx, axis=1), axis=1) == 0).any()
                 or (~gather(passed, idx) & alive[:, None]).any()):
             raise ValueError("invalid selection")
+        if observer is not None:
+            observer(observed.copy(), weights.copy(), idx.copy(), cycle)
         _, value, clear = profile.evaluate(gather(truth, idx), weights, d.cutoff)
         history.append(np.stack([(value*clear).mean(1)*alive, crop.diversity(g, d)*assayed,
                                  (~clear).mean(1)*alive, alive, brier*assayed,

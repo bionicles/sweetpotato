@@ -9,8 +9,6 @@ from scipy.stats import t
 
 from .study import OUT, DESIGN, CELLS, STUDIES, run, write
 from .discount import measured_profile
-from .model import Assay, Dosage
-from .engine import simulate
 from .weather import climate
 
 
@@ -46,23 +44,15 @@ def overlap(out, name):
     for j, scenario in enumerate(CELLS):
         swaps = []
 
-        # SP-02 uses different scores, so record the original for the same-pool control.
-        profile = measured_profile(mix, scenario)
-        original = profile.measured
         baseline = measured_profile(base, scenario)
-        def measure(*args):
-            nonlocal_scores[:] = [baseline.measured(*args)[1]]
-            return original(*args)
-        nonlocal_scores = []
-        profile.measured = measure
 
-        def paired(*args):
-            chosen = mix(*args)
-            same = (chosen[:, :, None] == base(args[0], nonlocal_scores[0], *args[2:])[:, None, :]).any(2)
+        def compare(observed, weights, chosen, cycle):
+            args = baseline.measured(observed, weights, DESIGN.cutoff)
+            elite = base(*args, None, DESIGN.parents)
+            same = (chosen[:, :, None] == elite[:, None, :]).any(2)
             swaps.append((~same).sum(1))
-            return chosen
 
-        replay = simulate(DESIGN, scenario, paired, n, split, crop=Dosage(), assay=Assay(), profile=profile)
+        replay = run((mix, scenario, split, n), observer=compare)
         idx = meta['arms'].index(name)
         if not np.array_equal(replay[..., 0], data['value'][idx, j]):
             raise ValueError("overlap replay drift")

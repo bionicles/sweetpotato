@@ -18,9 +18,9 @@ OUT = Path('reports')
 STUDIES = {'SP01': (policies, 0), 'SP02': (discount_grid, 2)}
 
 
-def run(task):
+def run(task, observer=None):
     policy, scenario, split, n = task
-    return simulate(DESIGN, scenario, policy, n, split, crop=Dosage(), assay=Assay(), profile=measured_profile(policy, scenario))
+    return simulate(DESIGN, scenario, policy, n, split, crop=Dosage(), assay=Assay(), profile=measured_profile(policy, scenario), observer=observer)
 
 
 def write(path, obj):
@@ -31,6 +31,10 @@ def study(phase, out=OUT, workers=4, study_id='SP01'):
     out.mkdir(exist_ok=True, parents=True)
     split, n = SPLITS[phase]
     factory, offset = STUDIES[study_id]
+    if (out/'development.json').exists():
+        current = json.loads((out/'development.json').read_text())
+        if current['split'] != SPLITS['development'][0]+offset:
+            raise ValueError('different study in this directory')
     split += offset
     controls, grid = factory(DESIGN.parents)
     lock = out/'choice.json'

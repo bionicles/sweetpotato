@@ -1,0 +1,128 @@
+{
+  "design": {
+    "cycles": 24,
+    "candidates": 48,
+    "parents": 8,
+    "loci": 30,
+    "ploidy": 6,
+    "cutoff": 1.5
+  },
+  "arms": [
+    "elite",
+    "discount-0.25"
+  ],
+  "scenarios": [
+    "stable-0.45",
+    "stable-1.10",
+    "shift-0.45",
+    "shift-1.10"
+  ],
+  "metrics": [
+    "value",
+    "diversity",
+    "exceed",
+    "active",
+    "brier",
+    "frequency",
+    "assayed"
+  ],
+  "split": 4,
+  "worlds": 192,
+  "chosen": "discount-0.25",
+  "terminal": {
+    "elite": 0.9322671959784209,
+    "discount-0.25": 0.9581080884579579,
+    "discount-0.5": 0.9576035490970517,
+    "discount-1": 0.9558861516872369,
+    "discount-2": 0.9550926212477107
+  },
+  "primary": {
+    "mean": 0.0140048307440833,
+    "low": 0.00831223715030437,
+    "high": 0.01969742433786223
+  },
+  "cells": [
+    {
+      "cell": "stable-0.45",
+      "mean": 0.02620855966785295,
+      "low": 0.014224051700266626,
+      "high": 0.038193067635439275,
+      "terminal": -0.027994791666666668,
+      "cumulative": -0.020182291666666668,
+      "clear_share": 0.0273288287790932,
+      "clear_benefit": -0.001120269111240167
+    },
+    {
+      "cell": "stable-1.10",
+      "mean": 0.002756944412368343,
+      "low": -0.005635575710779205,
+      "high": 0.011149464535515892,
+      "terminal": -0.01171875,
+      "cumulative": -0.015950520833333332,
+      "clear_share": 0.011068518053469808,
+      "clear_benefit": -0.008311573641101539
+    },
+    {
+      "cell": "shift-0.45",
+      "mean": 0.025379500933951967,
+      "low": 0.01611797835313758,
+      "high": 0.034641023514766354,
+      "terminal": -0.026692708333333332,
+      "cumulative": -0.018608940972222224,
+      "clear_share": 0.026039640790581943,
+      "clear_benefit": -0.0006601398566301404
+    },
+    {
+      "cell": "shift-1.10",
+      "mean": 0.0016743179621599394,
+      "low": -0.004194016338501913,
+      "high": 0.007542652262821792,
+      "terminal": -0.009114583333333334,
+      "cumulative": -0.012451171875,
+      "clear_share": 0.008578663365083974,
+      "clear_benefit": -0.006904345402923949
+    }
+  ],
+  "min_active": 192,
+  "advance": false,
+  "quantiles": [
+    -0.017989033363085865,
+    0.00023555651189860471,
+    0.07781165723835728
+  ],
+  "loo": [
+    0.012500013812625804,
+    0.014289128090397202
+  ],
+  "interaction": {
+    "mean": -0.00025356771630741644,
+    "low": -0.014789594165935496,
+    "high": 0.014282458733320664
+  },
+  "overlap": [
+    {
+      "cell": "stable-0.45",
+      "cohorts": 1152,
+      "identical": 441,
+      "substitutions": 1372
+    },
+    {
+      "cell": "stable-1.10",
+      "cohorts": 1152,
+      "identical": 270,
+      "substitutions": 1593
+    },
+    {
+      "cell": "shift-0.45",
+      "cohorts": 1152,
+      "identical": 484,
+      "substitutions": 1232
+    },
+    {
+      "cell": "shift-1.10",
+      "cohorts": 1152,
+      "identical": 317,
+      "substitutions": 1452
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+// Independent integer reduction over paired terminal values flattened world-major.
+// Input units are millionths. Four cells per world. Generated literals only.
+fn main() {
+    let control = [CONTROL_VALUES];
+    let policy = [POLICY_VALUES];
+    let mut total: i32 = 0;
+    let mut wins: i32 = 0;
+    let mut losses: i32 = 0;
+    let mut i: i32 = 0;
+    while i < CELL_COUNT {
+        let mut paired: i32 = 0;
+        let mut j: i32 = 0;
+        while j < 4 {
+            paired = paired + (policy[i + j] - control[i + j]);
+            j = j + 1;
+        }
+        total = total + paired;
+        if paired > 0 { wins = wins + 1; }
+        if paired < 0 { losses = losses + 1; }
+        i = i + 4;
+    }
+    println_int(total);
+    println_int(wins);
+    println_int(losses);
+}
