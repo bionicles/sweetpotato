@@ -1,0 +1,31 @@
+"""Offline report adapter. No live data requests or recomputation of estimands."""
+import csv
+import json
+from pathlib import Path
+from .study import OUT
+
+
+def rows(path):
+    with path.open() as f:
+        return list(csv.DictReader(f))
+
+
+def render(out=OUT):
+    studies = []
+    for root in (out, out/'SP02'):
+        info = json.loads((root/'summary.json').read_text())
+        info['series'] = rows(root/'trajectories.csv')
+        studies.append(info)
+    data = json.dumps([studies, rows(out/'climate.csv')], separators=(',', ':'))
+    template = Path('view/index.html').read_text().replace('<!--CLIMATE-->',
+        '<script>'+Path('view/weather.js').read_text()+'</script>')
+    version = Path('VERSION').read_text().strip()
+    template = template.replace('@REPO@', 'https://github.com/bionicles/sweetpotato/blob/v@VERSION@')
+    template = template.replace('@VERSION@', version)
+    docs = out.parent/'docs'
+    docs.mkdir(exist_ok=True)
+    (docs/'index.html').write_text(template.replace('/*ATLAS*/', data.replace('<', r'\u003c')))
+
+
+if __name__ == '__main__':
+    render()
