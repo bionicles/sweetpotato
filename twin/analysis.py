@@ -64,7 +64,7 @@ def overlap(out, name):
 def summarize(out=OUT):
     meta, data = load(out, 'validation')
     lock = json.loads((out/'choice.json').read_text())
-    k = meta['design']['parents']
+    metrics = trajectories(out, meta, data)
     arms = meta['arms']
     v = data['value'][..., -1]
     a, b = arms.index(lock['chosen']), arms.index('elite')
@@ -72,21 +72,6 @@ def summarize(out=OUT):
     d = delta.mean(0)
     loo = (d.sum()-d)/(len(d)-1)
     scenarios = meta['scenarios']
-    metrics = []
-    for i, arm in enumerate(arms):
-        for j, cell in enumerate(scenarios):
-            for z in range(meta['design']['cycles']):
-                series = {key: arr[i, j, :, z] for key, arr in data.items()}
-                row = dict(policy=arm, scenario=cell, cycle=z+1)
-                row.update({key: x.mean() for key, x in series.items()})
-                for key in ('brier', 'frequency'):
-                    row[key] = row[key]/row['assayed'] if row['assayed'] else None
-                row['active_worlds'] = int(series['active'].sum())
-                row['slots'] = row['active_worlds']*k
-                row['above'] = int(round(series['exceed'].sum()*k))
-                row['q10'], row['q90'] = np.quantile(series['value'], [.1, .9])
-                metrics.append(row)
-    export(metrics, out/'trajectories.csv')
     export([dict(world=i, **{s: delta[j, i] for j, s in enumerate(scenarios)}, paired=x)
             for i, x in enumerate(d)], out/'paired.csv')
     wx = climate() if meta['split'] == 2 else []
@@ -110,6 +95,28 @@ def summarize(out=OUT):
                   overlap=overlap(out, lock['chosen']))
     write(out/'summary.json', result)
     return result, metrics, wx
+
+
+def trajectories(out, meta, data):
+    k = meta['design']['parents']
+    arms = meta['arms']
+    scenarios = meta['scenarios']
+    metrics = []
+    for i, arm in enumerate(arms):
+        for j, cell in enumerate(scenarios):
+            for z in range(meta['design']['cycles']):
+                series = {key: arr[i, j, :, z] for key, arr in data.items()}
+                row = dict(policy=arm, scenario=cell, cycle=z+1)
+                row.update({key: x.mean() for key, x in series.items()})
+                for key in ('brier', 'frequency'):
+                    row[key] = row[key]/row['assayed'] if row['assayed'] else None
+                row['active_worlds'] = int(series['active'].sum())
+                row['slots'] = row['active_worlds']*k
+                row['above'] = int(round(series['exceed'].sum()*k))
+                row['q10'], row['q90'] = np.quantile(series['value'], [.1, .9])
+                metrics.append(row)
+    export(metrics, out/'trajectories.csv')
+    return metrics
 
 
 if __name__ == '__main__':

@@ -33,6 +33,11 @@ Here “synthetic” or “in silico” means made by computer simulation. A **d
 |---|---|
 | Policy, heuristic, strategy, portfolio | A policy is a decision rule. A heuristic is a practical shortcut without guaranteed optimality. A strategy implements a rule. The portfolio is the group chosen together. An arm is one approach in a comparison. |
 | Utility, scalar, weight, index | Utility assigns value to an outcome. A scalar is one number. An index is a combined score in which weights express the importance of each benefit. |
+| Stable, Shift | Stable keeps yield, dry matter and stress performance at 50%, 30% and 20% of the score throughout. Shift starts the same way, then changes to 20%, 20% and 60% at cycle 13. Neither describes the weather. |
+| Low and high error | Independent random measurement errors with standard deviations of 0.45 and 1.10 respectively in the simulation's artificial units. |
+| Elite plus random | Take a fixed number of highest scores, then randomly fill open places from the remaining eligible plants. Nobody can be picked twice. |
+| Tournament, rank lottery | A tournament chooses a winner from each randomly formed group. A rank lottery gives better-ranked plants higher chances without guaranteeing their selection. |
+| Pareto spread | Remove successive groups of undominated plants and favor distinct combinations of benefits when a group is too big for the places left. The gap to nearby plants is measured in observed traits. |
 | Elite, truncation, uniform sampling | Elite or truncation selection takes the top fixed number by score. Uniform sampling gives each eligible entry the same chance. Random search can instead mean randomly trying different settings for a rule. |
 | Pareto front, domination, backfill | One entry dominates another if it is at least as good on every benefit and better on one. The first front contains all undominated entries. Backfill fills remaining places after priorities are met. |
 | Mixture, exploration, contribution | A mixture combines rules. Exploration reserves some capacity for uncertain alternatives. A parent's contribution is its share of the next generation's ancestry. |

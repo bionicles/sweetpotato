@@ -2,7 +2,8 @@
 import csv
 import json
 from pathlib import Path
-from .study import OUT
+from .study import OUT, CELLS, DESIGN
+from .model import Profile
 
 
 def rows(path):
@@ -16,9 +17,13 @@ def render(out=OUT):
         info = json.loads((root/'summary.json').read_text())
         info['series'] = rows(root/'trajectories.csv')
         studies.append(info)
-    data = json.dumps([studies, rows(out/'climate.csv')], separators=(',', ':'))
+    schedules = [[Profile().weights(cell, DESIGN, cycle).tolist()
+                  for cycle in (1, DESIGN.cycles)] for cell in CELLS]
+    comparison = dict(rows=rows(out/'SP04/contrasts.csv'), schedules=schedules)
+    data = json.dumps([studies, rows(out/'climate.csv'), comparison], separators=(',', ':'))
     template = Path('view/index.html').read_text().replace('<!--CLIMATE-->',
         '<script>'+Path('view/weather.js').read_text()+'</script>')
+    template = template.replace('<!--TECHNIQUES-->', '<script>'+Path('view/techniques.js').read_text()+'</script>')
     version = Path('VERSION').read_text().strip()
     template = template.replace('@REPO@', 'https://github.com/bionicles/sweetpotato/blob/v@VERSION@')
     template = template.replace('@VERSION@', version)

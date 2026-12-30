@@ -15,6 +15,22 @@ with sync_playwright() as pw:
         assert page.locator('#trajectory polyline').count() == 4
         assert page.evaluate('document.body.scrollWidth<=innerWidth')
         page.screenshot(path=f'.build/atlas-{width}.png', full_page=True)
+        assert page.locator('#results button').count() == 5
+        assert '+4.6%' in page.inner_text('#selectedRule')
+        assert '50%' in page.inner_text('#weightGrid')
+        page.click('#allrules')
+        assert page.locator('#results button').count() == 12
+        page.click('[data-policy="lottery-2"]')
+        assert '+10.2%' in page.inner_text('#selectedRule')
+        for scenario in ['stable-0.45', 'shift-0.45', 'stable-1.10', 'shift-1.10']:
+            page.select_option('#compareCell', scenario)
+            for cycle in ['1', '12', '13', '24']:
+                page.select_option('#compareCycle', cycle)
+                assert 'NaN' not in page.inner_text('#selection')
+        page.click('[data-policy="spread"]')
+        assert 'Pareto spread' in page.inner_text('#selectedRule')
+        page.click('#mixes')
+        assert page.evaluate('document.body.scrollWidth<=innerWidth')
         page.click('#second')
         assert page.locator('#trajectory polyline').count() == 2
         for field in ('exceed', 'diversity', 'brier', 'value'):

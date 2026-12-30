@@ -1,4 +1,4 @@
-"""Produce a six-page print edition of the study and proposed follow-up."""
+"""Produce a eight-page print edition of the study and proposed follow-up."""
 from pathlib import Path
 import subprocess
 import re
@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 version = Path('VERSION').read_text().strip()
 base = f'https://github.com/bionicles/sweetpotato/blob/v{version}/research/'
 pages = []
-for section, file in [('Simulation results', 'paper'), ('Next experiment', 'next')]:
+for section, file in [('Simulation results', 'paper'), ('Selection rules', 'exploration'), ('Next experiment', 'next')]:
     md = Path(f'research/{file}.md').read_text()
     md = re.sub(r'\]\(([\w.-]+\.md)\)', r']('+base+r'\1)', md)
     for part in re.split(r'(?=^## )', md, flags=re.M):
@@ -45,4 +45,4 @@ with sync_playwright() as pw:
     print('Clearance above footers in pixels', gaps)
     page.pdf(path='reports/research.pdf', print_background=True, prefer_css_page_size=True)
     browser.close()
-    assert len(gaps) == 6 and min(gaps) > 12
+    assert len(gaps) == 8 and min(gaps) > 12

@@ -47,6 +47,15 @@ def study(phase, out=OUT, workers=4, study_id='SP01'):
         chosen = json.loads(lock.read_text())['chosen']
         grid = [next(p for p in grid if p.name == chosen)]
     arms = controls + grid
+    names, arr = evaluate_arms(phase, out, workers, split, n, arms)
+    if phase == 'development':
+        means = dict(zip(names, arr[..., -1, METRICS.index('value')].mean(axis=(1, 2))))
+        decision = dict(chosen=max((p.name for p in grid), key=means.get), terminal=means)
+        write(lock, decision)
+        print(decision)
+
+
+def evaluate_arms(phase, out, workers, split, n, arms):
     tasks = [(p, s, split, n) for p in arms for s in CELLS]
     with ProcessPoolExecutor(max_workers=workers) as pool:
         arr = np.stack(list(pool.map(run, tasks))).reshape(
@@ -55,11 +64,7 @@ def study(phase, out=OUT, workers=4, study_id='SP01'):
     write(out/f'{phase}.json', dict(design=asdict(DESIGN), arms=names,
           scenarios=[s.name for s in CELLS], metrics=METRICS, split=split, worlds=n))
     np.save(out/f'{phase}.npy', arr)
-    if phase == 'development':
-        means = dict(zip(names, arr[..., -1, METRICS.index('value')].mean(axis=(1, 2))))
-        decision = dict(chosen=max((p.name for p in grid), key=means.get), terminal=means)
-        write(lock, decision)
-        print(decision)
+    return names, arr
 
 
 if __name__ == '__main__':

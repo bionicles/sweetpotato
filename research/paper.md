@@ -1,6 +1,6 @@
 # Which eight plants should advance?
 
-**Two simulation studies of sweetpotato selection · Research draft v0.1.0**
+**Two simulation studies of sweetpotato selection · Research draft v0.2.0**
 
 A hypothetical Charleston program has 48 candidates and room for eight parents in each round. Does changing the ranking rule improve the group after repeated selection? We compared two ways to change which plants advance. Neither met our standard for a useful gain.
 
@@ -29,7 +29,7 @@ Each plant has six chromosome copies at each of 30 independent positions. At eac
 
 At each position four independent bell-shaped random effects initially have mean zero and variance one. Stress receives −0.6 times the yield effect plus 0.8 times its own effect. Burden receives 0.3 times the yield effect plus √0.91 times its own effect. Sum the effects multiplied by counts centered on their initial expectations. Divide by the expected starting standard deviation for that trait. These are deliberate assumptions, unrelated to local estimates.
 
-The selector sees independent measurement errors with standard deviation 0.45 or 1.10 added to the four hidden scores. An observed burden above 1.5 disqualifies a candidate. For a benefit z the transformation 1/(1 + exp(−z)) puts the score between zero and one. Here exp is the exponential function. Weights for yield, dry matter and stress performance start at 50%, 30% and 20%. They either stay fixed or change to 20%, 20% and 60% after cycle 12. This changes priorities, not weather.
+The selector sees independent measurement errors with standard deviation 0.45 or 1.10 added to the four hidden scores. An observed burden above 1.5 disqualifies a candidate. For a benefit z the transformation 1/(1 + exp(−z)) puts the score between zero and one. Here exp is the exponential function. Stable keeps the weights for yield, dry matter and stress performance at 50%, 30% and 20%. Shift uses the same weights until cycle 13, when they become 20%, 20% and 60%. This changes priorities, not weather.
 
 ### Analysis and checks
 
@@ -77,4 +77,4 @@ The discounted rule averaged 0.9571 against 0.9431. It selected **1 versus 117**
 
 The scoring penalty and model assumptions make large gains from rare errors plausible. Test independent repeat measurements, systematic laboratory differences and alternative penalties before pursuing this rule. Neither study models linked inheritance, field behavior, actual contaminants, market prices, plant health or calendar constraints. No real deployment follows from these results.
 
-[Data, assumptions and tests](https://github.com/bionicles/sweetpotato/tree/v0.1.0) · [Next experiment](next.md)
+[Data, assumptions and tests](https://github.com/bionicles/sweetpotato/tree/v0.2.0) · [Next experiment](next.md)
