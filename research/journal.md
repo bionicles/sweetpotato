@@ -1,0 +1,7 @@
+# Research journal · Charleston scenario
+
+### 2026-12-30 UTC · 01 · Scope
+The named public repository was empty. Local main starts at protocol commit 920efc0. No records from a breeding program were supplied. Reference AAE.md (GitHub blob fca360bed7dcf04ec1b79462fee4528c4ee6eea3) informed hypothesis → benchmark → retain/discard. No contribution upstream. The named Markdown upload did not resolve to a readable workspace file. No procedures attributed to it. Read institutional pages for context and NOAA station data independently. No institutional endorsement assumed.
+
+### 02 · After development, before validation
+SP-01 locks sample counts, objective and decision before development. Using NumPy PCG64 seed components [30012027, split, channel, cycle], development split 1. Chose pareto-4 on unrounded average, 0.945628 versus 0.935139 for elite. One Pareto slot reproduced scalar truncation as expected since the positive weighted maximum of remaining benefit vectors is nondominated (barring numerical ties). Keep as an invariant in this study, prune redundant arms next time. Lower diversity for pareto-4 in development gives no evidence it preserves more variation. Test superiority as written, no substitution. Secondary comparisons are descriptive. Predefine the interaction as (shift minus stable at high noise) minus (shift minus stable at low noise), on the mixture vs elite difference. Slot and diversity means use the planned denominator with zeros on retirement, also report numbers active. Brier uses assayed worlds only.
