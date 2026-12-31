@@ -16,7 +16,7 @@ enum Rule {UniformMix, Feedback, Pause, Tournament, Front, Spread, Novelty,
            Far, Minimum, Specialist, Niche, Discount, Rank, SpreadTwo, Split, NoPause};
 struct Params {
     int rule, baseline, calendar, group, reduction, grow, transfer, pulse,
-        novelty, boost, spare, placement;
+        novelty, boost, pooled, placement;
 };
 struct Sample {
     Genes g;
@@ -278,6 +278,7 @@ int simulate(const Tape& tape,const Params& config,Record *history){
             Sample& x=c.a[i];
             bool exploring=i>=N-6*plan.group;
             int left=exploring?K-previous:0,size=exploring?previous:K-previous;
+            if(config.pooled){left=0;size=K;}
             if(size<2)return 1;
             int first=tape.pair[2*slot]%size;
             int second=(first+1+tape.pair[2*slot+1]%(size-1))%size;
@@ -310,7 +311,7 @@ int simulate(const Tape& tape,const Params& config,Record *history){
             c.order[c.count++]=i;
         }
         if(c.count<K){
-            rec=Record{};
+            rec=Record{}; rec.reserve=take*2;
             return 0;
         }
         rec.active=1;

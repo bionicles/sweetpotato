@@ -65,6 +65,9 @@ def comparisons(lock):
     best=splits()[lock['split']]
     return single | {
         'two':best,
+        'pooled':replace(best,pooled=1),
+        'vary-novelty':replace(best,boost=1),
+        'constant-transfer':replace(best,pulse=0),
         'fixed-two':type(best)(group=3,transfer=1,novelty=1),
         'no-migration':replace(best,transfer=0,pulse=0),
         'no-novelty':replace(best,novelty=0,boost=0),

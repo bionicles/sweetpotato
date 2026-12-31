@@ -26,7 +26,7 @@ class Policy:
     pulse: int = 0
     novelty: int = 0
     boost: int = 0
-    spare: int = 0
+    pooled: int = 0
     placement: int = 0
 
 
@@ -121,6 +121,9 @@ def evaluate(lib, inputs, paths, policies):
     arrays=[*inputs,*paths]
     if [a.size for a in arrays]!=expected or params.shape!=(len(policies),12):
         raise ValueError('input shape mismatch')
+    for i, bound in [(0,6),(1,6),(2,3),(3,19),(4,N-1),(10,3),(11,3)]:
+        if arrays[i].max()>bound:
+            raise ValueError('input out of range')
     if any(not (0<=p.rule<=15 and 0<=p.baseline<=8 and 2<=p.group<=4 and 0<=p.calendar<=4)
            for p in policies):
         raise ValueError('invalid strategy')
