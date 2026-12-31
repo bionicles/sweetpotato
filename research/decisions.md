@@ -44,3 +44,12 @@ The test suite scans the Python research package for matching nontrivial functio
 | 013 · accepted | Store the raw history arrays in compressed numerical files. Embed only aggregate sequences in the offline page. | The largest archive is about 41 MB. If adding many studies, move immutable arrays to a versioned data release with content checksums. |
 
 The Python syntax duplication scan includes the horizon package via a recursive scan. The test covers matching substantive function bodies and named dependency restrictions. A reviewer still has to inspect shared assumptions. Every reserve calendar uses the same cursor and draw logic, each policy pair uses the common transition, and the pilot and long runs share the interval calculation. The old and new score schedules are versioned separately to prevent an edit to one experiment from silently changing the other.
+
+## Two groups and the farm decision
+
+| Record | Choice and reason | Trade-off |
+|---|---|---|
+| 014 · accepted | Separate nominations for a trial from the choice of parents. Every method nominates the same way, so keeping an unusual parent need not take a trial place. | A different objective from SP-05. Both measures remain visible. |
+| 015 · accepted | Use one compiled transition for all SP-10 policies and one Python configuration registry. Reuse the earlier founder, transmission, randomness and analysis helpers. Plug in new settings through Policy, replace decision functions for new types of rules. Keep the existing Python runners for the published studies. | The speed gain comes with a compiler requirement and crop-specific dimensions. Cross-language ranking and measurement arithmetic are separate implementations. The Python duplication scan does not establish equivalence across languages. Back-test a new kernel before swapping crops. |
+| 016 · accepted | Use a matched parent-mixing comparison, reserve rule and individual component removals. Protect the original comparison by leaving its locked choices unchanged. | Matching a response rule cannot ensure identical actions. Extra comparisons are descriptive. |
+| 017 · accepted | Lead with weight sold and dollars left on a consistent cost basis. Keep the arithmetic separate from simulated selection. No data submitted from the calculator. | One buyer per comparison. Growers need additional records for several outlets or split costs. Earlier interactive detail stays available at the v0.3.0 tag. |

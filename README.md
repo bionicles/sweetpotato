@@ -1,8 +1,18 @@
-# Sweetpotato · Which eight plants should advance?
+# Sweetpotato · What makes a sweetpotato worth growing?
 
-[**Explore the atlas**](https://bionicles.github.io/sweetpotato/) · [Research plan](research/plan.md) · [Printable study](reports/research.pdf) · [Plain-language glossary](research/glossary.md) · [Reproduction](#reproduce-v030)
+[**Explore the atlas**](https://bionicles.github.io/sweetpotato/) · [Research plan](research/plan.md) · [Printable study](reports/research.pdf) · [Plain-language glossary](research/glossary.md) · [Reproduction](#reproduce-v040)
 
-This repository asks how a hypothetical Charleston breeding program should spend its next testing dollar. The long-term aim is a digital twin, a model that stays connected to real decisions and is checked against new observations. Version 0.3.0 provides a synthetic starting point. The plant data are artificial. Only the regional weather display uses measured conditions. No affiliation, endorsement, food safety decision or field performance is implied.
+This repository asks how a hypothetical Charleston breeding program should spend its next testing dollar. The long-term aim is a digital twin, a model that stays connected to real decisions and is checked against new observations. Version 0.4.0 provides a synthetic starting point. The plant data are artificial. Only the regional weather display uses measured conditions. No affiliation, endorsement, food safety decision or field performance is implied.
+
+## What growers and breeders can use
+
+[Farm questions and evidence](research/grower-needs.md) · [Compare two harvests](https://bionicles.github.io/sweetpotato/#calculator) · [New study](research/islands.md) · [Plan recorded in advance](research/SP10.md) · [Results](reports/SP10/summary.csv)
+
+**For growers**, compare the weight a buyer accepts after sorting and storage, the price paid and the full cost per acre. The page includes a local calculator for one outlet and links to field comparisons, interviews, grades and handling guidance. These questions come from published evidence, without a representative survey of South Carolina growers.
+
+**For breeders**, use one group with six high scores and two unusual parents as the comparison for the next simulation. Splitting into two groups did not clear the planned threshold. In 32 fresh test sets over 2,400 generations the split averaged 0.8978 against 0.8982 under four kinds of change. The difference was −0.0004 with a 95% range of −0.0019 to +0.0010. Both plans lost about 0.043 when the same random changes were announced ten rounds late.
+
+We searched 48 two-group settings and 35 one-group alternatives on practice cases. The chosen split adjusted group size, exchanges and use of stored plants, keeping one unusual place. The fresh comparison includes 48 rules, including a version varying all four decisions. Every plan could test 48 plants and choose eight parents. We measured the eight best trial choices separately. These are simulated decisions, with no yield or price forecasts.
 
 ## 300 generations, 12 objectives and 21 selection rules
 
@@ -18,7 +28,7 @@ The long runs use four groups of three artificial benefits. Stable keeps 85% of 
 
 ## What does a random place buy in the earlier pilot?
 
-[Explore 12 rules](https://bionicles.github.io/sweetpotato/#selection) · [SP-04 comparison](research/exploration.md) · [Design](research/SP04.md) · [Results](reports/SP04/contrasts.csv)
+[Explore 12 rules](https://bionicles.github.io/sweetpotato/#earlier) · [SP-04 comparison](research/exploration.md) · [Design](research/SP04.md) · [Results](reports/SP04/contrasts.csv)
 
 **Stable** assigns 50% of the score to yield, 30% to dry matter and 20% to performance under stress for all 24 cycles. **Shift** starts with those same priorities. At cycle 13 it changes them to 20%, 20% and 60%. This changes the scoring rule. Neither scenario introduces a weather event.
 
@@ -45,12 +55,14 @@ Two experiments each evaluated 24 rounds of choosing eight of 48 simulated candi
 * [SP-01 results](reports/) and [SP-02 results](reports/SP02/) include every development and validation run, averaged trajectories, world-level differences and decision summaries. The [Blood audit](blood/README.md) checks paired sums in a separate language.
 * [Glossary](research/glossary.md) defines crop science, statistics and software terms. The site works offline from [docs/index.html](docs/index.html) with no remote code or data requests.
 
-## Reproduce v0.3.0
+## Reproduce v0.4.0
 
-Use Git, Python 3.12.14 and the pinned numerical packages. The tested computer ran 64-bit Debian Linux. Run these commands from a fresh directory. The file check verifies the downloaded copy. The replay rebuilds the evidence in a separate folder and compares it with the archived results.
+For the new study alone, run `python3 -m twin.islands.study development`, `python3 -m twin.islands.study validation`, `python3 -m twin.islands.analysis` and `python3 -m twin.islands.delay` in sequence after setup in a disposable copy. These write to reports/SP10. The full replay below keeps the archived results separate.
+
+Use Git, g++ 14.2.0 with C++17 support, Python 3.12.14 and the pinned numerical packages. The tested computer ran 64-bit Debian Linux. Run these commands from a fresh directory. The file check verifies the downloaded copy. The replay rebuilds the evidence in a separate folder and compares it with the archived results.
 
 ```sh
-git clone --branch v0.3.0 --depth 1 https://github.com/bionicles/sweetpotato.git
+git clone --branch v0.4.0 --depth 1 https://github.com/bionicles/sweetpotato.git
 cd sweetpotato
 sha256sum -c SHA256SUMS
 python3 -m venv .venv
@@ -60,13 +72,13 @@ python3 -m unittest discover -s checks -v
 OPENBLAS_NUM_THREADS=1 python3 -m checks.replay
 ```
 
-Exact reproduction covers 53 files including arrays, tables, decisions and the interactive page. Arithmetic libraries and processor differences can affect the last digits. Investigate differences before citing results. Checksums identify file changes relative to this version. They cannot establish scientific validity.
+Exact reproduction covers 66 files including arrays, tables, decisions and the interactive page. Arithmetic libraries and processor differences can affect the last digits. Investigate differences before citing results. Checksums identify file changes relative to this version. They cannot establish scientific validity.
 
 **Optional report checks.** Install `requirements-reports.txt` in the same environment. The tested setup used Chromium 156 at `/usr/bin/chromium`, Playwright 1.62.0, Pandoc 3.1.11.1 and Liberation fonts. Run `python3 -m checks.browser` to exercise both screen sizes offline and `python3 -m checks.print_report` to reprint the study manuscripts. PDF metadata and screenshots can vary by device and date. Check the archived files before reprinting. See [Blood instructions](blood/README.md) for the optional independent calculation.
 
 ### How to read the data
 
-SP-01 and SP-02 use independent simulated populations for development and validation. SP-04 uses a new set of 192 worlds (stream 6) without tuning. Stream identifiers are 1 and 2 for SP-01, 3 and 4 for SP-02. Long-run streams are 71 through 77. See the [data guide](research/data.md) for axes, diagnostic checks and an independent calculation. The shared seed is 30012027. Event channels 1–5 cover founders, offspring, measurement noise, repeat measurements and the lottery. The same events are paired within a comparison. Study-specific estimates must be compared against their own controls. Development data and now-public validation cases must never be used as fresh confirmation.
+SP-01 and SP-02 use independent simulated populations for development and validation. SP-04 uses a new set of 192 worlds (stream 6) without tuning. Stream identifiers are 1 and 2 for SP-01, 3 and 4 for SP-02. The earlier long runs use streams 71 through 77. SP-10 uses 101 and 102. Its [data layout](research/data.md#sp-10--2400-rounds) is different from the pilot files below. See the [data guide](research/data.md) for axes, diagnostic checks and an independent calculation. The shared seed is 30012027. Event channels 1–5 cover founders, offspring, measurement noise, repeat measurements and the lottery. The same events are paired within a comparison. Study-specific estimates must be compared against their own controls. Development data and now-public validation cases must never be used as fresh confirmation.
 
 | File | Meaning |
 |---|---|

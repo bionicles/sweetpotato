@@ -1,0 +1,11 @@
+{
+  "primary": {
+    "mean": -0.00044084377820579473,
+    "low": -0.0018778843151583619,
+    "high": 0.0009961967587467724
+  },
+  "single": "novel-2",
+  "split": "split-42",
+  "worst_miss_increase": 0.0032796223958333325,
+  "advance": false
+}

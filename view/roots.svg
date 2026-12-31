@@ -1,0 +1,12 @@
+<svg viewBox="0 0 330 290" class="plant" aria-hidden="true">
+<defs>
+<linearGradient id="skin" x2="1" y2=".35"><stop stop-color="#ae472f"/><stop offset=".62" stop-color="#df7040"/><stop offset="1" stop-color="#f2a661"/></linearGradient>
+<g id="leaf"><path d="M0 0C-36-47-90-10-48 30Q-30 49 1 88C13 42 57 35 55 2C54-18 15-28 0 0" fill="currentColor"/><path d="M0 0L1 75M-39 1Q-16 1 0 12L39-2M-32 19Q-13 22 0 35L29 16" stroke="#d1d9a8" fill="none" stroke-width="1.5"/></g>
+<g id="root"><path d="M0 0C-2 23-24 36-27 68S-9 130-6 149C-4 165-18 182-7 198C-13 176 3 166 4 148S30 94 27 60S3 18 0 0" fill="url(#skin)"/><path d="M-10 39l-4 8m29 13l3 6m-20 8l-2 3m-7 20l2 6m17 0l-2 5M0 126l-2 3M4 31l4 5M-21 61l1-3" stroke="#993d28" opacity=".7" stroke-width="2" stroke-linecap="round"/></g>
+</defs>
+<circle cx="168" cy="147" r="130" fill="#ece8cf"/>
+<g stroke="#996444" fill="none" stroke-width="1.3"><path d="M44 101H287M34 107H291M160 99C144 156 57 137 37 208M147 110C69 124 107 175 56 164M156 126C183 193 98 222 122 273M167 107C197 164 299 188 267 235M163 99C211 155 280 106 297 169M174 109Q189 164 246 182"/></g>
+<use href="#root" transform="translate(157 99) rotate(36) scale(.84)"/><use href="#root" transform="translate(172 97) rotate(-31) scale(.87)"/><use href="#root" transform="translate(161 95) rotate(-2) scale(1.16 .97)"/>
+<path d="M165 102Q128 32 70 60M165 102Q181 33 260 57M166 100L165 37" stroke="#32674a" fill="none" stroke-width="6"/>
+<use href="#leaf" transform="translate(79 57) rotate(69) scale(.7)" color="#538254"/><use href="#leaf" transform="translate(241 56) rotate(-74) scale(.8)" color="#38684e"/><use href="#leaf" transform="translate(166 31) rotate(-24) scale(.84)" color="#79a35b"/><use href="#leaf" transform="translate(126 58) rotate(24) scale(.74)" color="#205846"/>
+</svg>

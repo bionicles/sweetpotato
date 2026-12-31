@@ -6,6 +6,9 @@ from twin.render import render
 from twin.compare import compare
 from twin.horizon.replay import reproduce
 from pathlib import Path
+from twin.islands.study import development, validation
+from twin.islands.analysis import analyze
+from twin.islands.delay import delay
 
 
 def replay():
@@ -16,6 +19,10 @@ def replay():
         summarize(root)
     compare(target/'SP04')
     reproduce(target)
+    development(target/"SP10")
+    validation(target/"SP10")
+    analyze(target/"SP10")
+    delay(target/"SP10")
     render(target)
     outputs = {p.relative_to(OUT) for p in OUT.rglob('*') if p.suffix in ('.json', '.csv', '.npy', '.npz', '.html')}
     outputs.add(Path('../docs/index.html'))

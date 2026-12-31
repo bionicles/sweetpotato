@@ -89,3 +89,16 @@ Here “synthetic” or “in silico” means made by computer simulation. A **d
 | Maximin, niche, quality diversity | Maximin ranks by the worst benefit. A niche is a category of plants sharing a feature. Quality diversity seeks high-performing examples in several categories. |
 | Uniform, independent and paired | Uniform gives each eligible option equal chance. Independent worlds do not share random histories. Paired policies encounter common underlying events in a given world. |
 | NPZ | A compressed file holding named numerical arrays. Open with NumPy, keeping object deserialization disabled. |
+
+## Two-group study and farm questions
+
+| Term | Meaning here |
+|---|---|
+| Marketable yield, grade, packout | Marketable yield is the weight per area meeting sale requirements. A grade is a category with rules such as size and condition. Packout is the share that passes sorting, measured here by weight. |
+| Break-even price, return | The break-even price covers the costs entered. Return here means sales minus those costs. Missing costs will overstate the amount left. |
+| Nomination, trial score | A nomination is a plant put forward for testing. Trial score is the mean hidden score of the eight nominations, giving zero to hidden failures. All plants in the exercise are simulated. |
+| Population, island, migration | A population is a set of plants considered together. An island is one group with its own parent choices. Migration is an exchange that lets a plant become a parent in the other group. |
+| Pooled parents, backfill | With pooled parents each new plant may draw from all eight parents. Backfill means using a qualified plant from the other group when a group has too few. |
+| Delay, reversal, burst | Delay means the announcement trails the actual goal change. A reversal returns to the starting goal. A burst is several changes close together. |
+| Sensitivity analysis | Repeating a comparison with a changed assumption, such as how quickly the program learns of a change. |
+| Kernel, compiler | The kernel is the code that repeats one simulation step. A compiler translates its source into instructions the computer can run. |

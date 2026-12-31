@@ -43,8 +43,12 @@ def run(out, name, policies, seed, n, conditions):
     with ProcessPoolExecutor(max_workers=4) as pool:
         result=list(pool.map(trial,jobs))
     stats,curves,paths=[np.stack(group) for group in zip(*result)]
+    def fields(p):
+        # Keep the field spelling of the pre-validation development lock.
+        return {('spare' if k=='pooled' and name=='development' else k):v
+                for k,v in asdict(p).items()}
     write(out/f'{name}.json',dict(seed=seed,worlds=n,conditions=conditions,
-          policies={k:asdict(v) for k,v in policies.items()},calendars=CALENDARS,
+          policies={k:fields(v) for k,v in policies.items()},calendars=CALENDARS,
           generations=G,bin=BIN,fields=FIELDS,curves=METRICS[:-1]))
     np.savez_compressed(out/f'{name}.npz',stats=stats,curves=curves,paths=paths)
     return stats

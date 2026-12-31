@@ -1,10 +1,8 @@
-"""Offline report adapter. No live data requests or recomputation of estimands."""
+"""Build a self-contained reader from the archived study tables."""
 import csv
 import json
 from pathlib import Path
-from .study import OUT, CELLS, DESIGN
-from .model import Profile
-from .horizon.display import payload
+from .study import OUT
 
 
 def rows(path):
@@ -13,27 +11,22 @@ def rows(path):
 
 
 def render(out=OUT):
-    studies = []
-    for root in (out, out/'SP02'):
-        info = json.loads((root/'summary.json').read_text())
-        info['series'] = rows(root/'trajectories.csv')
-        studies.append(info)
-    schedules = [[Profile().weights(cell, DESIGN, cycle).tolist()
-                  for cycle in (1, DESIGN.cycles)] for cell in CELLS]
-    comparison = dict(rows=rows(out/'SP04/contrasts.csv'), schedules=schedules)
-    data = json.dumps([studies, rows(out/'climate.csv'), comparison, payload(out, rows)], separators=(',', ':'))
-    template = Path('view/index.html').read_text().replace('<!--CLIMATE-->',
-        '<script>'+Path('view/weather.js').read_text()+'</script>')
-    template = template.replace('<!--TECHNIQUES-->', '<script>'+Path('view/techniques.js').read_text()+'</script>')
-    for ext in ['html', 'css', 'js']:
-        template = template.replace('/*HORIZON.'+ext+'*/', Path('view/horizon.'+ext).read_text())
-    version = Path('VERSION').read_text().strip()
-    template = template.replace('@REPO@', 'https://github.com/bionicles/sweetpotato/blob/v@VERSION@')
-    template = template.replace('@VERSION@', version)
-    docs = out.parent/'docs'
+    root=out/'SP10'
+    data=dict(chart=json.loads((root/'chart.json').read_text()),
+              decision=json.loads((root/'decision.json').read_text()),
+              delays=rows(root/'delay.csv'),results=rows(root/'summary.csv'), wx=rows(out/'climate.csv'),
+              short=rows(out/'SP04/contrasts.csv'), long=rows(out/'SP05/summary.csv'))
+    template=Path('view/index.html').read_text()
+    for asset in ['page.css','reader.js','weather.js','roots.svg']:
+        template=template.replace('/*'+asset+'*/',Path('view',asset).read_text())
+    version=Path('VERSION').read_text().strip()
+    template=template.replace('@REPO@','https://github.com/bionicles/sweetpotato/blob/v@VERSION@')
+    template=template.replace('@VERSION@',version)
+    docs=out.parent/'docs'
     docs.mkdir(exist_ok=True)
-    (docs/'index.html').write_text(template.replace('/*ATLAS*/', data.replace('<', r'\u003c')))
+    serialized=json.dumps(data,separators=(',',':')).replace('<',r'\u003c')
+    (docs/'index.html').write_text(template.replace('/*ATLAS*/',serialized))
 
 
-if __name__ == '__main__':
+if __name__=='__main__':
     render()

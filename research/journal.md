@@ -40,3 +40,15 @@ After inspecting SP-05–07, recorded SP-08 and SP-09 at feff106. The former sep
 
 ### 11 · Release checks
 An initial replay completed the numerical runs while the web template was changing and reported a page mismatch. Re-rendered from the independent numerical outputs, then repeated the entire replay on the finished template. All 53 files matched byte for byte. The optional independent Blood audit still applies to the first two studies. New checks cover exact transmission probabilities, paired random histories, the matched-offer identity, locked choices, cumulative founder budgets and uncertainty calculations. Reviewed the twelve-page print edition and desktop and mobile atlas.
+
+### 12 · How much separation is useful?
+
+The plan for SP-10 was recorded at 41904c1, e0281c4 and 1cdb34d. Practice results were locked at 4688a98. The fresh review raised the possibility that timing and selection would explain a gain attributed to separate parent groups. Added three descriptive checks in 640e2ec, before opening the new test. The two chosen plans completed all runs. An initial reporting check stopped on finding 26 incomplete runs among the other 46 plans. Retain all assigned scores, count early stops, and report errors among actual trial choices. The original development and validation files reproduced exactly.
+
+The measured difference on the main comparison was −0.00044. The change from a ten-round delay was much larger. After seeing those results we added a descriptive check with delays of one, two, five and twenty on the same random histories, keeping zero and ten as replay checks. This is a sensitivity analysis, meaning we vary one assumption to see how much it matters. These cases are already public test material and cannot support another independent test. No settings were changed.
+
+### 13 · Public version 0.4.0
+
+The extra delay comparisons used the locked rules and the same 32 random paths. One-round delays cost 0.0053 for one group and 0.0051 for two. At twenty rounds the losses were 0.0773 for both after rounding. Two-group parent scores alone suggested a misleading gain. Keep the single group with two unusual places as the next benchmark. The review of practical questions distinguishes direct interviews, field trials, official standards and future research plans. No score was converted to a farm return.
+
+Verification used the separate replay tree for the new raw arrays, both analysis steps and the site together with the earlier reproduced studies. Compared 66 files byte for byte, including the web page. The PDF uses a separate visual and layout check. The page now provides shorter tables of the earlier experiments and links to the previous version for detailed historical controls. The full report retains earlier manuscripts.

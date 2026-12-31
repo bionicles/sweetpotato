@@ -1,121 +1,131 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Selection across 300 generations · Charleston research atlas</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#172e2c;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1240px;margin:auto;padding:26px 4vw 44px}header,.flex,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{padding:0 0 14px;border-bottom:1px solid #a7afa8}header svg{width:36px}header b{display:flex;align-items:center;gap:10px}.label,small,button,select{font:600 12px/1.4 system-ui;letter-spacing:.025em}small,.label{color:#4a625c}.label{text-transform:uppercase;letter-spacing:.125em;font-size:11px}h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(37px,5vw,64px)/1.06 Georgia,serif;letter-spacing:-.04em}h2{font-size:clamp(28px,3.4vw,44px)}h3{font-size:17px;letter-spacing:-.02em}p{color:#435954;max-width:76ch}section{padding:28px 0 6px}.hero{display:grid;grid-template-columns:3fr 2fr;gap:32px;align-items:end}.hero p{font-size:16px}.tag{background:#f3e4d3;color:#843e1e;padding:5px 10px;border-radius:4px}
-nav{margin:24px 0 14px}.tabs{display:flex;gap:4px}button,select{color:inherit;border:1px solid #b9c4ba;background:transparent;padding:10px 13px;border-radius:5px;cursor:pointer}button:hover,select:hover{background:#ebe9df}button[aria-pressed=true]{background:#163d38;color:white;border-color:#163d38}
-.panel{background:#fffefa;border:1px solid #d5d9d0;border-radius:12px;padding:22px;min-width:0}.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(280px,1fr);gap:14px}svg{width:100%;display:block;overflow:visible}svg text{font:12px system-ui;fill:#45605b}code{overflow-wrap:anywhere}input{accent-color:#116d65;cursor:ew-resize}#trajectory{margin:12px 0 4px}#pos{flex:1;min-width:75px}.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;margin:12px 0}.legend>div{border-top:3px solid;padding:9px 0 0}.num{display:block;font-size:23px;letter-spacing:-.025em;line-height:1.25}.big{font:normal 48px/1.2 Georgia;letter-spacing:-.04em}.rule{border-top:1px solid #d5d9d0;margin-top:15px;padding-top:15px}small{display:block;font-weight:500;letter-spacing:0;font-size:13px}#effect{margin:14px 0 2px}#message{color:#264942;font-weight:550}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:13px;text-align:right;margin:14px 0}td,th{padding:7px 2px;border-bottom:1px solid #e3e4df}td:first-child,th:first-child{text-align:left}th{font-weight:600}.dark{background:#123b37;color:#fffef8;border-radius:14px;padding:26px;margin-top:22px}.dark small,.dark p,.dark .label{color:#c0d6cc}.dark h2{margin:9px 0}.dark svg text{fill:#bfd6cc;font-size:14px}.dark .grid{grid-template-columns:3fr 1fr;align-items:center}.dark input{accent-color:#ffc189;max-width:100%}.dark .rule{border-color:#42615b}.dark .num{font:32px Georgia;margin-top:4px}.scale{height:8px;background:linear-gradient(90deg,#5facca,#9bd4ba,#ffe08a,#e2764c);border-radius:2px;margin:8px 0 4px}.dark label{display:block;margin-top:16px}.dark input{width:100%}#terrain polygon{cursor:pointer}footer{margin-top:20px}summary{cursor:pointer;margin-top:15px}a{color:inherit}
-@media(max-width:830px){.grid,.hero,.pair,.dark .grid{grid-template-columns:1fr}.hero{gap:12px}.panel,.dark{padding:16px}main{padding:16px 3vw}.legend{grid-template-columns:1fr 1fr}.dark svg text{font-size:20px}nav{gap:10px}.tabs{width:100%}.tabs button{flex:1}svg text{font-size:15px}#effect text{font-size:12px}.row{gap:6px}header{font-size:13px}.label{font-size:10px}}
-@media print{body{background:white}main{padding:0}.dark,.panel{break-inside:avoid}*{print-color-adjust:exact}nav button[aria-pressed=false],input{display:none}}
-#weightGrid{margin:10px 0}.weightline{display:flex;height:11px;overflow:hidden;border-radius:3px;margin:10px 0}.weightline span:nth-child(1){background:#116b63}.weightline span:nth-child(2){background:#815899}.weightline span:nth-child(3){background:#d46030}
-#weightGrid .panel{padding:16px 20px}#weightGrid small{font-size:14px}
-#results button{padding:6px;border:0;text-align:left;width:100%;font-size:13px}
-#results td{width:30%;padding:5px 2px}#results td:first-child{width:40%}
-#results td i{display:inline-block;background:#247970;height:6px;border-radius:2px;vertical-align:middle}
-#results td:nth-child(3) i{background:#8c669f}
-#results td span{display:inline-block;width:59px}#results tr.chosen{background:#e3efe7}
-#selectedRule .num{font-size:29px}#selectedRule .big{font-size:42px}
-@media(max-width:560px){#results td i{display:block;margin:2px 0 2px auto}#results td span{width:auto}#results button{font-size:12px;padding:5px 3px}}
-/*HORIZON.css*/
-</style>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What makes a sweetpotato worth growing? · Sweetpotato research</title>
+<style>/*page.css*/</style>
+</head>
+<body>
+<header><strong>Sweetpotato</strong><nav><a href="#farm">Farm questions</a><a href="#selection">Compare rules</a><a href="#weather">Weather</a><a href="#check">Check the results</a><a href="https://github.com/bionicles/sweetpotato">GitHub</a></nav></header>
 <main>
-<header><b><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M19 20Q-2 21 3 4Q22 2 19 20M21 20Q20 2 37 5Q41 21 21 20" fill="#158174"/><path d="M20 22C40 17 26 39 9 38Q16 32 13 28Q12 24 20 22" fill="#c65b32"/></svg>Sweetpotato research atlas</b><span class="label">Charleston scenario &nbsp; / &nbsp; v@VERSION@</span><span class="row"><a href="https://github.com/bionicles/sweetpotato">GitHub repository</a><a href="#replay">v@VERSION@ · Reproduce</a></span></header>
-/*HORIZON.html*/
-<section class="hero"><h1>Who advances over<br>24 breeding cycles?</h1><div><span class="label tag">Synthetic selection trials</span><p style="margin-top:14px">What does a random pick buy? Compare twelve ways to select eight parents from 48 candidates. See how scores and genetic diversity change when priorities shift.</p></div></section>
-<details><summary>What do the terms mean?</summary><p class="rule">A cycle is one round of scoring 48 simulated plants and choosing eight parents. A world is one possible starting population and sequence of random events. A policy is a rule for choosing parents. A portfolio is the chosen group. A screen is a pass or fail measurement. A cutoff is the highest acceptable reading in that artificial test. The latent value is the true simulated value hidden from the rule. Low and high error mean smaller and larger random measurement errors.</p>
-<p class="rule">Elite takes the highest combined scores. Random draws uniformly from plants that passed. A Pareto front contains candidates for whom no other eligible plant matches all benefits and improves at least one. First front gives that group priority and uses combined scores to break ties or fill vacancies. A mixture combines two rules. A discount reduces credit near the cutoff.</p>
-<p class="rule">A cohort is the set considered together. Stable keeps the scoring priorities fixed. Shift increases the importance of stress performance at cycle 13. Dry matter means the portion left after removing water. A swap is one replacement in the selected group. Clear share measures how many selected slots truly passed, as a fraction of eight. Net is the total score change. Brier loss is the average squared error in a probability forecast. A paired interval shows how precisely the simulation estimates the average difference by testing both rules in the same worlds. It cannot tell us how closely those worlds resemble real fields. <a href="@REPO@/research/glossary.md">Full term guide</a></p></details>
-<section id="schedules"><div class="label">What do Stable and Shift mean?</div>
-<div class="pair" id="weightGrid"></div>
-<small>Each percentage is a trait’s share of the combined score. Dry matter is what remains after removing water. Stress performance is one simulated benefit. Only the scoring priorities change at cycle 13. No weather event is simulated. Low and high error describe less or more noise in the measurements.</small></section>
-<section id="selection"><div class="flex"><h2>Explore selection rules</h2><span class="label">SP-04 · 192 fresh simulated worlds</span></div>
-<p style="margin:12px 0">An elite pick takes the best remaining score. A random pick gives every remaining eligible plant an equal chance. Only plants that pass the same measured cutoff are eligible. Each selected plant above the hidden limit scores zero.</p>
-<div class="flex" style="margin:16px 0"><div class="tabs"><button id="mixes" aria-pressed="true">Elite + random</button><button id="allrules" aria-pressed="false">All 12 rules</button></div><div class="row">
-<select id="compareCell" aria-label="Comparison scenario"></select>
-<select id="compareCycle" aria-label="Comparison cycle"><option value="1">Cycle 1</option><option value="12">Cycle 12</option><option value="13">Cycle 13</option><option value="24" selected>Cycle 24</option></select></div></div>
-<div class="grid"><article class="panel"><h3>What do you gain or give up?</h3><small>Choose a row for its method and uncertainty. Longer bars show higher values.</small>
-<div id="results"></div><small>Score ranges from 0 to 1. Diversity ranges from 0 to 0.5 and describes the chance that two randomly drawn chromosome copies carry different variants at a position. We average across positions in the candidates before selection.</small></article>
-<article class="panel" id="selectedRule" aria-live="polite"></article></div>
-<small style="margin:12px 0">This comparison is exploratory. Intervals describe simulation uncertainty for each rule separately. The score can change at cycle 13 simply because the same traits count differently. <a href="@REPO@/research/SP04.md">Read the comparison design</a>.</small>
+<div class="hero"><div>
+<div class="kicker">Charleston, South Carolina &nbsp; / &nbsp; Research notes &nbsp; / &nbsp; v@VERSION@</div>
+<h1>What makes a sweetpotato worth growing?</h1>
+<p>How many pounds will a buyer accept after sorting and storage? In a <a href="https://doi.org/10.21273/HORTTECH04979-21">coastal South Carolina trial</a>, one variety had a low share of insect-damaged roots, yet produced relatively little weight fit for sale.</p>
+</div>/*roots.svg*/</div>
+<div class="pair summary">
+<div><h3>For growers and packers</h3><p>Would fewer rejected roots cover a higher cost per acre? <a href="#calculator">Compare two harvests</a> using your numbers. The research here cannot tell you which variety to plant.</p></div>
+<div><h3>For breeders</h3><p>Splitting into two groups gave no clear advantage when goals changed. Picking six parents for high scores and two for unusual features worked well. Hearing about a change late hurt both plans. <a href="#selection">See what changed</a> over 2,400 simulated generations.</p></div>
+</div>
+<p class="note">Independent study of a hypothetical breeding program. The simulated plants are invented. Clemson University and the U.S. Department of Agriculture have not endorsed this work.</p>
+
+<section id="farm">
+<div class="kicker">01 &nbsp; / &nbsp; What the farm records can tell us</div>
+<h2>Where did the saleable pounds go?</h2>
+<p>These questions come from field comparisons, interviews and agricultural research. They haven’t been ranked by a survey of South Carolina farmers. <a href="@REPO@/research/grower-needs.md">Read the evidence review</a>.</p>
+<details open><summary>Did we grow fewer roots, or did fewer meet the buyer’s requirements?</summary>
+<p>Record total weight, then weight by grade. A grade sets rules for size, shape, firmness and damage. Keep lower-priced sales separate. In <a href="https://doi.org/10.21273/HORTTECH04979-21">two years of coastal trials</a>, Ruddy had a high share of uninjured roots but low saleable weight under conventional growing practices. USDA-04-136 did well on both. Those results apply to those trials.</p>
+<p><a href="https://www.ams.usda.gov/grades-standards/sweetpotatoes-grades-and-standards">Check the U.S. grade requirements</a> alongside the buyer’s contract.</p></details>
+<details><summary>Was the skin damaged at harvest, during packing or in storage?</summary>
+<p>Weigh the same batch at each stage and record skin loss, bruising and decay separately. A study across <a href="https://doi.org/10.21273/HORTSCI.39.4.748C">42 North Carolina farms</a> examined skin and appearance. A <a href="https://doi.org/10.21273/HORTSCI.40.3.868A">packing study</a> found hard impacts when roots were dumped or moved between conveyors. Differences in handling can look like differences between varieties.</p>
+<p><a href="https://content.ces.ncsu.edu/postharvest-handling-of-sweetpotatoes">NC State’s guide to handling and storage</a> explains why roots can also lose weight after harvest.</p></details>
+<details><summary>Will a variety still earn enough in a wet year or under pest pressure?</summary>
+<p>Compare it with the usual variety on the same farms over several seasons. Count how often each misses an agreed minimum. Record when the field was wet. One <a href="https://doi.org/10.21273/HORTSCI.26.12.1473">flooding study</a> found that timing mattered. The <a href="https://www.ars.usda.gov/research/project/?accnNo=449244">Charleston research program</a> also asks whether protection against soil insects and tiny root-damaging worms can go together with good yield and quality. Our simulation cannot predict those losses.</p></details>
+<details><summary>Who decides what counts as a good root?</summary>
+<p>Ask the grower, packing crew, processor and buyer separately. A fresh produce buyer may require uniform size while a processor cares about texture. Ask what would cause outright rejection before asking what earns a premium. <a href="https://doi.org/10.3390/su14042274">Interviews with 29 North Carolina participants</a> found interest in visible quality, phone access and control over shared data. They concerned a tool for checking roots. They don’t establish a local ranking of traits.</p></details>
+<div class="calc" id="calculator">
+<div class="row"><h3>Which harvest leaves more per acre?</h3><button id="reset">Reset examples</button></div>
+<p class="note">Made-up examples for one buyer. Replace them with your own numbers. Everything stays on this device. Enter costs for the same acre, including packing and storage.</p>
+<div class="form" id="inputs"></div>
+<output id="money" aria-live="polite"></output><div id="ledger"></div>
+<p class="note">Multiply harvested pounds by the share passing the first sort, then by the share left after later losses. Multiply those pounds by price and subtract costs. Count each loss once. The break-even price covers the costs you entered. For several grades, add up their sales before subtracting shared costs once.</p>
+</div></section>
+
+<section id="selection">
+<div class="kicker">02 &nbsp; / &nbsp; A computer experiment</div>
+<h2>Should breeders keep two groups of plants?</h2>
+<p>One group tries to do well today. The second keeps some unusual plants in case a buyer wants something different tomorrow. We tested whether that helps when priorities change without warning.</p>
+<p><b>What counts as better?</b> Each round, every rule tests 48 plants and puts forward the eight best measured choices for a possible trial. We score those eight from 0 to 1 using the true values only the computer knows. If a plant passes the check by mistake, it earns zero. A higher score is better. These scores cannot predict pounds, income or food safety.</p>
+<p>Each rule also picks eight parents for the next round. These can be different plants. One round is a simulated generation. It has no fixed length in years.</p>
+<div class="panel">
+<h3>How did the two leading plans compare?</h3>
+<p>The two-group plan scored <b>0.8978</b>. One group with six high scores and two unusual picks scored <b>0.8982</b>. The gap was −0.0004, with a 95% range from −0.0019 to +0.0010. We found no clear benefit from splitting.</p><div id="headline"></div>
+<p class="note">Each row averages 32 independent sets of starting plants and events. The table shows two groups minus one. The 95% range reflects how much the estimated difference could vary from testing a limited number of sets. It leaves out uncertainty about real farms.</p>
+</div>
+<div class="pair">
+<div><h3>Late news cost more than the choice of plan</h3><p>When the same changes were announced ten rounds late, both plans lost about 0.043 points. Both scored lower in every one of the 32 test sets. It’s worth checking how soon breeders learn about changes in buyer needs.</p></div>
+<div><h3>Keeping unusual plants helped</h3><p>Within the two-group plan, removing unusual picks cost 0.0275 points on average. Stopping voluntary exchanges cost 0.0124. Letting all parents mix made little difference. These extra comparisons suggest what to test next.</p></div>
+</div><details open><summary>What if the news arrives one round late? Or twenty?</summary>
+<p>Even one round of delay cost about 0.005 points on average. At twenty rounds, both plans lost about 0.077. We kept the same random changes each time. The bars show the drop in trial score for one group compared with hearing the news immediately.</p>
+<div id="lag"></div><p class="note">“Wrong goal” shows how often the breeder was still working toward a different goal. We tested zero and ten rounds first. The other delays were follow-up questions using the same cases. <a href="@REPO@/reports/SP10/delay.csv">See the numbers</a>.</p></details>
+<h3 style="margin-top:22px">Try a different comparison</h3>
+<div class="controls"><label>What happens to priorities?<select id="mode"></select></label><label>Compare two groups with<select id="rival"></select></label><label>What should the chart show?<select id="metric"></select></label></div>
+<p id="explain"></p><p id="method"></p>
+<div class="panel">
+<div class="plot"><div>
+<div class="key"><b>Two groups</b><b id="other"></b></div>
+<svg id="graph" viewBox="0 0 660 258" role="img" aria-label="Average for each block of 50 generations"></svg>
+<label for="block" class="note">Choose a block of 50 generations</label>
+<input type="range" min="0" max="47" value="12" id="block"><div id="readout" aria-live="polite"></div>
+</div><aside id="gap"></aside></div>
+<p class="note" id="measure"></p>
+</div>
+<details><summary>See all 48 rules under the selected conditions</summary>
+<p>Choose a name to put that rule on the chart. “After” covers the first 15 rounds following a change, counting each round once. “Missed” means the share of trial choices that passed the measured check but failed the hidden one. If fewer than eight plants passed, that run stopped and scored zero from then on. This happened in 26 of 7,680 runs, all outside the two leading plans. “Stopped” counts runs that ended early. Only the comparison picked in advance can decide the study.</p>
+<div class="scroll" id="rank"></div></details>
+<details><summary>How did group sizes, exchanges and unusual picks change?</summary>
+<p>The second group normally had 24 tests and four parent places. For ten rounds after news of a change, it had 18 tests and three places. The first group got the rest. The groups could exchange one parent each round, or up to two just after news, if the incoming plant scored better and enough qualified plants remained.</p>
+<p>The search kept one place for an unusual plant in the second group. We also tried changing that number. “Unusual” means its measured features differed from the three closest matches among parents from the last four rounds. The first round uses chance.</p>
+<p>Each rule could bring back 960 entries drawn from the original 48 plants, including repeats. Each return used one of the 48 tests. The chosen split brought back two per round for four rounds after news and every sixth round when over 85% of the original genetic variety was gone. All rules had to use the full allowance by the end.</p>
+<div id="usage"></div></details>
+<details><summary>What were the goals, and how did we choose the rules?</summary>
+<p>We made up 12 useful features, grouped them in threes and gave one group 85% of the score. The other nine shared the rest. “Elite” means highest combined scores among plants that passed the check. Changing which features matter most can make yesterday’s winner a poor choice. No pest, storm or actual buyer was simulated.</p>
+<p>We tried 48 two-group plans and 35 one-group plans on eight practice sets. We chose one of each before opening 32 fresh sets. Each plan could use only information available at that time. Only the rules for reacting were chosen in practice. They could adjust decisions during a run.</p>
+<p>We required the bottom of the 95% range to exceed 0.005 and the share of missed failures to rise by no more than half a percentage point under any changing condition. Passing this test would justify further research only. Testing the same number of plants need not cost the same amount.</p>
+<p><a href="@REPO@/research/SP10.md">Study plan</a> · <a href="@REPO@/research/islands.md">Results and limitations</a> · <a href="@REPO@/reports/SP10/summary.csv">All comparisons</a></p></details>
 </section>
-<section><h2>Earlier experiments</h2><p style="margin-top:10px">Each experiment used its own simulated populations. Scores below come from those earlier cases. Both alternatives fell short of the required improvement.</p></section>
-<nav><div class="tabs"><button id="first" aria-pressed="true">01 &nbsp; Pareto mixture</button><button id="second" aria-pressed="false">02 &nbsp; Screen uncertainty</button></div>
-<div class="row"><select id="cell" aria-label="Scenario"></select><select id="metric" aria-label="Outcome"><option value="value">Portfolio value</option><option value="diversity">Genetic diversity</option><option value="exceed">Above cutoff</option><option value="brier">Brier loss</option></select></div></nav>
-<div class="grid">
-<article class="panel"><div class="flex"><h3 id="chartTitle"></h3><small>Mean of 192 simulated worlds</small></div>
-<svg id="trajectory" viewBox="0 0 620 245" role="img" aria-label="Metric by cycle and policy"></svg>
-<div class="row"><label for="pos">Cycle <b id="cycle"></b></label><input type="range" id="pos" min="1" max="24" value="24"><small>24</small></div>
-<div class="legend" id="keys"></div><small id="note"></small></article>
-<article class="panel"><div class="label">Primary result &nbsp; / &nbsp; all four scenarios</div><div class="big" id="delta"></div><small id="band"></small>
-<svg id="effect" viewBox="0 0 330 186" role="img" aria-label="Paired differences with 95 percent intervals"></svg>
-<small>Vertical marks show zero and the +0.010 target. Each row compares terminal value against elite. Scenario intervals are descriptive.</small>
-<p class="rule" id="message"></p></article></div>
-<div class="pair"><article class="panel"><h3>What changed the final score?</h3><small>Contribution to the difference from elite at cycle 24</small><div id="components"></div><p id="story"></p></article>
-<article class="panel"><h3>Did the selections actually change?</h3><small>Challenger and elite applied to the same development pools</small><div id="overlap"></div><p id="swap"></p></article></div>
-<details class="panel"><summary style="margin:0;font-weight:600">Read the methods and development rankings</summary>
-<p class="rule">Each world starts with 48 simulated plants with six chromosome sets each. Eight measured survivors become the parent pool for the next cohort. A stress priority shift raises its weight from 20% to 60% at cycle 13. The low and high measurement error scales are 0.45 and 1.10. The shift changes the objective, without any weather inputs.</p><div id="dev"></div>
-<p>Development used 48 worlds. Each study tested its chosen policy on 192 fresh worlds. The interval uses paired world differences averaged over four scenarios. Each study has a distinct holdout. Comparing raw scores between studies ignores different founders. All effects are conditional on the toy model.</p></details>
-<section class="dark"><div class="label">Observed climate &nbsp; / &nbsp; Charleston airport &nbsp; / &nbsp; USW00013880</div>
-<h2>Charleston’s warm seasons</h2><p>Each mark represents one month at Charleston International Airport. Height shows total rainfall in millimeters. Color shows the average daily high in degrees Celsius (°C). These observations provide regional context only.</p>
-<div class="grid"><div><svg id="terrain" viewBox="0 0 790 380" aria-label="Month by year climate map"></svg><button style="color:white;background:#275750;margin-bottom:12px" id="flat" aria-pressed="false">Show flat grid</button><small id="wxnote">Hover or tap a column to inspect it. Use the year and month controls for precise selection.</small></div><div>
-<b id="date"></b><div class="num" id="climate"></div><div class="rule"><small>Mean daily high</small><div class="scale"></div><div class="row"><small>26 °C</small><small>36 °C</small></div></div>
-<label>Year <input id="year" type="range" min="1991" max="2025" value="2016"></label><label>Month <input id="month" type="range" min="5" max="9" value="7"></label><label>View angle <input id="angle" type="range" min="12" max="42" value="23"></label></div></div></section>
-<section id="replay"><div class="label">Version @VERSION@ &nbsp; / &nbsp; 31 December 2026</div><h2 style="margin:10px 0">Reproduce the results</h2>
-<p>The first two synthetic studies use separate random sequences for choosing and testing a rule. Each uses 48 worlds for development, then 192 fresh worlds. SP-04 compares all twelve rules on another 192 worlds using sequence 6. Long-run studies SP-05 through SP-09 use sequences 71–77. Random numbers start from 30012027 with separate identifiers for each study phase, event and cycle.</p>
-<p class="rule">Use the <a href="https://github.com/bionicles/sweetpotato/tree/v@VERSION@">versioned source</a> with Python 3.12.14, NumPy 2.3.5 and SciPy 1.17.0. Run <code>OPENBLAS_NUM_THREADS=1 python3 -m checks.replay</code> from the project folder to regenerate and compare the data and this page. See the <a href="@REPO@/README.md">full instructions</a> and <a href="@REPO@/SHA256SUMS">file checksums</a>, which identify files by their contents.</p>
-<p class="rule"><a href="@REPO@/research/plan.md">Research plan</a> · <a href="@REPO@/research/paper.md">Pilot paper</a> · <a href="https://raw.githubusercontent.com/bionicles/sweetpotato/v@VERSION@/reports/research.pdf">Printable report (PDF)</a> · <a href="@REPO@/research/next.md">Next experiment</a> · <a href="@REPO@/research/journal.md">Journal</a> · <a href="@REPO@/research/sources.md">Sources &amp; weather data</a> · <a href="https://github.com/bionicles/sweetpotato/tree/v@VERSION@/reports">Tables and raw results</a></p></section>
-<footer><small>Hypothetical research program · No Clemson or USDA endorsement. Airport records cannot establish plot exposure, flood depth or crop response. All screen values and trait scores are dimensionless. No food safety or cultivar recommendations.</small></footer>
-</main>
-<script>
-const [studies,wx,comparison,horizon]=/*ATLAS*/;
-const $=id=>document.getElementById(id),fmt=(v,n=4)=>Number(v).toFixed(n),signed=(v,n=4)=>(v>0?'+':'')+fmt(v,n);
-const names={random:'Random',elite:'Elite',front:'First front','pareto-4':'Mixture','discount-0.25':'Discount'};
-const colors=['#8b8883','#116b63','#8258ab','#d45121','#c55620'];
-const labels=['Stable · low','Stable · high','Shift · low','Shift · high'];
-const line=(x,y,X,Y,stroke='#dddeda',w=1,dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+stroke+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>';
-const txt=(x,y,v,anchor='start')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+v+'</text>';
-const dot=(x,y,c,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="white" stroke-width="1.5"/>';
-const table=(head,rows)=>'<table>'+[head,...rows].map((r,i)=>'<tr>'+r.map(c=>i?'<td>'+c+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')+'</table>';
-$('cell').innerHTML=labels.map((v,i)=>'<option value="'+i+'">'+v+' error</option>').join('');$('cell').value='3';
-let active=0;
-function series(){
- const s=studies[active],z=+$('pos').value,j=+$('cell').value,m=$('metric').value;
- const info={value:[0.3,1,'Portfolio value','Higher is better. Each selected slot above the latent cutoff receives zero credit.'],diversity:[0,.5,'Diversity before selection','How often two randomly drawn copies differ at a genetic position, averaged across positions.'],exceed:[0,.05,'Share above latent cutoff','Fraction of eight scheduled slots that exceed a synthetic threshold despite passing the noisy screen.'],brier:[0,.14,'Repeat-screen Brier loss','Lower is better. Event frequencies change across policies, so absolute losses mix predictability and prevalence.']};
- let [lo,hi,title,note]=info[m];$('chartTitle').textContent=title;$('cycle').textContent=z;$('note').textContent=note;
- const series=s.arms.map(a=>s.series.filter(r=>r.scenario===s.scenarios[j]&&r.policy===a).map(r=>+r[m]));
- hi=Math.max(hi,...series.flat());lo=Math.min(lo,...series.flat());
- const x=i=>49+(i-1)*24,y=v=>210-(v-lo)*180/(hi-lo);
- let content='';
- for(let i=0;i<=4;i++){let v=lo+(hi-lo)*i/4;content+=line(49,y(v),601,y(v))+txt(41,y(v)+4,fmt(v,m==='exceed'?3:2),'end')}
- for(let i of [1,4,8,12,16,20,24])content+=txt(x(i),234,i,'middle');
- if(j>=2)content+=line(x(12.5),26,x(12.5),210,'#8c8172',1,'3 4')+txt(x(12.5),16,'Priority shift','middle');
- content+=line(x(z),26,x(z),210,'#152d2c',1.2);
- let keys='';
- s.arms.forEach((a,i)=>{let c=colors[Object.keys(names).indexOf(a)],r=series[i];
- content+='<polyline fill="none" stroke="'+c+'" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="'+(a==='front'?'5 3':'')+'" points="'+r.map((v,i)=>x(i+1)+','+y(v)).join(' ')+'"/>'+dot(x(z),y(r[z-1]),c);
- keys+='<div style="border-color:'+c+'"><small>'+names[a]+'</small><b class="num">'+fmt(r[z-1])+'</b></div>'});
- $('keys').innerHTML=keys;$('trajectory').innerHTML=content
-}
-function draw(n){
- active=n;const s=studies[n],p=s.primary;$('first').setAttribute('aria-pressed',!n);$('second').setAttribute('aria-pressed',!!n);
- $('delta').textContent=signed(p.mean);$('band').textContent='95% paired interval from '+signed(p.low)+' to '+signed(p.high);
- let x=v=>85+(v+.015)*4250;let h=line(x(0),6,x(0),154,'#74827e')+line(x(.01),6,x(.01),154,'#bf5128',1.5,'4 3');
- [...s.cells,p].forEach((r,i)=>{let y=19+30*i,c=i===4?'#cc5028':'#187068';h+=txt(0,y+4,labels[i]||'Pooled')+line(x(r.low),y,x(r.high),y,c,2.5)+dot(x(r.mean),y,c,5)});
- for(let v of [-.01,0,.01,.03])h+=txt(x(v),176,signed(v,2),'middle');
- $('effect').innerHTML=h;
- $('message').textContent=n?'The mean clears +0.010. The lower confidence bound falls short.':'The full interval falls below the required gain of +0.010.';
- $('components').innerHTML=table(['Scenario','Clear share','Benefit if clear','Net'],s.cells.map((r,i)=>[labels[i],signed(r.clear_share),signed(r.clear_benefit),signed(r.mean)]));
- $('story').textContent=n?'More selected slots cleared the latent screen. Average benefit among those slots fell in every scenario.':'A four-slot reservation produced little change in overall value. The two columns split the effect of clearance and conditional benefit.';
- $('overlap').innerHTML=table(['Scenario','Same set','Swaps per cohort'],s.overlap.map((r,i)=>[labels[i],fmt(r.identical/r.cohorts*100,1)+'%',fmt(r.substitutions/r.cohorts,2)]));
- $('swap').textContent=n?'After the same pass rule, the new ranking discounts scores close to the cutoff. It uses the known measurement error scale.':'The mixture fills four slots by score, then favors the first Pareto front among remaining candidates. Many already rank highly by score.';
- $('dev').innerHTML=table(['Policy','Development terminal mean'],Object.entries(s.terminal).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k+(k===s.chosen?' · chosen':''),fmt(v,6)]));series()
-}
-$('first').onclick=()=>draw(0);$('second').onclick=()=>draw(1);
-for(let id of ['pos','cell','metric'])$(id).oninput=series;
-$('trajectory').onclick=e=>{let b=$('trajectory').getBoundingClientRect();$('pos').value=Math.round(((e.clientX-b.left)*620/b.width-49)/24)+1;series()};
-draw(0)
-</script>
-<script>/*HORIZON.js*/</script>
-<!--TECHNIQUES-->
-<!--CLIMATE-->
-</html>
+
+<section id="earlier"><div class="kicker">03 &nbsp; / &nbsp; Earlier experiments</div><h2>When does keeping variety help?</h2>
+<p>In one earlier test, offering eight different stored plants after a change helped more on average than offering eight copies of one plant. Half the time or more, the difference was zero or worse. Keeping different plants and knowing when to use them are separate decisions.</p>
+<p>Earlier studies scored the parents themselves. Compare rules within each study. The new experiment scores the separate list for a trial.</p>
+<details><summary>Compare 21 ways to pick parents over 300 generations</summary>
+<p>Stable means priorities stay the same. A shift moves 85% of the weight to another set of three features, five times in total. With a reserve, two starting plants return every fifth round. Without one, no plants return.</p>
+<p>When goals changed and stored plants could return, adjusting the number of random picks gained 0.0031 over five high scores and three random picks. The 95% range ran from −0.0020 to +0.0081, so the direction was uncertain.</p>
+<label>Conditions<select id="oldMode"></select></label><div class="scroll" id="oldRows"></div>
+<p><a href="@REPO@/research/long.md">Read the five earlier experiments</a>. Bringing back plants immediately after a change helped in a separate timing test, but more hidden failures slipped through.</p></details>
+<details><summary>Compare 12 rules in the first 24 rounds</summary>
+<p>Stable gives 50% of the score to yield, 30% to dry matter (what remains after removing the water) and 20% to performance under stress. A shift changes those shares to 20%, 20% and 60% in round 13. Higher error makes measurements less reliable.</p>
+<p>In two separate early tests, neither giving four places to plants with distinctive strengths nor lowering scores near the pass mark cleared the required gain of 0.010 after allowing for uncertainty.</p>
+<label>Conditions<select id="shortMode"></select></label><div class="scroll" id="shortRows"></div>
+<p><a href="@REPO@/research/paper.md">First two studies</a> · <a href="@REPO@/research/exploration.md">Random picks and variety</a> · <a href="https://github.com/bionicles/sweetpotato/blob/v0.3.0/docs/index.html">Download the earlier interactive charts</a></p></details>
+<p class="note">Genetic variety is the chance that two copies sampled at the same position in the plants’ genetic instructions differ, averaged across 30 positions. Higher means more variety.</p></section>
+
+<section id="weather"><div class="kicker">04 &nbsp; / &nbsp; Measured weather</div>
+<h2>How wet and hot was Charleston?</h2>
+<p>These are real readings from Charleston International Airport for May through September, 1991–2025. Height shows monthly rainfall in millimeters (mm). Color shows the average daily high in degrees Celsius (°C). These readings did not drive the simulations.</p>
+<div class="weather"><div><svg id="terrain" viewBox="0 0 790 380" role="img" aria-label="Monthly rain and daily highs by year"></svg><button id="flat" aria-pressed="false">Show flat grid</button><small id="wxnote">Tap a column or choose a year and month.</small></div><div>
+<b id="date"></b><div id="climate"></div><small>Average daily high</small><div class="scale"></div><div class="row"><small>26 °C</small><small>36 °C</small></div>
+<label>Year <input id="year" type="range" min="1991" max="2025" value="2016"></label><label>Month <input id="month" type="range" min="5" max="9" value="7"></label><label>View angle <input id="angle" type="range" min="12" max="42" value="23"></label></div></div>
+<p class="note"><a href="@REPO@/research/sources.md">Weather records and measurement notes</a>. Airport rainfall cannot tell us whether a particular field flooded.</p></section>
+
+<section id="check"><div class="kicker">05 &nbsp; / &nbsp; Version @VERSION@ &nbsp; / &nbsp; 31 December 2026</div>
+<h2>Check the work</h2>
+<p><a href="https://github.com/bionicles/sweetpotato/tree/v@VERSION@">Source code and data on GitHub</a> · <a href="./research.pdf">Printable report</a> · <a href="@REPO@/research/glossary.md">Definitions</a> · <a href="@REPO@/research/journal.md">Research journal</a></p>
+<p><a href="@REPO@/reports/SP10/pairs.csv">See each of the 32 comparisons</a>. In the rows labeled “changing,” subtract the one-group score from the two-group score. Average the 32 differences to check the main result.</p>
+<details><summary>Run the experiments again</summary>
+<p>Use a Linux computer with Git, Python 3.12 and the g++ compiler. These commands download the frozen version, check the files, install the required software in a separate folder, run tests and compare the rebuilt results with the originals.</p>
+<pre>git clone --branch v@VERSION@ --depth 1 https://github.com/bionicles/sweetpotato.git
+cd sweetpotato
+sha256sum -c SHA256SUMS
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -r requirements.txt
+python3 -m unittest discover -s checks
+OPENBLAS_NUM_THREADS=1 python3 -m checks.replay</pre>
+<p><a href="@REPO@/README.md">Setup and version details</a> · <a href="@REPO@/research/data.md">How to read the files</a>. Repeating the calculation checks the software. Real farm comparisons are needed to check its assumptions.</p></details>
+</section>
+</main><footer>Sweetpotato research &nbsp; / &nbsp; v@VERSION@ &nbsp; · &nbsp; <a href="#">Back to the top</a></footer>
+<script>const {chart,decision,results,wx,short,long,delays}=/*ATLAS*/;
+/*reader.js*/
+/*weather.js*/</script>
+</body></html>
