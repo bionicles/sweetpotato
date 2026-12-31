@@ -32,7 +32,7 @@ def step(world, g, alive, policy, generation, target, age):
     return gather(g, idx), alive, row*alive[:, None]
 
 
-def run(world, policy, bank, changing, stop=D.cycles):
+def run(world, policy, bank, changing, stop=D.cycles, source=None):
     alive = np.ones(len(world), bool)
     parents = world.initial
     age = np.full(len(world), D.cycles)
@@ -43,6 +43,6 @@ def run(world, policy, bank, changing, stop=D.cycles):
             current = world.target[:, i]
             age = np.where(current != target, 0, age+1)
             target = current
-        g = cohort(world, parents, i+1, bank)
+        g = cohort(world, parents, i+1, bank) if source is None else source(world, parents, i+1, age)
         parents, alive, history[:, i] = step(world, g, alive, policy, i+1, target, age)
     return history, parents, alive

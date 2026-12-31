@@ -1,0 +1,29 @@
+{
+  "arms": [
+    "random-0",
+    "random-3",
+    "feedback-0-3-8",
+    "tournament",
+    "front",
+    "spread",
+    "novel-8",
+    "novel-2",
+    "distant",
+    "niches"
+  ],
+  "schedules": [
+    "stable",
+    "shift"
+  ],
+  "worlds": 96,
+  "metrics": [
+    "value",
+    "diversity",
+    "variable",
+    "exceed",
+    "random",
+    "active",
+    "candidate_value"
+  ],
+  "seed": 76
+}

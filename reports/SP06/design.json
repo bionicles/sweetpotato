@@ -1,0 +1,28 @@
+{
+  "modes": [
+    "offspring",
+    "copies"
+  ],
+  "schedules": [
+    "stable",
+    "shift"
+  ],
+  "offers": [
+    "wide",
+    "narrow",
+    "none"
+  ],
+  "metrics": [
+    "value",
+    "diversity",
+    "variable",
+    "exceed",
+    "random",
+    "active",
+    "candidate_value"
+  ],
+  "rotations": 8,
+  "worlds": 96,
+  "length": 20,
+  "seed": 73
+}

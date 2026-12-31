@@ -1,10 +1,22 @@
 # Sweetpotato · Which eight plants should advance?
 
-[**Explore the atlas**](https://bionicles.github.io/sweetpotato/) · [Research plan](research/plan.md) · [Printable study](reports/research.pdf) · [Plain-language glossary](research/glossary.md) · [Reproduction](#reproduce-v020)
+[**Explore the atlas**](https://bionicles.github.io/sweetpotato/) · [Research plan](research/plan.md) · [Printable study](reports/research.pdf) · [Plain-language glossary](research/glossary.md) · [Reproduction](#reproduce-v030)
 
-This repository asks how a hypothetical Charleston breeding program should spend its next testing dollar. The long-term aim is a digital twin, a model that stays connected to real decisions and is checked against new observations. Version 0.2.0 provides a synthetic starting point. The plant data are artificial. Only the regional weather display uses measured conditions. No affiliation, endorsement, food safety decision or field performance is implied.
+This repository asks how a hypothetical Charleston breeding program should spend its next testing dollar. The long-term aim is a digital twin, a model that stays connected to real decisions and is checked against new observations. Version 0.3.0 provides a synthetic starting point. The plant data are artificial. Only the regional weather display uses measured conditions. No affiliation, endorsement, food safety decision or field performance is implied.
 
-## What does a random place buy?
+## 300 generations, 12 objectives and 21 selection rules
+
+[**Long-run paper**](research/long.md) · [Protocols](research/SP05.md) · [Raw data guide](research/data.md) · [16 follow-up experiments](research/ideas.md)
+
+The adaptive rule multiplied the fraction of starting genetic diversity lost by three, rounded to the nearest whole number of random places, then gave every place to the top scores for eight generations whenever priorities changed. Its comparison against five elite and three random picks was locked before validation. In the open population under changing priorities it gained **0.0031** on a zero-to-one scale. The 95% interval of −0.0020 to +0.0081 included zero.
+
+* **What is elite?** With 12 artificial benefits, 99.7% of eligible founders were on the first Pareto front, the group that no other eligible option could beat on one benefit while matching all the rest. Ranking by today's score, the weakest trait, the contribution to a team and future offspring value answer different questions.
+* **Can variety help?** After a change, offering eight distinct stored founders once rather than eight copies of one raised later mean score by 0.0228. The median effect was zero. In a separate closed experiment, spending 100 generations seeking novelty preserved later options at a substantial earlier score cost.
+* **When should a reserve be used?** With the same number of introductions and a cap of two per generation, prompt access after a change gained 0.0164 over regular access in a separate repeat test. Hidden screen misses rose from 0.62% to 1.05%. Verify measurement reliability and the cost of delays before using this result to guide decisions.
+
+The long runs use four groups of three artificial benefits. Stable keeps 85% of the score on one group. Shift moves that weight to a different group five times. The earlier three-benefit pilot below used a different definition.
+
+## What does a random place buy in the earlier pilot?
 
 [Explore 12 rules](https://bionicles.github.io/sweetpotato/#selection) · [SP-04 comparison](research/exploration.md) · [Design](research/SP04.md) · [Results](reports/SP04/contrasts.csv)
 
@@ -33,12 +45,12 @@ Two experiments each evaluated 24 rounds of choosing eight of 48 simulated candi
 * [SP-01 results](reports/) and [SP-02 results](reports/SP02/) include every development and validation run, averaged trajectories, world-level differences and decision summaries. The [Blood audit](blood/README.md) checks paired sums in a separate language.
 * [Glossary](research/glossary.md) defines crop science, statistics and software terms. The site works offline from [docs/index.html](docs/index.html) with no remote code or data requests.
 
-## Reproduce v0.2.0
+## Reproduce v0.3.0
 
 Use Git, Python 3.12.14 and the pinned numerical packages. The tested computer ran 64-bit Debian Linux. Run these commands from a fresh directory. The file check verifies the downloaded copy. The replay rebuilds the evidence in a separate folder and compares it with the archived results.
 
 ```sh
-git clone --branch v0.2.0 --depth 1 https://github.com/bionicles/sweetpotato.git
+git clone --branch v0.3.0 --depth 1 https://github.com/bionicles/sweetpotato.git
 cd sweetpotato
 sha256sum -c SHA256SUMS
 python3 -m venv .venv
@@ -48,13 +60,13 @@ python3 -m unittest discover -s checks -v
 OPENBLAS_NUM_THREADS=1 python3 -m checks.replay
 ```
 
-Exact reproduction covers 22 files including arrays, tables, decisions and the interactive page. Arithmetic libraries and processor differences can affect the last digits. Investigate differences before citing results. Checksums identify file changes relative to this version. They cannot establish scientific validity.
+Exact reproduction covers 53 files including arrays, tables, decisions and the interactive page. Arithmetic libraries and processor differences can affect the last digits. Investigate differences before citing results. Checksums identify file changes relative to this version. They cannot establish scientific validity.
 
 **Optional report checks.** Install `requirements-reports.txt` in the same environment. The tested setup used Chromium 156 at `/usr/bin/chromium`, Playwright 1.62.0, Pandoc 3.1.11.1 and Liberation fonts. Run `python3 -m checks.browser` to exercise both screen sizes offline and `python3 -m checks.print_report` to reprint the study manuscripts. PDF metadata and screenshots can vary by device and date. Check the archived files before reprinting. See [Blood instructions](blood/README.md) for the optional independent calculation.
 
 ### How to read the data
 
-SP-01 and SP-02 use independent simulated populations for development and validation. SP-04 uses a new set of 192 worlds (stream 6) without tuning. Stream identifiers are 1 and 2 for SP-01, 3 and 4 for SP-02. The shared seed is 30012027. Event channels 1–5 cover founders, offspring, measurement noise, repeat measurements and the lottery. The same events are paired within a comparison. Study-specific estimates must be compared against their own controls. Development data and now-public validation cases must never be used as fresh confirmation.
+SP-01 and SP-02 use independent simulated populations for development and validation. SP-04 uses a new set of 192 worlds (stream 6) without tuning. Stream identifiers are 1 and 2 for SP-01, 3 and 4 for SP-02. Long-run streams are 71 through 77. See the [data guide](research/data.md) for axes, diagnostic checks and an independent calculation. The shared seed is 30012027. Event channels 1–5 cover founders, offspring, measurement noise, repeat measurements and the lottery. The same events are paired within a comparison. Study-specific estimates must be compared against their own controls. Development data and now-public validation cases must never be used as fresh confirmation.
 
 | File | Meaning |
 |---|---|
@@ -68,4 +80,4 @@ SP-01 and SP-02 use independent simulated populations for development and valida
 
 ### Version history and updates
 
-The SP-01 design was recorded at `920efc0` and its choice at `b97e38b`. The SP-02 design and choice are `13523cb` and `30fda85`. The SP-04 comparison and amendment are `0b37abc` and `57f6a5d`. The release tag identifies the complete analysis and public page. Before publishing a new version, update VERSION and the dated interpretation, rerun the checks, review the changed assumptions, refresh SHA256SUMS, create a new tag and publish only the checked docs directory to the gh-pages branch. Keep prior study locks and release tags intact.
+The SP-01 design was recorded at `920efc0` and its choice at `b97e38b`. The SP-02 design and choice are `13523cb` and `30fda85`. The SP-04 comparison and amendment are `0b37abc` and `57f6a5d`. The long-run plan and training locks are `af1efdf` and `8f8e0ef`. Additional prospective checks were defined in `b09d45e`, `6780061` and `feff106`. The release tag identifies the complete analysis and public page. Before publishing a new version, update VERSION and the dated interpretation, rerun the checks, review the changed assumptions, refresh SHA256SUMS, create a new tag and publish only the checked docs directory to the gh-pages branch. Keep prior study locks and release tags intact.

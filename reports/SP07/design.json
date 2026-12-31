@@ -1,0 +1,24 @@
+{
+  "arms": [
+    "feedback-0-3-8",
+    "random-0",
+    "tournament"
+  ],
+  "settings": [
+    "none",
+    "regular",
+    "placebo",
+    "triggered"
+  ],
+  "worlds": 96,
+  "metrics": [
+    "value",
+    "diversity",
+    "variable",
+    "exceed",
+    "random",
+    "active",
+    "candidate_value"
+  ],
+  "seed": 74
+}

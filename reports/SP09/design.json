@@ -1,0 +1,22 @@
+{
+  "arms": [
+    "feedback-0-3-8"
+  ],
+  "settings": [
+    "regular",
+    "delay-0",
+    "delay-5",
+    "delay-15"
+  ],
+  "worlds": 96,
+  "metrics": [
+    "value",
+    "diversity",
+    "variable",
+    "exceed",
+    "random",
+    "active",
+    "candidate_value"
+  ],
+  "seed": 77
+}

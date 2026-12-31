@@ -1,0 +1,46 @@
+# Which decisions should we investigate next?
+
+These are testable proposals. [Long-run results](long.md) distinguish completed experiments from hypotheses. [Definitions](glossary.md).
+
+## Start by specifying whom the eight parents serve
+
+Suppose three candidates have scores for yield, eating quality and drought performance. A, B and C score (0.95, 0.85, 0.20), (0.69, 0.69, 0.69) and (0.30, 0.65, 0.98). All three are on the first Pareto front, meaning that no candidate is better in one trait and at least as good on every other trait.
+
+* Under 60%, 30% and 10% weights, A wins with 0.845. B wins if each trait must reach 0.60. C wins under a drought-first objective.
+* If the group must supply at least one outstanding option for each of the three uses, A and C together average 0.927 across the best available values for each use. A plus B average 0.830. This group measure only makes sense if different plants can serve different users. A consumer cannot eat the yield from one clone and the flavor from another.
+* No number above identifies the best parent. That requires estimating the distribution of offspring from feasible pairings, time to obtain them and the cost of losing related material.
+
+For many objectives, first impose explicit, independently verified requirements. A high yield cannot compensate for a failed safety test. Second, collapse correlated measurements of the same outcome so that measuring starch five ways does not buy five votes. Third, define a small set of alternative end uses and adverse scenarios with meaningful units, costs and comparison varieties. Finally, rank **the additional benefit of each proposed parent or cross to the group already chosen**. Repeat the ranking under plausible preference changes. Report which parents are consistently valuable and what would reverse the decision.
+
+### A decision rule worth implementing
+
+Let S be the chosen group. Let U(s, i) be the estimated value of entry i for scenario s and p(s) the weight of that scenario. For multiple end uses, compare groups by the weighted average of the best available value for each use, minus the cost of failures and testing. The incremental value of adding i is the score of S with i minus that of S alone. A redundant high scorer can add very little. For future parents replace the best entry with the predicted performance of feasible offspring, using a conservative estimate when data are scarce. Require minimum coverage of priority uses under uncertain forecasts. Do not optimize a single index until these assumptions are written down.
+
+A **robust** rule seeks choices that still work under several credible assumptions. A useful comparison is the largest plausible regret, meaning the gap between the chosen group's result and the best group had the scenario been known. Compare average gain, bad-season loss and the number of suitable options remaining after one parent's failure. Do not invent monetary exchange rates for incomparable outcomes.
+
+## Ranked research backlog
+
+The first four experiments address specific observations in the current data. The rest challenge the assumptions behind them. Every proposal needs fresh test cases, equal information and a record of failures.
+
+| Priority | Idea and distinguishing test | Reason to abandon or redirect |
+|---|---|---|
+| 1 | **Price an early warning.** In SP-09 immediate access helped and a five-generation delay lost the mean advantage. Vary announcement reliability, false alarms, retrieval delays and advance notice. Compare opening a reserve early with waiting for confirmation. | Net advantage disappears after realistic storage and false-alarm costs. |
+| 2 | **Retest the most consequential choices.** Reserve measurement capacity for uncertain new entries that would displace an incumbent. Match spending against random retesting and fewer candidates. Count hidden misses separately from the main score. | The repeated measurement shares the same errors, or the missed opportunity from fewer candidates outweighs the gain. |
+| 3 | **Separate a commercial pool and an exploration pool.** Allocate 48 places across two independent groups. Keep novelty-seeking material in the smaller group. Transfer only candidates that improve the main group under a measured new need. Include all extra propagation and tracking costs. | The earlier score loss or transfer delay is larger than the later benefit. |
+| 4 | **Challenge the ratio result directly.** The pause-only controller slightly exceeded the more complex adaptive one. Randomly shift the pause dates while matching the cumulative number of random selections. Compare an eight-round pause with a pause ending when measured offspring gains flatten. | Apparent improvements vanish against equally timed controls or fail under unfamiliar change frequencies. |
+| 5 | **Preserve variation in likely future directions.** Compare ordinary genetic diversity to the spread of predicted outcomes under plausible future profiles. Add variation only where current candidates offer little coverage. Hide one profile entirely during training. | Gains vanish on the unseen priority or merely reward correlated copies of one trait. |
+| 6 | **Make novelty earn its place.** Require a minimum credible performance first. Then rank unusual trait combinations by distance from previous selections. Compare a four-generation archive, a lifetime archive and one that forgets obsolete goals. | Outliers disappear on repeat measurement, indicating novelty was measurement error. |
+| 7 | **Test a family safeguard.** Cap the number of siblings before reserving random places. Compare with the same number of parents chosen to limit average relatedness. | Retaining family labels fails to preserve useful inherited differences or forces unacceptable losses. |
+| 8 | **Forecast the value of an additional cross.** Compare the expected best of several offspring to parental average. Test whether apparent improvements survive independent offspring data and unequal numbers of successful crosses. | Success depends on assuming too many viable offspring or taking advantage of uncertain predictions. |
+| 9 | **Challenge the first front.** Compare scores using a small number of meaningful improvement thresholds, alternative weight directions and one slot per underserved use. A candidate must improve enough to matter to a user. | A small change in units or measurement uncertainty reverses the order. |
+| 10 | **Test random priority order.** For each place, shuffle traits, keep entries within a tolerance of the best on the first trait, then continue through remaining traits. Compare to tournament selection. This is a form of lexicase selection. | Chance trait order dominates the decision, including on repeated measurements. |
+| 11 | **Simulate forecast disagreement.** Maintain several plausible models of inheritance and environmental response. Choose candidates valuable under multiple models or worth testing because the models disagree. Keep part of the budget for random audits. | Disagreement concentrates on known data errors or never predicts model improvement. |
+| 12 | **Test diversity loss under different mating rules.** Hold the chosen parents fixed. Compare random mating, balanced contributions and pairing less-related feasible parents. Track variation lost in selection versus reproduction. | A policy's gain was caused by an unrealistic equal-fertility assumption. |
+| 13 | **Separate slow drift from sudden change.** Replace abrupt changes with gradual reweighting, oscillations, long stable periods and surprises that never reverse. Score policies on unfamiliar schedules. | The controller exploits the regularity of the five simulated changes. |
+| 14 | **Estimate the cost of an irreversible loss.** Remove one family, site, laboratory or stored entry at a time. Measure how much time, cost and attainable benefit are lost. Use the result to prioritize backup capacity. | The procedure repeatedly spends on easily replaced options. |
+| 15 | **Optimize the optimizer.** Give a fixed grid, random parameter search, and a model-guided search identical compute budgets. Rank them by regret versus a high-budget reference on new problem families. Include time spent choosing settings. | More complex search wins only on the family used to develop it. |
+| 16 | **Try to break the simulator's winner.** Find plausible combinations of error correlation, founder loss and scarcity that reverse the ranking. Confirm each reversal in independently simulated cases. Prioritize measuring the assumptions that most often change the decision. | The reversal requires incompatible assumptions or an out-of-range model. |
+
+## Next recommendation
+
+Build the timing and confirmation study first. Treat the extra hidden misses under immediate access as a separate constraint. Compare regular, prompt, delayed and false-alarm access under common cost, capacity and screen requirements, using a simple fixed ratio and tournament alongside the dynamic rule. Record how long each introduction takes to produce verified usable material. If the benefit cannot survive that delay, the next investment should be measurement reliability or shortening the decision calendar. Expanding the optimization software would have little value in that case.

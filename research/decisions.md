@@ -32,3 +32,15 @@ Arrays use world × candidate × feature before aggregation. Hidden truth is nev
 ## Duplication audit
 
 The test suite scans the Python research package for matching nontrivial function bodies by parsed syntax and checks dependency direction. Both experiments share selection, simulation, interval, decomposition and reporting logic. Data exports, human-readable summaries and the independent arithmetic checks deliberately repeat results for audit. Manual review must still check semantically equivalent logic, hard-coded dimensions, explanatory text and visual labels. A syntax test cannot prove absolute modularity or absence of duplication. Review each new rule by asking what existing rule it replaces.
+
+## Long-horizon additions · v0.3.0
+
+| Record | Choice and reason | Cost or reversal condition |
+|---|---|---|
+| 009 · accepted | Give the 300-generation studies one common transition function, `twin.horizon.engine.step`. Use a policy receiving only measurements, marker counts and time since an announced change. Feed candidate sources through the optional `source` argument. | The short pilot remains frozen. Both versions reuse the scoring transformation, founder generator, ordinary rules, pairing statistics and output helpers. Merge version-specific state transitions only if identical pilot reproduction survives. |
+| 010 · accepted | For speed, tabulate all 20 equally likely ways to draw three copies from six. Validate counts independently by enumerating combinations. | This is an independent-position toy model. It cannot substitute for linked chromosome inheritance. Regenerate a separate transfer model for another crop. |
+| 011 · accepted | Use one world as the independent unit. Multiple dates, offer rotations and generations are averaged before constructing paired intervals. | Retains fewer independent observations than treating every plant as a new experiment. This prevents misleadingly narrow intervals. |
+| 012 · accepted | Freeze two controllers before validation and use untouched worlds for later transfer and timing questions. Keep descriptive comparisons separate. | Additional reach beyond these cases requires new evidence. No routine promotion based on an exploratory leaderboard. |
+| 013 · accepted | Store the raw history arrays in compressed numerical files. Embed only aggregate sequences in the offline page. | The largest archive is about 41 MB. If adding many studies, move immutable arrays to a versioned data release with content checksums. |
+
+The Python syntax duplication scan includes the horizon package via a recursive scan. The test covers matching substantive function bodies and named dependency restrictions. A reviewer still has to inspect shared assumptions. Every reserve calendar uses the same cursor and draw logic, each policy pair uses the common transition, and the pilot and long runs share the interval calculation. The old and new score schedules are versioned separately to prevent an edit to one experiment from silently changing the other.

@@ -70,3 +70,22 @@ Here “synthetic” or “in silico” means made by computer simulation. A **d
 | Python, NumPy, SciPy, Blood | Python is the primary programming language. NumPy handles numerical arrays and SciPy statistical functions. Blood is an experimental language used for a separate arithmetic check. |
 | Compiler, LLVM IR, GCC, fixed point | A compiler translates programs into executable instructions. LLVM is a compiler toolkit and IR is its intermediate representation. GCC is the GNU compiler collection used to link the executable. Fixed point stores decimals as scaled integers. |
 | PCG64, BLAS, CPU | PCG64 is the numerical random-sequence generator. BLAS is a collection of basic linear algebra operations. CPU means the computer's main processor. A thread is one sequence of work on a processor. |
+
+## Long-run studies
+
+| Term | Meaning here |
+|---|---|
+| Founder, reserve, bank, introduction | A founder is a member of the original population. A reserve or bank stores copies for possible future use. An introduction returns a stored copy to a candidate place. |
+| Closed and open | Closed uses descendants only. Open in SP-05 replaces two of the 48 candidate places every fifth generation with stored entries. A return need not advance. |
+| Stable and Shift in SP-05 | These use a separate 12-benefit model. Stable gives one group of three benefits 85% of the weight throughout. Shift changes the favored group five times. The other nine share 15%. |
+| Feedback, adaptive ratio, pause | A feedback rule uses its present observations to change future actions. Here the number of random places changes with diversity loss. A pause temporarily assigns all places by weighted score. |
+| Novelty, archive, nearest neighbor | Novelty means distance from earlier measured trait combinations. The archive remembers the last four selected groups. A nearest neighbor is the earlier plant with the most similar measured benefits. |
+| Genetic distance versus novelty | The first uses differences in inherited variant counts. The second uses observed benefits, including measurement error. Either can be large when the other is small. |
+| Variable position, fixation | At a variable genetic position both modeled versions remain in the population. Fixation means only one version remains. The closed model cannot restore the lost version. |
+| Matched intervention, branch, carryover | Change one feature deliberately, starting from a common state. A branch is one possible continuation of that state. Carryover means effects of past choices that persist after the rule changes. |
+| Interaction, sorting-only control | Here the interaction subtracts the wide-versus-narrow difference under stable priorities from the same difference after a shift. The control replaces offspring with exact plant copies to see whether sorting alone can create the effect. |
+| Development grid, locked rule, ablation | A grid lists settings to try. A locked rule is fixed before new tests. An ablation removes one component to see whether it contributed. |
+| Mean, early, late and final in SP-05, SP-07 and SP-09 | Mean covers all 300 generations, early covers the first 15 beginning with each change, late covers the last 50, and final is generation 300 alone. Stable uses matching dates. |
+| Maximin, niche, quality diversity | Maximin ranks by the worst benefit. A niche is a category of plants sharing a feature. Quality diversity seeks high-performing examples in several categories. |
+| Uniform, independent and paired | Uniform gives each eligible option equal chance. Independent worlds do not share random histories. Paired policies encounter common underlying events in a given world. |
+| NPZ | A compressed file holding named numerical arrays. Open with NumPy, keeping object deserialization disabled. |

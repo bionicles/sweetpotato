@@ -31,6 +31,26 @@ with sync_playwright() as pw:
         assert 'Pareto spread' in page.inner_text('#selectedRule')
         page.click('#mixes')
         assert page.evaluate('document.body.scrollWidth<=innerWidth')
+        assert page.locator('#challenger option').count() == 20
+        assert '+0.0031' in page.inner_text('#longCard')
+        assert '99.7%' in page.inner_text('#frontBars')
+        assert '+0.0228' in page.inner_text('#forkCard')
+        page.click('#copies')
+        assert '+0.0666' in page.inner_text('#forkCard')
+        page.select_option('#forkTarget', 'stable')
+        assert '0.0000' in page.inner_text('#forkCard')
+        assert '+0.0164' in page.inner_text('#timingNote')
+        for condition in ['closed-stable', 'open-shift', 'closed-shift', 'open-stable']:
+            page.select_option('#setting', condition)
+            for signal in ['value', 'diversity', 'exceed', 'random']:
+                page.select_option('#signal', signal)
+                assert 'NaN' not in page.locator('#longchart').inner_html()
+        page.locator('#generation').fill('300')
+        assert 'Generation 300' in page.inner_text('#seatNote')
+        for name in page.locator('#challenger option').evaluate_all('els=>els.map(t=>t.value)'):
+            page.select_option('#challenger', name)
+            assert 'NaN' not in page.inner_text('#longCard')
+        assert page.evaluate('document.body.scrollWidth<=innerWidth')
         page.click('#second')
         assert page.locator('#trajectory polyline').count() == 2
         for field in ('exceed', 'diversity', 'brier', 'value'):

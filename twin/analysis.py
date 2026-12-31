@@ -11,9 +11,9 @@ from .study import OUT, DESIGN, CELLS, STUDIES, SPLITS, run, write, measured_pro
 from .weather import climate
 
 
-def interval(x):
+def interval(x, coverage=.95):
     mean = x.mean()
-    radius = t.ppf(.975, len(x)-1)*x.std(ddof=1)/np.sqrt(len(x))
+    radius = t.ppf((1+coverage)/2, len(x)-1)*x.std(ddof=1)/np.sqrt(len(x))
     return dict(mean=mean, low=mean-radius, high=mean+radius)
 
 

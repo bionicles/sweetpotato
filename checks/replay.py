@@ -4,6 +4,7 @@ from twin.study import study, OUT
 from twin.analysis import summarize
 from twin.render import render
 from twin.compare import compare
+from twin.horizon.replay import reproduce
 from pathlib import Path
 
 
@@ -14,8 +15,9 @@ def replay():
             study(phase, root, study_id=name)
         summarize(root)
     compare(target/'SP04')
+    reproduce(target)
     render(target)
-    outputs = {p.relative_to(OUT) for p in OUT.rglob('*') if p.suffix in ('.json', '.csv', '.npy', '.html')}
+    outputs = {p.relative_to(OUT) for p in OUT.rglob('*') if p.suffix in ('.json', '.csv', '.npy', '.npz', '.html')}
     outputs.add(Path('../docs/index.html'))
     for rel in sorted(outputs):
         if not cmp(OUT/rel, target/rel, shallow=False):

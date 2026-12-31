@@ -1,0 +1,42 @@
+{
+  "arms": [
+    "feedback-0-3-8",
+    "random-0",
+    "random-1",
+    "random-2",
+    "random-3",
+    "random-4",
+    "random-5",
+    "random-6",
+    "random-7",
+    "random-8",
+    "feedback-0-3-0",
+    "pause-only",
+    "tournament",
+    "front",
+    "spread",
+    "novel-8",
+    "novel-2",
+    "distant",
+    "weakest",
+    "specialists",
+    "niches"
+  ],
+  "settings": [
+    "closed-stable",
+    "closed-shift",
+    "open-stable",
+    "open-shift"
+  ],
+  "worlds": 96,
+  "metrics": [
+    "value",
+    "diversity",
+    "variable",
+    "exceed",
+    "random",
+    "active",
+    "candidate_value"
+  ],
+  "seed": 72
+}

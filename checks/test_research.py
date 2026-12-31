@@ -110,7 +110,7 @@ class Invariants(unittest.TestCase):
 
     def test_boundaries_and_duplicate_functions(self):
         bodies = {}
-        for p in Path('twin').glob('*.py'):
+        for p in Path('twin').rglob('*.py'):
             tree = ast.parse(p.read_text())
             for node in ast.walk(tree):
                 if isinstance(node, ast.FunctionDef) and sum(1 for _ in ast.walk(node)) >= 20:
