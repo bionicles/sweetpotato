@@ -55,10 +55,10 @@ def spread(x, scores, eligible, lottery, *, count):
         # Only the group straddling the capacity boundary needs a spacing rule.
         partial = (room > 0) & (group.sum(1) > room)
         full = (room > 0) & ~partial
-        result[group & full[:, None]] = 10
+        result[group & full[:, None]] = x.shape[2]+3
         if partial.any():
             sub = group[partial]
-            result[partial] = np.where(sub, np.minimum(gaps(x[partial], sub), 4)+1,
+            result[partial] = np.where(sub, np.minimum(gaps(x[partial], sub), x.shape[2]+1)+1,
                                        result[partial])
         selected |= group & (room > 0)[:, None]
         pool &= ~group
