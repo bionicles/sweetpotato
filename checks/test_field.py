@@ -1,14 +1,13 @@
 """Recheck the field evidence, calendar, optimization and input boundaries."""
 from pathlib import Path
 import json
-import subprocess
 import unittest
 from tempfile import TemporaryDirectory
 from statistics import mean
 import numpy as np
 from twin.field import benchmark,pack,read_data
 from twin.weather import climate
-from twin.render import field_library
+from twin.browser_engine import execute
 from twin.model import Dosage, Design
 
 
@@ -31,8 +30,8 @@ class Field(unittest.TestCase):
 
     def test_daily(self):
         weather=pack()['weather']
-        self.assertEqual(np.shape(weather),(35,153,2))
-        for r in climate():
+        self.assertEqual(np.shape(weather),(35,184,2))
+        for r in climate()+climate(Path('evidence/october.dly'),months=[10]):
             from datetime import date
             i=(date(r['year'],r['month'],1)-date(r['year'],5,1)).days
             rain,high=zip(*weather[r['year']-1991][i:i+r['PRCP_days']])
@@ -42,6 +41,4 @@ class Field(unittest.TestCase):
     def test_planning(self):
         data=dict(version=Path('VERSION').read_text().strip(),**pack())
         data['expected']=Dosage().diversity(np.array([[l['markers'] for l in data['panel'][1:4]]]),Design())[0]
-        code=field_library()
-        checks=Path('checks/field.cjs').read_text()
-        subprocess.run(['node','-e',code+'\n'+checks],input=json.dumps(data),check=True,text=True)
+        execute('field',data)

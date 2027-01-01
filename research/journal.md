@@ -108,3 +108,17 @@ The 12-plot example previously rounded five jobs up by an extra tenth of an hour
 37 tests passed. Independent checks verified every selected schedule against dates, hours, equipment, material and field limits in the example. Exhaustive combinations of support dates matched the search counts for two weekday calendars. An initial test undercounted the number of scenarios. The corrected check uses two modes times five base cases, 28 calendars, twelve closures and two follow-ups, giving 94 rows and 94,752 candidate evaluations.
 
 The full replay matched 73 files byte for byte. Mobile tests at 320 and 390 pixels created a closure, moved a job, checked both exports, loaded a second trial, rejected repeat bookings, added example stock, diagnosed the space shortage, found the 70 feasible choices and reopened the plan. Initial tabs passed automated accessibility checks in both themes. The wider planner and earlier research page also passed offline exercises. Tested practice plans from tagged 0.5.0 and 0.6.0 pages. Both kept the starting yield estimate and preferred lines. Checked the two additional pages of the 28-page report. No local crew, inventory or independent field measurements were available to validate these assumptions.
+
+### 24 · 1 January 2027 · The first Charleston harvest check
+
+Read the [published trial](https://doi.org/10.1017/wet.2022.99) before recording [SP-14](SP14.md) in 6750460. This was a retrospective check. Transcribed 96 numbers and comparison labels, then checked them against a separate extraction of the publisher's tables. The all-line and all-treatment marketable averages differ by about 66 kilograms per hectare in 2019. The paper provides no raw plots to reconcile them. Kept the two questions separate.
+
+June planting and a 120-day season exposed an incomplete weather window. Added October from the same archived airport download. Compared measured trial rainfall with 120 days at the airport. The paper's second year had 26.42 centimeters more rain than its first. The corresponding airport difference was only 11.34. Dates, field locations and water applications need separate evidence.
+
+The [comparison](charleston.md) gave a warning for planning. Automatic watering missed high on every line. Reusing each line's earlier marketable weight missed by 3,136 kg/ha on average versus 6,460 with that model. Neither error identifies the effect of irrigation. Kept the response curve unchanged and added a rain-only alternative. The strongest observed choice by insect injury deserves another test. No inference about inherited resistance follows from these two years.
+
+### 25 · Version 0.8.0 verification
+
+41 tests passed. Replacing all weather from 2019 onward changed the reporting totals but left every earlier-weather estimate unchanged. Checked 84 possible shortlists and both tied options. Verified all 180 estimates against the intended outcomes and checked the error summaries. The full replay matched 80 files. Rechecked both pages after clarifying the date search description.
+
+The offline planner exercised selecting and replacing lines, changing the weeding budget, the rain-only plan, two consecutive harvests and review downloads. Automated accessibility checks passed on tested screens at 320, 390 and 1,280 pixels across system light and dark settings. The earlier reader passed at 390 and 1,380 pixels. Reviewed both new pages of the 30-page report. Next, test repeated lines against more independent seasons, preserving field management, outcome units and timing.

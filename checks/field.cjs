@@ -186,3 +186,30 @@ assert.equal(m.tasks({...later,start:'05-01',book:{...later.book,flex:true}})[0]
 assert.deepEqual(test(later).weather,r.weather);
 assert.throws(()=>t.check({...p,book:{...p.book,decision:'05-02'}},roster));
 assert.throws(()=>t.check({...p,book:{...p.book,decision:'02-29'}},roster));
+
+// Printed 2018 and 2019 season dates and the same comparison line at two ages.
+const june={...p,start:'06-19',year:2019,days:120};
+t.check(june,roster);
+assert.equal(m.harvest(june),'2019-10-17');
+const season=m.search(june,roster,[]);
+assert.equal(season.tried,1792);
+assert.equal(season.rainOnly.p.water,0);
+near(season.rainOnly.paid,m.search({...june,waterBudget:0},roster,[]).best.paid);
+near(test(june).weather.find(w=>w.year===2019).rain,582.1);
+const june18={...june,start:'06-20',year:2018};
+near(test(june18).weather.find(w=>w.year===2018).rain,468.7);
+assert.equal(m.harvest(june18),'2018-10-18');
+const priorId=all[2].id,plotGroup=all.filter(o=>o.id===priorId);
+const forecastLast=previousHarvest(next,priorId,all,m.cutoff(next));
+near(forecastLast.total,plotGroup.reduce((s,o)=>s+o.pounds*43560/o.area,0)/plotGroup.length);
+assert.equal(previousHarvest(next,priorId,plotGroup.map((o,i)=>i?o:{...o,available:m.cutoff(next)}),m.cutoff(next)),null);
+assert.equal(previousHarvest(next,priorId,plotGroup.map((o,i)=>i?o:{...o,status:'missing'}),m.cutoff(next)),null);
+assert.equal(previousHarvest({...next,year:2029},priorId,plotGroup,'2029-04-01'),null);
+const repeated=t.score(test(next,all),all);
+const report=compareHarvests(repeated);
+assert.equal(report.n,12);
+assert.equal(report.rows.length,2);
+assert.equal(compareHarvests(t.score(r,all)).n,0);
+assert.equal(reviewFile(repeated,t.csv).trim().split('\n').length,13);
+const v7=structuredClone(state);v7.version='0.7.0';
+assert.deepEqual(t.restore(JSON.stringify(v7)),state);

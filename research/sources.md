@@ -34,3 +34,13 @@ The [reader](../twin/weather.py) divides tenths by ten and drops missing values 
 * [Gneiting and Raftery on proper scoring](https://doi.org/10.1198/016214506000001437) and [Howard et al. on confidence sequences](https://doi.org/10.1214/20-AOS1991) give statistical background. The plan's simple bound uses a sum of error allowances across looks.
 * [BrAPI](https://brapi.org/) is a standard for exchanging breeding data. [MIAPPE](https://www.miappe.org/) defines minimum information for reporting plant measurements. Check local fields against both before exporting.
 * [AAE reference](https://github.com/CHSZLab/AgenticAlgorithmEngineering/blob/main/AAE.md) informed the research loop only. AAE means Agentic Algorithm Engineering, a process of testing an algorithm change against a stated prediction. No code was copied or contributed upstream.
+
+## Charleston harvests and October weather
+
+[Wadl and colleagues (2023)](https://doi.org/10.1017/wet.2022.99) provide local evidence on nine lines, weeding, marketable size grades and insect injury at the U.S. Vegetable Laboratory. See the [source, license and transcription check](../evidence/trials/README.md#charleston-field-experiment) and [SP-14](charleston.md). These are summaries. They cannot identify a particular line's response to extra weeding.
+
+The planner adds [October](../evidence/october.dly) from the same archived station download described above. This gives 1,085 additional complete days, 6,440 in total. The earlier five-month weather chart keeps its original extent.
+
+```sh
+LC_ALL=C grep -E '^USW00013880(199[1-9]|20[01][0-9]|202[0-5])10(PRCP|TMAX)' USW00013880.dly > october.dly
+```

@@ -87,3 +87,19 @@ footer{border-top:1px solid var(--line);padding:22px 0;margin-top:26px}
 #jobs .cols>div{min-width:0}
 @media(max-width:370px){.month{padding:11px}.calendar{gap:2px}.month .flex{gap:3px}}
 @media print{.calendar button{display:block;color:black!important}.month .flex button{display:none}#demoWork,#addBooking,#workOptions{display:none}}
+.localLink{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:14px;padding:15px 18px;margin:14px 0 0;text-decoration:none;background:var(--card)}
+.localLink b{display:block;margin-top:3px;font:600 19px/1.2 Georgia}.localLink>span:last-child{font-size:26px}
+.localStrip{max-width:530px}#local .sheet{align-self:start}
+#local label{margin-block:12px}
+#local .lineChoice{display:flex;align-items:center;gap:7px;margin:0;padding:10px 4px;border-top:1px solid var(--line);cursor:pointer}
+.lineChoice:has(:checked){background:var(--soft)}
+.lineChoice>span{flex:1;min-width:0}.measure{display:grid;grid-template-columns:auto 63px;gap:8px;align-items:center;line-height:1.25;font-size:14px;font-variant-numeric:tabular-nums;text-align:right}
+.measure i,.chip{height:8px;border-radius:2px;display:inline-block}.chip{width:20px}
+#local .first{background:var(--muted)}#local .later{background:var(--amber)}
+.localScore{font:600 30px/1.2 Georgia;color:var(--link)}
+.reader{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#local .cols>div{min-width:0}#localLegend{font-size:14px}#localLegend p{margin:0 0 6px}
+#local h3{margin-top:18px}
+
+#localBrief{background:var(--soft);padding:8px;font-size:14px;font-weight:650;position:sticky;top:0;border-radius:6px;z-index:1}
+.otherOption{margin-top:24px}

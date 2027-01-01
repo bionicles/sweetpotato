@@ -358,21 +358,21 @@
     [
       "Weather and water",
       "Partial",
-      "Daily records from 35 seasons and a seasonal watering limit drive a simple soil water estimate. The airport is a proxy for the farm.",
+      "The planner has six months of weather per year and a soil water estimate. Published Charleston rain and airport totals can differ. Field application dates are unknown.",
       "Field rain, daily highs, soil moisture, drainage and irrigation logs",
       "Predict moisture and stress periods in a separate year."
     ],
     [
       "Yield and dry matter",
       "Partial",
-      "Published benchmarks and plot updates support scenarios. Local forecast accuracy is unknown.",
+      "Two Charleston seasons allow a historical test on nine line averages. No independent later plots, local dry matter series or delivery weights.",
       "Repeated local yields, checks, root weights and drying methods",
       "Beat a simple comparison on future farms and years."
     ],
     [
       "Other traits",
       "Partial",
-      "Earlier quality, color, nutrition, storage and damage measurements can constrain the shortlist. They cannot predict future values or certify food safety. Cold, salt and flooding responses remain uncalibrated.",
+      "Local 2018 and 2019 insect injury counts are summarized by line. The app can check earlier quality measurements. It cannot predict resistance, flooding, cold or salt responses.",
       "Standardized assays, tasting results, exposure and site-specific loss records",
       "Check each trait independently across sites and seasons."
     ],
@@ -422,11 +422,13 @@
     "start": [
       "05-01",
       "05-15",
-      "06-01"
+      "06-01",
+      "06-19",
+      "06-20"
     ],
     "days": [
       95,
-      115,
+      120,
       1
     ],
     "water": [
@@ -572,13 +574,13 @@
     ]
   },
   "evidenceNotes": {
-    "histories": "35 airport seasons, each 1/35. Optional rain multiplier and temperature offset applied uniformly.",
+    "histories": "35 airport seasons, each 1/35. Optional rain multiplier and temperature offset applied uniformly. May through October for the planner, May through September for the historical chart.",
     "region": "North Carolina state yield and price 2017–25 are scale guesses for this trial. All years are used even when reviewing a historical plan.",
     "genetics": "Simulated cohort 111, nine lines, 30 independent positions, six copies each. Counts on imported lines are used for diversity only.",
     "water": "Soil and heat response are structural guesses. The endpoint is the Mozambique ratio, normalized to the demo season. Heat loss is capped at 0.25. Above 25% unmet demand the assumed loss rises linearly to total crop loss at 100% unmet demand, before applying the sensitivity multiplier.",
     "nursery": "Six directed pairings given equal effort, sample one response row per pairing with replacement, 512 trials using seed 8191. Fractional seeds per capsule rounded at random. Survival before selection is assumed perfect. Nursery costs are excluded.",
     "dates": "All jobs are draft offsets in calendar days. 1000 is harvest day, 1001 the next day. Each row gives offset, task, role, base hours and hours per plot. Last three entries are earliest and latest allowed shifts in days if flexibility is enabled, and the single equipment item assumed exclusive that day. These are guesses.",
-    "search": "Optimize three of up to eleven candidates, one fixed comparison, rain only and optional automatic watering up to a seasonal cap, three planting dates and 95, 105, 115 days plus the current age. Keep all other constraints fixed. Missing markers preclude a positive diversity floor.",
+    "search": "Optimize three of up to eleven candidates, one fixed comparison, rain only and optional automatic watering up to a seasonal cap, three default dates plus the selected date, 95, 105, 115 days plus the selected age up to 120 days. Keep all other constraints fixed. Missing markers preclude a positive diversity floor. The search adds the chosen planting date to the three standard dates if different. June 19 and 20 and a harvest age of 120 days accommodate the 2018 and 2019 Charleston study. The yield response beyond 115 days is extrapolated.",
     "controls": "The starting year, site, plot order seed, labels, active lines, form ranges, 2–4 repeats and allowable dates are design choices, not observed facts.",
     "forecast": "Low and high multipliers are one minus and plus margin. Cases are [direction, probability]. Missing observations are dropped. Zero harvest is a failure. Past results are not corrected for weather. Every planting option uses prior plot data available strictly before the planning date.",
     "costs": "One buyer and one price. No fixed costs beyond the user input, no interest, capital purchases, insurance or research value. Include setup separately if needed.",
@@ -588,7 +590,8 @@
     "followUp": "One independent uniform draw per nonempty group of held lines. Incomplete evidence takes priority over out-of-range values. This optional research sample is separate from the planned trial. A single draw cannot estimate reliability.",
     "screenStudy": "SP-12 thresholds of 25%, 30% and 35% dry matter are illustrative guesses. No buyer requirements are active by default. The site study differs from the app’s local years and cannot estimate its error rate.",
     "calendar": "One trial uses separate ordered days for each job. Staff limits are pooled hours across teams. One of each listed machine is assumed available unless booked. Field space is required from three days before planting through harvest inclusive. Flexible work is off by default. Moving an allowed job leaves expected yield and cost unchanged. Earliest dates break ties after minimizing number of changes and total distance. Default planning date is April 1, the earliest possible work day for May 1 planting. Only earlier imported plot and quality results are used. The user supplies intended bookings and inventory as known at that decision. Durations have two decimal places and round up once to the next tenth of an hour.",
-    "supply": "A slip is a young plant for setting out. The example needs 50 per plot regardless of area, set by the user. Availability means free counts after other commitments, inclusive of both dates, with no losses. Stock checks are off by default. Missing lines have zero usable stock when checked. No stock movements are inferred from the nursery illustration."
+    "supply": "A slip is a young plant for setting out. The example needs 50 per plot regardless of area, set by the user. Availability means free counts after other commitments, inclusive of both dates, with no losses. Stock checks are off by default. Missing lines have zero usable stock when checked. No stock movements are inferred from the nursery illustration.",
+    "localStudy": "Wadl and colleagues, 2023, DOI 10.1017/wet.2022.99. Annual averages from 2018 and 2019, with four field replicates. Approximate grade comparison only. Treating a line average as a starting value and using 1991–2018 airport weather are retrospective analysis choices. The two watering options do not reproduce measured field watering."
   },
   "traits": {
     "dry_pct": {
@@ -745,5 +748,15 @@
     "maxRows": 240,
     "defaultName": "Trial A",
     "decision": "04-01"
+  },
+  "baseDates": [
+    "05-01",
+    "05-15",
+    "06-01"
+  ],
+  "localExample": {
+    "price": 0.3,
+    "cost": 1600,
+    "basis": "Illustrative dollars per kilogram and extra dollars per hectare for comparing weed-free periods with cultivation alone. No observed price or labor cost."
   }
 }

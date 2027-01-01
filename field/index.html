@@ -27,6 +27,7 @@
 <p class="small">These are what-if estimates. The model has not been verified on this farm. Even a 100% result means only that every simulated case met the target.</p>
 <a href="#audit">Check the evidence</a></div></div>
 <div id="limits"></div>
+<a class="localLink" href="#local"><span><small>From the Charleston field trials · 2018–19</small><b>Which three lines would you keep?</b></span><span aria-hidden="true">→</span></a>
 <div class="cols">
 <div class="sheet"><h2>Set up the trial</h2>
 <p>One comparison line and three candidates. A line is a set of plants tracked under one name. The comparison stays in every plan.</p>
@@ -38,7 +39,7 @@
 <div class="actions"><button>Update plan</button><a href="#trials">Change lines</a></div>
 </form></div>
 <div><div class="sheet"><h2>Find a better plan</h2>
-<p>Try every group of three candidates with three planting dates, three harvest ages plus your own, and two watering options. Keep the comparison line and the number of repeats fixed.</p>
+<p>Try every group of three candidates with three planting dates and three harvest ages, plus your own dates and ages, and two watering options. Keep the comparison line and the number of repeats fixed.</p>
 <label>What matters most?<select id="goal"><option value="paid">Pounds the buyer accepts</option><option value="low">Pounds in a poor season</option><option value="dry">Dry matter in accepted roots</option><option value="net">Money left after trial costs</option></select></label>
 <p class="small">Automatic watering assumes equipment is available. Set the seasonal allowance to zero to exclude it. All options use records available before the planning date in Jobs. All estimates depend on assumptions.</p>
 <p id="workSummary"></p><p id="ruleSummary"></p>
@@ -50,7 +51,7 @@
 <p>Each bar uses one year of daily rain and high temperatures at Charleston International Airport. Select a year for details. These are simulated harvests under those conditions.</p>
 <div id="bars"></div><label>Weather year <input id="yearbar" type="range" min="1991" max="2025" value="2025"></label><output id="historical"></output>
 <details><summary>How to read the range and chance</summary>
-<p>Each of 35 years has equal weight. In each year we give the central estimate a 60% chance and the low and high cases 20% each. Their distance from the center is adjustable. These probabilities are guesses. The displayed range goes from the 10th to the 90th percentile. About one in ten modeled outcomes lies on either side, allowing for ties.</p><p>All lines share each season and the same good or bad surprise. We assume a reference drought loss when 25% of water demand goes unmet. Beyond that we increase loss toward total crop failure, before multiplying by your drought setting. This rule has no local test yet. Unmeasured field damage, cold, floods and sudden price changes can put a harvest outside this range.</p></details>
+<p>Each of 35 years has equal weight. In each year we give the central estimate a 60% chance and the low and high cases 20% each. Their distance from the center is adjustable. These probabilities are guesses. The displayed range goes from the 10th to the 90th percentile. About one in ten modeled outcomes lies on either side, allowing for ties.</p><p>All lines share each season and the same good or bad surprise. We assume a reference drought loss when 25% of water demand goes unmet. Beyond that we increase loss toward total crop failure, before multiplying by your drought setting. We have no matching measurements of daily water deficit from the field. Unmeasured field damage, cold, floods and sudden price changes can put a harvest outside this range.</p></details>
 </div>
 <div class="sheet" id="economics"></div>
 </section>
@@ -194,12 +195,76 @@
 <p>Use <b>ok</b> for a harvest, <b>failed</b> with two zero weights for a lost crop, or <b>missing</b> with blank measurements. Record total pounds, pounds passing the first sort and optional dry matter percent. In the last column, record pounds accepted at delivery if known. Include a zero there for a failed plot. The target chance can be checked only with every final weight at the planned plot sizes. Use a decimal point and no thousands separators. Keep every row, including plots you could not measure.</p>
 <div class="actions"><button class="light" data-save="plots">Blank plot sheet</button><button data-load="plots">Check completed sheet</button></div>
 <div id="review" role="status"></div></div>
-<div class="sheet"><h2>3. Track earlier seasons</h2><div id="log"></div>
+<div class="sheet"><h2>3. Track earlier seasons</h2><p>Check the model against reusing each line’s last harvest. Both estimates appear in the forecast download before you enter the next result.</p><div id="historyCheck"></div>
+<button class="light" data-save="agreement" id="saveComparison">Save plot comparisons</button><div id="log"></div>
 <p class="small">Only earlier records at this site available before the planning date influence estimates. Each measured plot counts once. The starting guess has the weight of three plots by default. Averages mix past growing conditions. This simple update cannot isolate inherited effects.</p></div>
 <input id="file" type="file" hidden>
 </section>
+<section id="local" hidden>
+<div class="eyebrow">Charleston, South Carolina · 2018 and 2019</div>
+<h1>Which three lines would you keep?</h1>
+<p>At the U.S. Vegetable Laboratory, the three lines with the highest share of roots free of visible insect damage in 2018 had the highest marketable yields in 2019. Picking by marketable yield itself kept only one of those three. Two seasons cannot tell us whether that pattern will repeat.</p>
+<div class="localStrip" id="localFact"></div>
+<p class="small">These are published averages for nine lines, each a group of plants tracked under one name. They stay separate from your trial. <a href="#plan">Return to your plan</a></p>
+<div class="cols">
+<div class="sheet"><h2>Choose using the first year</h2>
+<label>How should we pick three?<select id="localRule"></select></label>
+<p id="ruleNote" class="small"></p>
+<label>Compare a measurement<select id="localTrait"></select></label>
+<div id="localLegend"></div><div id="localBrief"></div>
+<div id="localRows"></div>
+<p class="small">Choose a line to add or remove it. Each bar starts at zero. Rows follow the 2018 measurement, highest first.</p>
+</div>
+<div>
+<div class="sheet"><div class="eyebrow">2019 harvest</div>
+<h2>How did your choices turn out?</h2>
+<div id="localResult" role="status"></div>
+<div id="localRules"></div>
+<p class="small">A random choice gives each of the 84 groups of three the same chance. A tie for third place on 2018 marketable yield gives two possible lists. The comparison averages both.</p>
+</div>
+<div class="sheet"><h2>What do these measures mean?</h2>
+<p>Total yield includes rejects. Marketable yield includes the U.S. No. 1 size grade plus smaller canning roots and larger saleable roots. It does not tell us how many pounds a particular buyer actually accepted.</p>
+<p>Uninjured means the share of roots, by count, without visible damage from the soil insects studied. That share tells us neither the weight of those roots nor whether the line inherited resistance.</p>
+<p class="small">kg means kilogram. A hectare (ha) is about 2.47 acres. One kg/ha is about 0.89 pounds per acre.</p>
+<details><summary>All measurements and study letters</summary>
+<p>Compare letters within the same year and measurement. Shared letters mean the authors’ test did not distinguish the averages at the 5% level. A range such as b–d includes b, c and d. A small numerical lead may be uncertain.</p>
+<div id="letterTable"></div></details></div>
+</div></div>
+<div class="sheet"><div class="eyebrow">Check predictions against measurements</div>
+<h2>Did the model beat using last year?</h2>
+<p>We used 2018 results to estimate 2019. For marketable yield, the simplest line-by-line estimate beat both watering scenarios. The automatic-watering scenario overestimated marketable yield for all nine lines.</p>
+<label>Outcome to check<select id="forecastTrait"></select></label>
+<div id="localErrors" aria-live="polite"></div>
+<p>Average miss ignores whether the prediction was high or low. Smaller is better. Average bias keeps the sign. Positive means too high. For the share without damage, errors are percentage points.</p>
+<details><summary>How did we make the estimates?</summary>
+<p>We tried the nine-line average, each line’s own value and two mixtures of the two. The field model started with each line’s total yield and marketable share. We gave each of 28 earlier airport weather years the same chance. We left 2019 and later weather out of those estimates.</p>
+<p>We used the reported dates and 120 growing days. The field received extra water when weekly rainfall fell short. The model uses either rain alone or a different automatic watering rule. The model estimates weight after sorting. The study graded after handling and storage. This is an approximate check made after publication.</p>
+<div id="localWeather"></div>
+<p>The paper reports trial rainfall. Airport totals run from planting until the day before the modeled harvest. The station and reporting windows can differ. We cannot attribute forecast error to rain alone.</p>
+</details>
+<details><summary>Inspect every prediction for this outcome</summary><div id="localForecasts"></div></details>
+<p><a href="#records">Check your own harvests in Records</a></p></div>
+<div class="sheet"><div class="eyebrow">A separate question about field work</div>
+<h2>Would extra weeding cover its cost?</h2>
+<p>All plots received cultivation. The study also compared keeping plots free of weeds by hand for two, three or four weeks. These results average across all lines. The study does not give the result for each line at each duration.</p>
+<form id="weedForm"><div class="fields">
+<label>Weeks free of weeds<select id="weedWeeks"><option>2</option><option>3</option><option selected>4</option></select></label>
+<label>Price per marketable kg ($)<input id="weedPrice" type="number" required min="0.001" max="1000" step="any"></label>
+<label>Extra cost per hectare ($)<input id="weedCost" type="number" required min="0" max="1000000" step="any"></label>
+</div><button>Compare both years</button></form>
+<div id="weedResult" role="status"></div>
+<p class="small">These starting prices and costs are guesses. The arithmetic assumes each extra kilogram sells at the same price. Include all extra costs. Recorded treatment differences were clear in 2018. In 2019 the authors’ test could not distinguish the yield differences. Neither year guarantees a return.</p>
+<details><summary>See the published marketable yields</summary><div id="weedReadings"></div></details>
+</div>
+<div class="sheet"><h2>Where the numbers came from</h2>
+<p>Researchers at the U.S. Department of Agriculture and Clemson University studied nine lines and four weed management conditions with four repeats in Charleston. We have their published averages. We lack the individual plot results, field costs, deliveries and subsequent breeding decisions.</p>
+<p><a href="https://doi.org/10.1017/wet.2022.99">Wadl and colleagues, 2023, Tables 4, 5 and 7</a> · <a href="https://creativecommons.org/licenses/by/4.0/">Attribution license</a>. We selected and rearranged measurements, compared lines and calculated errors.</p>
+<div class="actions"><a href="@TREE@/research/charleston.md">Read our study</a><a href="@TREE@/reports/SP14">All results</a><a href="@TREE@/evidence/trials">Source data</a><a href="#audit">Evidence and gaps</a></div>
+</div>
+</section>
 <section id="audit" hidden>
 <h1>What can we trust?</h1>
+<div class="sheet"><h2>Two seasons at the Charleston lab</h2><p>We checked estimates against nine lines in a published trial. Last year’s marketable weight predicted the next year better than either watering scenario. The results cover a single change of season.</p><a href="#local">Try the Charleston comparison</a></div>
 <div class="sheet"><h2>Still a planning model</h2>
 <p>The app can follow a named trial across seasons when you load records. It has no live connection to Clemson or the U.S. Department of Agriculture. No independent local study confirms these predictions. It cannot yet serve as a verified digital twin, a model kept in step with a real program and checked against later outcomes.</p>
 <div id="gaps"></div></div>

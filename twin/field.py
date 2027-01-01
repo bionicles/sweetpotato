@@ -7,7 +7,7 @@ import numpy as np
 from .model import Design, Dosage
 from .analysis import export
 from .study import OUT, write
-from .weather import climate
+from .weather import growing_seasons
 
 
 def read_data(name):
@@ -66,7 +66,7 @@ def pack(out=OUT):
     panel=[dict(id='Check' if not i else f'SP{i:02d}',markers=genes.tolist(),
                 factors=traits[i].round(5).tolist()) for i,genes in enumerate(g[0,:9])]
     # Same weather parser and flags as the published monthly report.
-    records=climate(daily=True)
+    records=growing_seasons()
     if any(None in r[k] for r in records for k in ('PRCP','TMAX')):
         raise ValueError('Daily data must be complete')
     weather=[[[a,b] for r in records if r['year']==year for a,b in zip(r['PRCP'],r['TMAX'],strict=True)]

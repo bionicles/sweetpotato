@@ -4,16 +4,12 @@ import json
 from pathlib import Path
 from .study import OUT
 from .field import pack
+from .browser_engine import field_library
 
 
 def rows(path):
     with path.open() as f:
         return list(csv.DictReader(f))
-
-
-def field_library():
-    modules=('quality','operations','cases','model','records','landscape','nursery','tradeoffs','buyer','workview')
-    return '\n'.join(Path('field',f'{name}.js').read_text() for name in modules)
 
 
 def render(out=OUT):
@@ -38,7 +34,7 @@ def render(out=OUT):
     planner=(field/'index.html').read_text().replace('/*LIBRARY*/',program)
     planner=planner.replace('/*APP*/',(field/'ui.js').read_text()).replace('/*STYLE*/',(field/'style.css').read_text())
     planner=planner.replace('@TREE@',f'https://github.com/bionicles/sweetpotato/tree/v{version}')
-    dataset=json.dumps(dict(version=version,calendar=rows(out/'SP13/calendar.csv'),screening=rows(out/'SP12/summary.csv'),missed=rows(out/'SP12/missed.csv'),**pack(out)),separators=(',',':')).replace('<',r'\u003c')
+    dataset=json.dumps(dict(version=version,local=json.loads((out/'SP14/study.json').read_text()),calendar=rows(out/'SP13/calendar.csv'),screening=rows(out/'SP12/summary.csv'),missed=rows(out/'SP12/missed.csv'),**pack(out)),separators=(',',':')).replace('<',r'\u003c')
     (docs/'index.html').write_text(planner.replace('@VERSION@',version).replace('/*DATA*/',dataset))
 
 

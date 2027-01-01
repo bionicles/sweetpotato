@@ -69,9 +69,9 @@ function recordTools(data,M){
  }
  function score(result,obs){
    return obs.map(r=>{
-     const line=result.selected.find(x=>x.id===r.id),truth=r.status==='missing'?null:r.pounds*43560/r.area;
-     const sorted=truth===null?null:r.passed*43560/r.area;
-     return {...r,truth,sorted,forecast:line.gross,gradeForecast:line.gross*line.grade,dmForecast:line.dm,
+     const line=result.selected.find(x=>x.id===r.id),truth=r.status==='missing'?null:plotRate(r,'pounds');
+     const sorted=truth===null?null:plotRate(r,'passed');
+     return {...r,truth,sorted,last:line.last,forecast:line.gross,gradeForecast:line.gross*line.grade,dmForecast:line.dm,
              base:result.p.yield,error:truth===null?null:Math.abs(line.gross-truth),
              simpleError:truth===null?null:Math.abs(result.p.yield-truth)}
    })
@@ -104,6 +104,7 @@ function recordTools(data,M){
      }
      s.version='0.7.0'
    }
+   if(s.version==='0.7.0')s.version='0.8.0';
    require(s.version===data.version&&typeof s.quality==='string'&&typeof s.demo==='boolean'&&Array.isArray(s.completed)&&s.completed.length<=99,'Open a saved plan from version '+data.version+'.');
    const roster=s.demo?M.lines:rosterCSV('line,markers\n'+csv(s.roster.map(r=>[r.id,r.markers===null?'':r.markers.join('')])));
    require(JSON.stringify(roster)===JSON.stringify(s.roster),'The line registry has changed.');
@@ -115,7 +116,7 @@ function recordTools(data,M){
    }
    const readings=quality.records(s.quality,s.p.site,roster);
    const past=ledger(s);
-   if(original!==data.version)for(const p of [...s.completed.map(c=>c.p),s.p]){
+   if(['0.5.0','0.6.0'].includes(original))for(const p of [...s.completed.map(c=>c.p),s.p]){
      const prior=legacy?M.plant(p):p.year+'-05-01';
      const changed=r=>r.available>=M.cutoff(p)&&r.available<prior;
      require(!past.some(changed)&&!(p===s.p&&p.buyer.rules.length&&readings.some(changed)),

@@ -3,7 +3,7 @@ from calendar import monthrange
 from pathlib import Path
 
 
-def climate(path=Path('evidence/charleston.dly'), daily=False):
+def climate(path=Path('evidence/charleston.dly'), daily=False, months=range(5,10)):
     data = {}
     for line in path.read_text().splitlines():
         year, month, field = int(line[11:15]), int(line[15:17]), line[17:21]
@@ -22,6 +22,11 @@ def climate(path=Path('evidence/charleston.dly'), daily=False):
         row[field+'_days'] = len(values)
         row[field] = (round(sum(values)/(days if field == 'TMAX' else 1), 3)
                       if len(values) == days else None)
-    if set(data) != {(y, m) for y in range(1991, 2026) for m in range(5, 10)}:
+    if set(data) != {(y, m) for y in range(1991, 2026) for m in months}:
         raise ValueError('station coverage changed')
     return [data[k] for k in sorted(data)]
+
+
+def growing_seasons():
+    records=climate(daily=True)+climate(Path('evidence/october.dly'),daily=True,months=[10])
+    return sorted(records,key=lambda row:(row['year'],row['month']))

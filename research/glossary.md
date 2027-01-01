@@ -125,3 +125,14 @@ Here “synthetic” or “in silico” means made by computer simulation. A **d
 | Booking | A note that another trial needs staff time, space or a machine on given days. Entering a booking here does not reserve anything outside the planner. |
 | Work limits | The dates, people, equipment, available field area and plant counts used to check whether jobs fit. |
 | Feasible plan | A plan that passes every enabled check. A requirement omitted from the inputs cannot be checked. |
+
+### Comparing two Charleston harvests
+
+* **Clone or line** means plants grouped under one name. A clone consists of plants copied from one original plant. These tables give averages across plots.
+* **Cultivation alone** means the soil was worked to control weeds. The other treatments also kept plots free of weeds for a specified time after planting.
+* **Marketable yield** here adds three grades by weight. U.S. No. 1 is a specified size range, canner roots are smaller and jumbo roots are larger. Total yield also counts rejected roots. A buyer can apply additional requirements.
+* **Uninjured percentage** counts roots free of visible damage by the soil insects studied for every hundred examined. It is a count, independent of how heavy those roots were.
+* **kg/ha** means kilograms per hectare. A hectare covers 10,000 square meters, or about 2.47 acres. One kg/ha is about 0.89 pounds per acre.
+* **Comparison letters** group averages within one year and measurement. A shared letter means the authors' test did not detect a difference using their 5% cutoff for evidence against equal averages. It cannot prove two results are equal.
+* **Average bias** is the average prediction minus the average measurement. Positive means too high overall. **Mean absolute error** averages the size of each miss, ignoring its direction so high and low errors cannot cancel.
+* **Break-even weight** is how much more you must sell at the stated price to cover the extra cost. Divide extra cost by price per unit.

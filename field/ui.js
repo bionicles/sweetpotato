@@ -9,7 +9,7 @@ const note=(str,warn=false)=>'<div class="'+(warn?'problem':'call')+'">'+str+'</
 const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
 const night=matchMedia('(prefers-color-scheme:dark)');
 function fresh(){return {version:fieldData.version,quality:"",roster:M.lines,demo:true,p:{...M.defaults},done:[],completed:[]}}
-let state=fresh(),screenReport,result,best,pending,jobFile,dirty=false,workDirty=false;
+let reviewed=[],state=fresh(),screenReport,result,best,pending,jobFile,dirty=false,workDirty=false;
 const groups={
  capacity:{attempts:'Attempts per combination',nursery:'Spaces for seedlings',advance:'Chance to advance (%)',goalLines:'New lines needed'},
  season:{site:'Site or farm',year:'Planting year',start:'Planting date',days:'Days until harvest',reps:'Repeats per line',minVariety:'Minimum genetic variety (0–0.5)'},
@@ -87,15 +87,22 @@ $('find').onclick=safely(()=>{
  if(c.dates||c.land||c.stock)html+='<p class="small">Plans blocked by work dates '+num(c.dates)+', field space '+num(c.land)+', planting material '+num(c.stock)+'. A plan can have several problems. <a href="#jobs">Review Jobs</a></p>';
  if(best){
    const p=best.p,k=p.objective,show=v=>k==='net'?money(v):num(v)+' lb / acre';
+   const describe=plan=>'<p><b>'+plan.picks.join(' · ')+'</b><br>Plant '+date(M.plant(plan))+', harvest '+date(M.harvest(plan))+'. '+(plan.water?'Automatic watering.':'Rain only.')+'</p>';
    html+=tile('Current',show(result[k]))+tile('Best in this search',show(best[k]))+
-   '<p><b>'+p.picks.join(' · ')+'</b><br>Plant '+date(M.plant(p))+', harvest '+date(M.harvest(p))+'. '+(p.water?'Automatic watering.':'Rain only.')+'</p>'+tile('Average added water',num(best.water)+' mm')+tile('Support dates moved',best.jobs.filter(j=>j.date!==j.original).length)+
+   describe(p)+tile('Average added water',num(best.water)+' mm')+tile('Support dates moved',best.jobs.filter(j=>j.date!==j.original).length)+
+   (p.water?note('Automatic watering overestimated marketable weight for all nine lines in one historical check. <a href="#local">Review the Charleston results</a> before acting.',true):'')+
    (best.net<0?note('Possible receipts fall '+money(-best.net)+' short of trial costs.',true):'')+
    (!state.demo&&best.rows.every(r=>!r.n)?note('No earlier records distinguish these lines. The shortlist reflects ties and any genetic minimum.',true):'')+
    '<p class="small">An estimate using the same years for every choice. New weather could change the order. Ties keep the first plan tried.</p><button id="accept">Use this plan</button>'
+   if(p.water&&s.rainOnly)html+='<h3 class="otherOption">What if we rely on rain?</h3>'+tile('Best rain-only estimate',show(s.rainOnly[k]))+
+     describe(s.rainOnly.p)+tile('Estimated trial cost',money(s.rainOnly.cost))+
+     '<p class="small">This option can use different dates and lines. The gap does not measure the effect of watering alone.</p><button class="light" id="rainPlan">Use rain-only plan</button>'
  }else if(screenReport.eligible.length<3)html+='<p>Fewer than three candidates meet the <a href="#trials">buyer requirements</a>.</p>';
  else html+='<p>Review work and supply limits, budget and genetic variety.</p>';
  $('best').innerHTML=html;
- if(best)$('accept').onclick=safely(()=>{requireSaved();change(best.p,'Comparison plan applied.');window.scrollTo(0,0)})
+ const apply=proposal=>safely(()=>{requireSaved();change(proposal.p,'Comparison plan applied.');window.scrollTo(0,0)});
+ if(best)$('accept').onclick=apply(best);
+ if($('rainPlan'))$('rainPlan').onclick=apply(s.rainOnly)
 });
 function picked(){return [...$('lineTable').querySelectorAll('input:checked')].map(i=>i.value)}
 function count(){
@@ -141,14 +148,15 @@ function save(name,text,type='text/csv'){
 }
 const planName=()=>state.p.site+'-'+state.p.year;
 function forecast(){
- const p=state.p,r=result,table=[['version','site','season','plant','harvest','line','expected_lb_acre','first_sort_lb_acre','dry_pct','accepted_lb_acre','target_lb_acre','probability','p10','p90']];
+ const p=state.p,r=result,table=[['version','site','season','plant','harvest','line','expected_lb_acre','first_sort_lb_acre','dry_pct','accepted_lb_acre','target_lb_acre','probability','p10','p90','prior_total_lb_acre','prior_first_sort_lb_acre']];
  for(const row of r.selected){
-   table.push([state.version,p.site,p.year,M.plant(p),M.harvest(p),row.id,row.gross,row.grade*row.gross,row.dm,row.paid,'','','',''])
+   table.push([state.version,p.site,p.year,M.plant(p),M.harvest(p),row.id,row.gross,row.grade*row.gross,row.dm,row.paid,'','','','',row.last?.total,row.last?.sorted])
  }
- table.push([state.version,p.site,p.year,M.plant(p),M.harvest(p),'All plots','','','',r.paid,p.minSale,r.prob,r.low,r.high]);
+ table.push([state.version,p.site,p.year,M.plant(p),M.harvest(p),'All plots','','','',r.paid,p.minSale,r.prob,r.low,r.high,'','']);
  save(planName()+'-forecast.csv',R.csv(table))
 }
 const downloads={forecast,
+ agreement:()=>save(planName()+'-comparison.csv',reviewFile(reviewed,R.csv)),
  commitments:()=>save(planName()+'-bookings.csv',R.work.write(state.p,M.work.commitments(state.p,result.jobs,result.land,result.area))),
  entries:()=>save(planName()+'-entries.csv',R.work.write(state.p,state.p.book.rows)),
  currentQuality:()=>save(planName()+'-readings.csv',state.quality),
@@ -183,20 +191,22 @@ function scoreSummary(scored,r){
  '<p class="small">Errors are absolute differences. Smaller is better. Actual harvest dates or conditions may differ from the plan. Keep the dated original for an independent check.</p>'
 }
 function previous(){
- let history=[];
+ let history=[];reviewed=[];
  $('log').innerHTML=state.completed.map(c=>{
    const obs=R.observations(c.csv,c.p,state.roster),r=M.run({...c.p,buyer:R.quality.fresh()},state.roster,history)(c.p.picks);
    history.push(...obs);
-   const scored=R.score(r,obs);
+   const scored=R.score(r,obs);reviewed.push(...scored);
    return '<details><summary>'+c.p.year+' · '+c.p.site+'</summary>'+scoreSummary(scored,r)+
       table(['Plot','Line','Expected','Actual'],scored.map(v=>[v.plot,v.id,num(v.forecast),v.truth===null?'Missing':num(v.truth)]))+'</details>'
- }).join('')||'<p>No completed seasons in this plan.</p>'
+ }).join('')||'<p>No completed seasons in this plan.</p>';
+ $('historyCheck').innerHTML=reviewed.length?reviewTable(reviewed):'';
+ $('saveComparison').disabled=!reviewed.length
 }
 function preview(text){
  if(state.p.year>=2099)throw Error('The final supported season cannot roll forward.');
  const obs=R.observations(text,state.p,state.roster),scored=R.score(result,obs);
  pending=text;
- $('review').innerHTML='<h3>Before updating the estimates</h3>'+scoreSummary(scored,result)+
+ $('review').innerHTML='<h3>Before updating the estimates</h3>'+scoreSummary(scored,result)+reviewTable(scored)+
  '<button id="advance">Record harvest and start '+(state.p.year+1)+'</button>';
  $('advance').onclick=safely(()=>{
    requireSaved();
@@ -226,7 +236,7 @@ $('file').onchange=safely(async e=>{
    const roster=R.rosterCSV(text);
    next={...fresh(),demo:false,roster,p:{...M.defaults,site:'My farm',picks:roster.slice(1,4).map(l=>l.id)}}
  }
- const old=jobFile==='plan'&&JSON.parse(text).version!==fieldData.version;
+ const old=jobFile==='plan'&&['0.5.0','0.6.0'].includes(JSON.parse(text).version);
  state=next;render();location.hash='plan';
  setTimeout(()=>notify('Opened '+state.p.site+' · '+state.p.year+'.'+(old?' Updated labor rounding can change costs. Keep the earlier version to reproduce the old budget.':'')),50)
 });
@@ -274,9 +284,10 @@ function navigate(){
  if(['farm','selection','earlier','weather','check','calculator'].includes(id)){
    location.replace('research.html#'+id);return
  }
- const key=['plan','trials','jobs','records','audit'].includes(id)?id:'plan';
+ const key=['plan','trials','jobs','records','audit','local'].includes(id)?id:'plan';
+ $('site').textContent=key==='local'?'Published field study':state.p.site+' · '+state.p.year;
  document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==key);
- document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+(key==='local'?'audit':key))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(!dirty&&!workDirty)notify('');
  document.title=$(key).querySelector('h1').textContent+' · Sweetpotato';
  window.scrollTo(0,0);
@@ -284,4 +295,4 @@ function navigate(){
 }
 window.addEventListener('hashchange',navigate);
 const updateBuyer=buyerPanel(),updateWork=workPanel();
-render();evidence();measured();requirementsStudy();navigate()
+render();evidence();measured();requirementsStudy();charlestonView();navigate()

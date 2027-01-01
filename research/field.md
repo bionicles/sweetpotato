@@ -1,10 +1,10 @@
 # Is this a digital twin of a breeding program?
 
-**Field planner · version 0.7.0 · 1 January 2027**
+**Field planner · version 0.8.0 · 1 January 2027**
 
 The earlier software was a selection experiment. It could test how to choose parents over many simulated generations. It had no record of a particular farm's plants, field work or actual harvests.
 
-The new planner can track one trial across seasons from local files. It can generate a field list, estimate workloads, compare possible harvests and check forecasts after the harvest. **It remains an unvalidated model of a hypothetical program.** There is no verified connection to Clemson University or the U.S. Department of Agriculture. We have no local trial records, comparison decisions or independent results from a future season.
+The new planner can track one trial across seasons from local files. It can generate a field list, estimate workloads, compare possible harvests and check forecasts after the harvest. **It remains an unvalidated model of a hypothetical program.** There is no verified connection to Clemson University or the U.S. Department of Agriculture. We checked [published Charleston averages](charleston.md). We lack local plot records, actual decisions and independent results from a future season.
 
 ### Where to start
 
@@ -12,7 +12,7 @@ The new planner can track one trial across seasons from local files. It can gene
 2. In Trials, set optional [buyer requirements](quality.md) and choose three lines beside the comparison. A line is a group of plants tracked under one name. A block is a group of four plots. Each line appears once per block. Shuffle before printing labels. Do not shuffle after associating a plot with planted material.
 3. In Jobs, set the planning date. Check stock, other bookings, closures and team absences. A staff hour is one person's work for one hour. Review the [work calendar](operations.md) before downloading it. The app cannot book resources.
 4. In Records, save the plan and export the forecast and blank plot sheet. Keep an independent dated copy before planting. The files stay on the device unless you share them. Files contain names and farm information. Store them appropriately. Closing the page loses unsaved work.
-5. Reopen the original plan before loading results. Check errors, then advance to the next season and save again. Review the [gap list and assumptions](https://bionicles.github.io/sweetpotato/#audit) as evidence arrives.
+5. Reopen the original plan before loading results. Compare the errors with those from reusing last year’s harvest, then advance to the next season and save again. Review the [gap list and assumptions](https://bionicles.github.io/sweetpotato/#audit) as evidence arrives.
 
 ### A decision boundary
 
@@ -45,7 +45,7 @@ These 460 comparisons reuse families, sites and years. They are not 460 independ
 
 ### Weather and uncertainty
 
-The app replays 35 May–September weather histories from Charleston International Airport. Each history gets weight 1/35. For each day from planting until the day before harvest it adds part of the rain to stored soil water, caps the total at the soil capacity and subtracts estimated use. Automatic watering can contribute up to five millimeters per day under the assumed trigger, within the seasonal limit. The model has no drainage or flooding forecast.
+The app replays 35 May–October weather histories from Charleston International Airport. Each history gets weight 1/35. For each day from planting until the day before harvest it adds part of the rain to stored soil water, caps the total at the soil capacity and subtracts estimated use. Automatic watering can contribute up to five millimeters per day under the assumed trigger, within the seasonal limit. The model has no drainage or flooding forecast.
 
 The drought comparison in Mozambique supplies a ratio of 0.648 across 47 named rows. We apply that reference loss at a quarter of modeled demand unmet. Above that, loss increases to total crop loss at zero water, before applying the chosen multiplier. This translation is a guess. A separate guessed penalty for heat starts at a daily high of 35 °C. We divide by the average weather effect for the reference line in the default plan so ordinary weather is not penalized twice at that reference.
 
@@ -63,7 +63,7 @@ The app does not predict local nutrition, sweetness, color, heavy metals, diseas
 
 ## What an optimization result means
 
-The search compares every group of three candidates with a fixed comparison line, three dates, harvest ages of 95, 105 and 115 days plus your own age, and rain alone or automatic watering. [Schultheis and colleagues](https://doi.org/10.21273/HORTSCI.34.7.1229) found a 100–110 day window suitable for Beauregard in their study. That evidence does not determine the best date for another variety. The assumed growth and grading changes around day 105 are guesses.
+The search compares every group of three candidates with a fixed comparison line, three dates plus your choice, harvest ages of 95, 105 and 115 days plus your own age up to 120 days, and rain alone or automatic watering. [Schultheis and colleagues](https://doi.org/10.21273/HORTSCI.34.7.1229) found a 100–110 day window suitable for Beauregard in their study. That evidence does not determine the best date for another variety. The assumed growth and grading changes around day 105 are guesses.
 
 ### A worked example
 

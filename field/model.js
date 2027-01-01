@@ -15,7 +15,7 @@ function makePlanner(data) {
  function climate(p,season){
    let store=p.initial*p.capacity,added=0,deficit=0,need=0,heat=0,rain=0;
    const start=age(p);
-   if(start<0||start+p.days>season.length)throw Error('The trial extends outside May through September.');
+   if(start<0||start+p.days>season.length)throw Error('The trial extends outside May through October.');
    for(const [fall,high] of season.slice(start,start+p.days)){
      const temp=high+p.warming, demand=Math.max(0.1,p.demand+p.slope*(temp-30));
      rain+=fall*p.rain/100;
@@ -58,10 +58,10 @@ function makePlanner(data) {
    const obs=history.filter(r=>r.site===p.site&&r.id===line.id&&r.available<cutoff(p)&&r.status!=='missing');
    const [bulk,quality,tolerance]=line.factors||[0,0,0];
    const pool=(initial,values)=>(initial*p.prior+total(values))/(p.prior+values.length);
-   const normal=pool(p.yield*(1+p.lineYield*bulk),obs.map(r=>r.pounds*ft/r.area));
+   const normal=pool(p.yield*(1+p.lineYield*bulk),obs.map(r=>plotRate(r,'pounds')));
    const pass=pool(p.pass,obs.filter(r=>r.pounds>0).map(r=>100*r.passed/r.pounds));
    const dm=pool(data.bench.dm+p.lineDM*quality,obs.filter(r=>r.dm!==null).map(r=>r.dm));
-   return {normal,pass,dm,tolerance,n:obs.length}
+   return {normal,pass,dm,tolerance,n:obs.length,last:previousHarvest(p,line.id,history,cutoff(p))}
  }
  function predict(p,line,history,weather) {
    const e=estimates(p,line,history),offset=p.days-p.mature;
@@ -115,9 +115,9 @@ function makePlanner(data) {
    }
  }
  function search(p,roster,history,screen){
-   let tried=0,feasible=0,best=null;
+   let tried=0,feasible=0,best=null,rainOnly=null;
    const conflicts={dates:0,land:0,stock:0};
-   for(const start of data.bounds.start)
+   for(const start of new Set([...data.baseDates,p.start]))
     for(const days of new Set([95,105,115,p.days]))for(const water of (p.waterBudget?[0,1]:[0])){
      const evaluate=run({...p,start,days,water},roster,history,screen);
      for(let a=1;a<roster.length-2;a++)for(let b=a+1;b<roster.length-1;b++)for(let c=b+1;c<roster.length;c++){
@@ -128,10 +128,12 @@ function makePlanner(data) {
        if(result.shortages.length)conflicts.stock++;
        if(result.risks.length)continue;
        feasible++;
-       if(!best||result[p.objective]>best[p.objective])best=result
+       const beats=other=>!other||result[p.objective]>other[p.objective];
+       if(beats(best))best=result;
+       if(!water&&beats(rainOnly))rainOnly=result
      }
     }
-   return {tried,feasible,best,conflicts}
+   return {tried,feasible,best,conflicts,rainOnly}
  }
  function plots(p,roster){
    const group=[roster[0].id,...p.picks];
@@ -146,5 +148,5 @@ function makePlanner(data) {
      return order.map((id,j)=>({id,plot:p.year+'-'+(i+1)+'-'+(j+1)}))
    }).flat()
  }
- return {work,defaults,lines,day,plant,cutoff,harvest,plots,run,search,tasks,genetics,distribution,histories,estimates}
+ return {work,defaults,lines,day,plant,cutoff,harvest,plots,run,search,tasks,genetics,distribution,histories,estimates,predict}
 }

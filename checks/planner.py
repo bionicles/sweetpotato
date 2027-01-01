@@ -27,6 +27,48 @@ def upload(page,which,text):
     request.value.set_files(dict(name=file,mimeType='text/plain',buffer=text.encode()))
 
 
+def local_check(page,width,theme):
+    page.set_default_timeout(12000)
+    page.locator('.localLink').click()
+    page.locator('#local').wait_for(state='visible')
+    assert page.evaluate('document.body.scrollWidth<=innerWidth')
+    assert '12,093' in page.inner_text('#localResult')
+    assert '11,733' in page.inner_text('#ruleNote')
+    page.select_option('#localRule','uninjured')
+    assert '14,513' in page.inner_text('#localResult')
+    assert '3 of 3' in page.inner_text('#localResult')
+    page.screenshot(path=str(WORK/f'local-{width}-{theme}.png'))
+    page.locator('#localRows input:checked').first.uncheck()
+    assert '2 of 3' in page.inner_text('#localResult')
+    page.locator('#localRows input:not(:checked)').last.check()
+    assert page.locator('#localRule').input_value()=='manual'
+    page.select_option('#localTrait','total')
+    assert page.locator('#localRows input:checked').count()==3
+    assert '6,460' in page.inner_text('#localErrors')
+    page.select_option('#forecastTrait','uninjured')
+    assert '8.8' in page.inner_text('#localErrors')
+    assert 'automatic' not in page.inner_text('#localErrors')
+    assert '$713' in page.inner_text('#weedResult') and '−$187' in page.inner_text('#weedResult')
+    page.fill('#weedPrice','0.40')
+    page.click('#weedForm button')
+    assert '$284' in page.inner_text('#weedResult')
+    if AXE.exists():
+        violations=page.evaluate("""async()=> (await axe.run(document,{runOnly:{
+          type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']
+          }})).violations.map(x=>[x.id,x.nodes.map(n=>n.target).slice(0,5)])""")
+        assert not violations,('local',theme,violations)
+    open_tab(page,'plan')
+    page.select_option('select[name=start]','06-19')
+    page.fill('input[name=days]','120')
+    page.click('#settings button')
+    assert 'Oct 17' in page.inner_text('#timeline')
+    page.click('#find')
+    assert '1,792' in page.inner_text('#best')
+    assert 'Charleston results' in page.inner_text('#best')
+    page.click('#rainPlan')
+    assert 'Rain only' in page.inner_text('#caption')
+
+
 def calendar_check(page,width,theme):
     page.set_default_timeout(12000)
     open_tab(page,'jobs')
@@ -197,6 +239,13 @@ def exercise(page):
     page.locator('#plan').wait_for(state='visible')
     assert '2028' in page.inner_text('#site')
     open_tab(page,'records')
+    assert 'prior_total_lb_acre' in download(page,'forecast')
+    template=download(page,'plots').strip().splitlines()
+    second='\n'.join([template[0]]+[s[:-5]+'2028-10-03,ok,50,40,31,36' for s in template[1:]])
+    upload(page,'plots',second)
+    page.click('#advance')
+    assert 'Previous harvest' in page.inner_text('#historyCheck')
+    assert len(download(page,'agreement').splitlines())==25
     page.locator('#records summary').first.click()
     upload(page,'lines','line,markers\nControl,\nA,\nB,\nC,')
     page.locator('#plan').wait_for(state='visible')
@@ -226,6 +275,9 @@ with sync_playwright() as pw:
                   type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']
                   }})).violations.map(x=>[x.id,x.nodes.map(n=>n.target).slice(0,5)])""")
                 assert not violations,(name,theme,violations)
+        local_check(page,width,theme)
+        page.goto('about:blank')
+        page.set_content(Path('docs/index.html').read_text())
         if width in (390,320):
             calendar_check(page,width,theme)
             page.goto('about:blank')

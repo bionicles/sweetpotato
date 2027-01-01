@@ -1,0 +1,3142 @@
+{
+  "lines": [
+    {
+      "line": "Beauregard",
+      "year": "2018",
+      "total_kg_ha": "11790",
+      "market_kg_ha": "10430",
+      "no1_kg_ha": "4900",
+      "uninjured_pct": "16.2",
+      "total_group": "d",
+      "market_group": "c",
+      "no1_group": "d",
+      "uninjured_group": "d"
+    },
+    {
+      "line": "Beauregard",
+      "year": "2019",
+      "total_kg_ha": "7890",
+      "market_kg_ha": "7260",
+      "no1_kg_ha": "5990",
+      "uninjured_pct": "12.7",
+      "total_group": "d",
+      "market_group": "b",
+      "no1_group": "b",
+      "uninjured_group": "d"
+    },
+    {
+      "line": "Covington",
+      "year": "2018",
+      "total_kg_ha": "10160",
+      "market_kg_ha": "9440",
+      "no1_kg_ha": "5350",
+      "uninjured_pct": "20.7",
+      "total_group": "d",
+      "market_group": "c",
+      "no1_group": "d",
+      "uninjured_group": "cd"
+    },
+    {
+      "line": "Covington",
+      "year": "2019",
+      "total_kg_ha": "9890",
+      "market_kg_ha": "8890",
+      "no1_kg_ha": "6800",
+      "uninjured_pct": "27.6",
+      "total_group": "d",
+      "market_group": "b",
+      "no1_group": "b",
+      "uninjured_group": "c"
+    },
+    {
+      "line": "Monaco",
+      "year": "2018",
+      "total_kg_ha": "14150",
+      "market_kg_ha": "13250",
+      "no1_kg_ha": "7890",
+      "uninjured_pct": "35.1",
+      "total_group": "cd",
+      "market_group": "bc",
+      "no1_group": "b-d",
+      "uninjured_group": "b"
+    },
+    {
+      "line": "Monaco",
+      "year": "2019",
+      "total_kg_ha": "11340",
+      "market_kg_ha": "10610",
+      "no1_kg_ha": "7440",
+      "uninjured_pct": "34.0",
+      "total_group": "d",
+      "market_group": "b",
+      "no1_group": "b",
+      "uninjured_group": "bc"
+    },
+    {
+      "line": "USDA-16-154",
+      "year": "2018",
+      "total_kg_ha": "17780",
+      "market_kg_ha": "15510",
+      "no1_kg_ha": "10340",
+      "uninjured_pct": "29.4",
+      "total_group": "bc",
+      "market_group": "ab",
+      "no1_group": "ab",
+      "uninjured_group": "bc"
+    },
+    {
+      "line": "USDA-16-154",
+      "year": "2019",
+      "total_kg_ha": "12160",
+      "market_kg_ha": "10520",
+      "no1_kg_ha": "7530",
+      "uninjured_pct": "26.5",
+      "total_group": "cd",
+      "market_group": "b",
+      "no1_group": "b",
+      "uninjured_group": "c"
+    },
+    {
+      "line": "USDA-16-160",
+      "year": "2018",
+      "total_kg_ha": "19050",
+      "market_kg_ha": "11250",
+      "no1_kg_ha": "5990",
+      "uninjured_pct": "30.5",
+      "total_group": "b",
+      "market_group": "c",
+      "no1_group": "cd",
+      "uninjured_group": "bc"
+    },
+    {
+      "line": "USDA-16-160",
+      "year": "2019",
+      "total_kg_ha": "22140",
+      "market_kg_ha": "9160",
+      "no1_kg_ha": "5630",
+      "uninjured_pct": "11.5",
+      "total_group": "a",
+      "market_group": "b",
+      "no1_group": "b",
+      "uninjured_group": "d"
+    },
+    {
+      "line": "USDA-16-169",
+      "year": "2018",
+      "total_kg_ha": "18140",
+      "market_kg_ha": "15600",
+      "no1_kg_ha": "11250",
+      "uninjured_pct": "15.6",
+      "total_group": "bc",
+      "market_group": "ab",
+      "no1_group": "a",
+      "uninjured_group": "d"
+    },
+    {
+      "line": "USDA-16-169",
+      "year": "2019",
+      "total_kg_ha": "9980",
+      "market_kg_ha": "9160",
+      "no1_kg_ha": "6800",
+      "uninjured_pct": "31.5",
+      "total_group": "d",
+      "market_group": "b",
+      "no1_group": "b",
+      "uninjured_group": "c"
+    },
+    {
+      "line": "USDA-17-036",
+      "year": "2018",
+      "total_kg_ha": "19960",
+      "market_kg_ha": "15510",
+      "no1_kg_ha": "10250",
+      "uninjured_pct": "11.0",
+      "total_group": "ab",
+      "market_group": "ab",
+      "no1_group": "ab",
+      "uninjured_group": "d"
+    },
+    {
+      "line": "USDA-17-036",
+      "year": "2019",
+      "total_kg_ha": "16150",
+      "market_kg_ha": "9440",
+      "no1_kg_ha": "6530",
+      "uninjured_pct": "27.0",
+      "total_group": "bc",
+      "market_group": "b",
+      "no1_group": "b",
+      "uninjured_group": "c"
+    },
+    {
+      "line": "USDA-17-037",
+      "year": "2018",
+      "total_kg_ha": "19140",
+      "market_kg_ha": "15150",
+      "no1_kg_ha": "8710",
+      "uninjured_pct": "36.1",
+      "total_group": "b",
+      "market_group": "ab",
+      "no1_group": "a-c",
+      "uninjured_group": "b"
+    },
+    {
+      "line": "USDA-17-037",
+      "year": "2019",
+      "total_kg_ha": "20590",
+      "market_kg_ha": "16330",
+      "no1_kg_ha": "11610",
+      "uninjured_pct": "43.3",
+      "total_group": "ab",
+      "market_group": "a",
+      "no1_group": "a",
+      "uninjured_group": "b"
+    },
+    {
+      "line": "USDA-17-077",
+      "year": "2018",
+      "total_kg_ha": "23860",
+      "market_kg_ha": "17690",
+      "no1_kg_ha": "9070",
+      "uninjured_pct": "48.2",
+      "total_group": "a",
+      "market_group": "a",
+      "no1_group": "a-c",
+      "uninjured_group": "a"
+    },
+    {
+      "line": "USDA-17-077",
+      "year": "2019",
+      "total_kg_ha": "20500",
+      "market_kg_ha": "16600",
+      "no1_kg_ha": "11790",
+      "uninjured_pct": "55.2",
+      "total_group": "ab",
+      "market_group": "a",
+      "no1_group": "a",
+      "uninjured_group": "a"
+    }
+  ],
+  "choices": [
+    {
+      "rule": "total",
+      "lines": "USDA-17-036 / USDA-17-037 / USDA-17-077",
+      "probability": 1.0,
+      "overlap": 2,
+      "total": 19080.0,
+      "market": 14123.333333333334,
+      "no1": 9976.666666666666,
+      "uninjured": 41.833333333333336
+    },
+    {
+      "rule": "market",
+      "lines": "USDA-16-154 / USDA-16-169 / USDA-17-077",
+      "probability": 0.5,
+      "overlap": 1,
+      "total": 14213.333333333334,
+      "market": 12093.333333333334,
+      "no1": 8706.666666666666,
+      "uninjured": 37.733333333333334
+    },
+    {
+      "rule": "market",
+      "lines": "USDA-16-169 / USDA-17-036 / USDA-17-077",
+      "probability": 0.5,
+      "overlap": 1,
+      "total": 15543.333333333334,
+      "market": 11733.333333333334,
+      "no1": 8373.333333333334,
+      "uninjured": 37.9
+    },
+    {
+      "rule": "no1",
+      "lines": "USDA-16-154 / USDA-16-169 / USDA-17-036",
+      "probability": 1.0,
+      "overlap": 0,
+      "total": 12763.333333333334,
+      "market": 9706.666666666666,
+      "no1": 6953.333333333333,
+      "uninjured": 28.333333333333332
+    },
+    {
+      "rule": "uninjured",
+      "lines": "Monaco / USDA-17-037 / USDA-17-077",
+      "probability": 1.0,
+      "overlap": 3,
+      "total": 17476.666666666668,
+      "market": 14513.333333333334,
+      "no1": 10280.0,
+      "uninjured": 44.166666666666664
+    },
+    {
+      "rule": "balance",
+      "lines": "USDA-16-154 / USDA-17-037 / USDA-17-077",
+      "probability": 1.0,
+      "overlap": 2,
+      "total": 17750.0,
+      "market": 14483.333333333334,
+      "no1": 10310.0,
+      "uninjured": 41.666666666666664
+    },
+    {
+      "rule": "random",
+      "lines": "Beauregard / Covington / Monaco",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 9706.666666666666,
+      "market": 8920.0,
+      "no1": 6743.333333333333,
+      "uninjured": 24.766666666666666
+    },
+    {
+      "rule": "random",
+      "lines": "Beauregard / Covington / USDA-16-154",
+      "probability": 0.011904761904761904,
+      "overlap": 0,
+      "total": 9980.0,
+      "market": 8890.0,
+      "no1": 6773.333333333333,
+      "uninjured": 22.266666666666666
+    },
+    {
+      "rule": "random",
+      "lines": "Beauregard / Covington / USDA-16-160",
+      "probability": 0.011904761904761904,
+      "overlap": 0,
+      "total": 13306.666666666666,
+      "market": 8436.666666666666,
+      "no1": 6140.0,
+      "uninjured": 17.266666666666666
+    },
+    {
+      "rule": "random",
+      "lines": "Beauregard / Covington / USDA-16-169",
+      "probability": 0.011904761904761904,
+      "overlap": 0,
+      "total": 9253.333333333334,
+      "market": 8436.666666666666,
+      "no1": 6530.0,
+      "uninjured": 23.933333333333334
+    },
+    {
+      "rule": "random",
+      "lines": "Beauregard / Covington / USDA-17-036",
+      "probability": 0.011904761904761904,
+      "overlap": 0,
+      "total": 11310.0,
+      "market": 8530.0,
+      "no1": 6440.0,
+      "uninjured": 22.433333333333334
+    },
+    {
+      "rule": "random",
+      "lines": "Beauregard / Covington / USDA-17-037",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 12790.0,
+      "market": 10826.666666666666,
+      "no1": 8133.333333333333,
+      "uninjured": 27.866666666666667
+    },
+    {
+      "rule": "random",
+      "lines": "Beauregard / Covington / USDA-17-077",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 12760.0,
+      "market": 10916.666666666666,
+      "no1": 8193.333333333334,
+      "uninjured": 31.833333333333336
+    },
+    {
+      "rule": "random",
+      "lines": "Beauregard / Monaco / USDA-16-154",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 10463.333333333334,
+      "market": 9463.333333333334,
+      "no1": 6986.666666666667,
+      "uninjured": 24.4
+    },
+    {
+      "rule": "random",
+      "lines": "Beauregard / Monaco / USDA-16-160",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 13790.0,
+      "market": 9010.0,
+      "no1": 6353.333333333333,
+      "uninjured": 19.4
+    },
+    {
+      "rule": "random",
+      "lines": "Beauregard / Monaco / USDA-16-169",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 9736.666666666666,
+      "market": 9010.0,
+      "no1": 6743.333333333333,
+      "uninjured": 26.066666666666666
+    },
+    {
+      "rule": "random",
+      "lines": "Beauregard / Monaco / USDA-17-036",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 11793.333333333334,
+      "market": 9103.333333333334,
+      "no1": 6653.333333333333,
+      "uninjured": 24.566666666666666
+    },
+    {
+      "rule": "random",
+      "lines": "Beauregard / Monaco / USDA-17-037",
+      "probability": 0.011904761904761904,
+      "overlap": 2,
+      "total": 13273.333333333334,
+      "market": 11400.0,
+      "no1": 8346.666666666666,
+      "uninjured": 30.0
+    },
+    {
+      "rule": "random",
+      "lines": "Beauregard / Monaco / USDA-17-077",
+      "probability": 0.011904761904761904,
+      "overlap": 2,
+      "total": 13243.333333333334,
+      "market": 11490.0,
+      "no1": 8406.666666666666,
+      "uninjured": 33.96666666666667
+    },
+    {
+      "rule": "random",
+      "lines": "Beauregard / USDA-16-154 / USDA-16-160",
+      "probability": 0.011904761904761904,
+      "overlap": 0,
+      "total": 14063.333333333334,
+      "market": 8980.0,
+      "no1": 6383.333333333333,
+      "uninjured": 16.9
+    },
+    {
+      "rule": "random",
+      "lines": "Beauregard / USDA-16-154 / USDA-16-169",
+      "probability": 0.011904761904761904,
+      "overlap": 0,
+      "total": 10010.0,
+      "market": 8980.0,
+      "no1": 6773.333333333333,
+      "uninjured": 23.566666666666666
+    },
+    {
+      "rule": "random",
+      "lines": "Beauregard / USDA-16-154 / USDA-17-036",
+      "probability": 0.011904761904761904,
+      "overlap": 0,
+      "total": 12066.666666666666,
+      "market": 9073.333333333334,
+      "no1": 6683.333333333333,
+      "uninjured": 22.066666666666666
+    },
+    {
+      "rule": "random",
+      "lines": "Beauregard / USDA-16-154 / USDA-17-037",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 13546.666666666666,
+      "market": 11370.0,
+      "no1": 8376.666666666666,
+      "uninjured": 27.5
+    },
+    {
+      "rule": "random",
+      "lines": "Beauregard / USDA-16-154 / USDA-17-077",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 13516.666666666666,
+      "market": 11460.0,
+      "no1": 8436.666666666666,
+      "uninjured": 31.46666666666667
+    },
+    {
+      "rule": "random",
+      "lines": "Beauregard / USDA-16-160 / USDA-16-169",
+      "probability": 0.011904761904761904,
+      "overlap": 0,
+      "total": 13336.666666666666,
+      "market": 8526.666666666666,
+      "no1": 6140.0,
+      "uninjured": 18.566666666666666
+    },
+    {
+      "rule": "random",
+      "lines": "Beauregard / USDA-16-160 / USDA-17-036",
+      "probability": 0.011904761904761904,
+      "overlap": 0,
+      "total": 15393.333333333334,
+      "market": 8620.0,
+      "no1": 6050.0,
+      "uninjured": 17.066666666666666
+    },
+    {
+      "rule": "random",
+      "lines": "Beauregard / USDA-16-160 / USDA-17-037",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 16873.333333333332,
+      "market": 10916.666666666666,
+      "no1": 7743.333333333333,
+      "uninjured": 22.5
+    },
+    {
+      "rule": "random",
+      "lines": "Beauregard / USDA-16-160 / USDA-17-077",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 16843.333333333332,
+      "market": 11006.666666666666,
+      "no1": 7803.333333333333,
+      "uninjured": 26.46666666666667
+    },
+    {
+      "rule": "random",
+      "lines": "Beauregard / USDA-16-169 / USDA-17-036",
+      "probability": 0.011904761904761904,
+      "overlap": 0,
+      "total": 11340.0,
+      "market": 8620.0,
+      "no1": 6440.0,
+      "uninjured": 23.733333333333334
+    },
+    {
+      "rule": "random",
+      "lines": "Beauregard / USDA-16-169 / USDA-17-037",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 12820.0,
+      "market": 10916.666666666666,
+      "no1": 8133.333333333333,
+      "uninjured": 29.166666666666664
+    },
+    {
+      "rule": "random",
+      "lines": "Beauregard / USDA-16-169 / USDA-17-077",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 12790.0,
+      "market": 11006.666666666666,
+      "no1": 8193.333333333334,
+      "uninjured": 33.13333333333333
+    },
+    {
+      "rule": "random",
+      "lines": "Beauregard / USDA-17-036 / USDA-17-037",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 14876.666666666666,
+      "market": 11010.0,
+      "no1": 8043.333333333333,
+      "uninjured": 27.666666666666664
+    },
+    {
+      "rule": "random",
+      "lines": "Beauregard / USDA-17-036 / USDA-17-077",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 14846.666666666666,
+      "market": 11100.0,
+      "no1": 8103.333333333333,
+      "uninjured": 31.633333333333333
+    },
+    {
+      "rule": "random",
+      "lines": "Beauregard / USDA-17-037 / USDA-17-077",
+      "probability": 0.011904761904761904,
+      "overlap": 2,
+      "total": 16326.666666666666,
+      "market": 13396.666666666666,
+      "no1": 9796.666666666666,
+      "uninjured": 37.06666666666666
+    },
+    {
+      "rule": "random",
+      "lines": "Covington / Monaco / USDA-16-154",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 11130.0,
+      "market": 10006.666666666666,
+      "no1": 7256.666666666667,
+      "uninjured": 29.366666666666667
+    },
+    {
+      "rule": "random",
+      "lines": "Covington / Monaco / USDA-16-160",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 14456.666666666666,
+      "market": 9553.333333333334,
+      "no1": 6623.333333333333,
+      "uninjured": 24.366666666666667
+    },
+    {
+      "rule": "random",
+      "lines": "Covington / Monaco / USDA-16-169",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 10403.333333333334,
+      "market": 9553.333333333334,
+      "no1": 7013.333333333333,
+      "uninjured": 31.033333333333335
+    },
+    {
+      "rule": "random",
+      "lines": "Covington / Monaco / USDA-17-036",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 12460.0,
+      "market": 9646.666666666666,
+      "no1": 6923.333333333333,
+      "uninjured": 29.533333333333335
+    },
+    {
+      "rule": "random",
+      "lines": "Covington / Monaco / USDA-17-037",
+      "probability": 0.011904761904761904,
+      "overlap": 2,
+      "total": 13940.0,
+      "market": 11943.333333333334,
+      "no1": 8616.666666666666,
+      "uninjured": 34.96666666666667
+    },
+    {
+      "rule": "random",
+      "lines": "Covington / Monaco / USDA-17-077",
+      "probability": 0.011904761904761904,
+      "overlap": 2,
+      "total": 13910.0,
+      "market": 12033.333333333334,
+      "no1": 8676.666666666666,
+      "uninjured": 38.93333333333334
+    },
+    {
+      "rule": "random",
+      "lines": "Covington / USDA-16-154 / USDA-16-160",
+      "probability": 0.011904761904761904,
+      "overlap": 0,
+      "total": 14730.0,
+      "market": 9523.333333333334,
+      "no1": 6653.333333333333,
+      "uninjured": 21.866666666666667
+    },
+    {
+      "rule": "random",
+      "lines": "Covington / USDA-16-154 / USDA-16-169",
+      "probability": 0.011904761904761904,
+      "overlap": 0,
+      "total": 10676.666666666666,
+      "market": 9523.333333333334,
+      "no1": 7043.333333333333,
+      "uninjured": 28.533333333333335
+    },
+    {
+      "rule": "random",
+      "lines": "Covington / USDA-16-154 / USDA-17-036",
+      "probability": 0.011904761904761904,
+      "overlap": 0,
+      "total": 12733.333333333334,
+      "market": 9616.666666666666,
+      "no1": 6953.333333333333,
+      "uninjured": 27.033333333333335
+    },
+    {
+      "rule": "random",
+      "lines": "Covington / USDA-16-154 / USDA-17-037",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 14213.333333333334,
+      "market": 11913.333333333334,
+      "no1": 8646.666666666666,
+      "uninjured": 32.46666666666667
+    },
+    {
+      "rule": "random",
+      "lines": "Covington / USDA-16-154 / USDA-17-077",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 14183.333333333334,
+      "market": 12003.333333333334,
+      "no1": 8706.666666666666,
+      "uninjured": 36.43333333333334
+    },
+    {
+      "rule": "random",
+      "lines": "Covington / USDA-16-160 / USDA-16-169",
+      "probability": 0.011904761904761904,
+      "overlap": 0,
+      "total": 14003.333333333334,
+      "market": 9070.0,
+      "no1": 6410.0,
+      "uninjured": 23.533333333333335
+    },
+    {
+      "rule": "random",
+      "lines": "Covington / USDA-16-160 / USDA-17-036",
+      "probability": 0.011904761904761904,
+      "overlap": 0,
+      "total": 16060.0,
+      "market": 9163.333333333334,
+      "no1": 6320.0,
+      "uninjured": 22.033333333333335
+    },
+    {
+      "rule": "random",
+      "lines": "Covington / USDA-16-160 / USDA-17-037",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 17540.0,
+      "market": 11460.0,
+      "no1": 8013.333333333333,
+      "uninjured": 27.466666666666665
+    },
+    {
+      "rule": "random",
+      "lines": "Covington / USDA-16-160 / USDA-17-077",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 17510.0,
+      "market": 11550.0,
+      "no1": 8073.333333333333,
+      "uninjured": 31.433333333333334
+    },
+    {
+      "rule": "random",
+      "lines": "Covington / USDA-16-169 / USDA-17-036",
+      "probability": 0.011904761904761904,
+      "overlap": 0,
+      "total": 12006.666666666666,
+      "market": 9163.333333333334,
+      "no1": 6710.0,
+      "uninjured": 28.7
+    },
+    {
+      "rule": "random",
+      "lines": "Covington / USDA-16-169 / USDA-17-037",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 13486.666666666666,
+      "market": 11460.0,
+      "no1": 8403.333333333334,
+      "uninjured": 34.13333333333333
+    },
+    {
+      "rule": "random",
+      "lines": "Covington / USDA-16-169 / USDA-17-077",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 13456.666666666666,
+      "market": 11550.0,
+      "no1": 8463.333333333334,
+      "uninjured": 38.1
+    },
+    {
+      "rule": "random",
+      "lines": "Covington / USDA-17-036 / USDA-17-037",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 15543.333333333334,
+      "market": 11553.333333333334,
+      "no1": 8313.333333333334,
+      "uninjured": 32.63333333333333
+    },
+    {
+      "rule": "random",
+      "lines": "Covington / USDA-17-036 / USDA-17-077",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 15513.333333333334,
+      "market": 11643.333333333334,
+      "no1": 8373.333333333334,
+      "uninjured": 36.6
+    },
+    {
+      "rule": "random",
+      "lines": "Covington / USDA-17-037 / USDA-17-077",
+      "probability": 0.011904761904761904,
+      "overlap": 2,
+      "total": 16993.333333333332,
+      "market": 13940.0,
+      "no1": 10066.666666666666,
+      "uninjured": 42.03333333333333
+    },
+    {
+      "rule": "random",
+      "lines": "Monaco / USDA-16-154 / USDA-16-160",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 15213.333333333334,
+      "market": 10096.666666666666,
+      "no1": 6866.666666666667,
+      "uninjured": 24.0
+    },
+    {
+      "rule": "random",
+      "lines": "Monaco / USDA-16-154 / USDA-16-169",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 11160.0,
+      "market": 10096.666666666666,
+      "no1": 7256.666666666667,
+      "uninjured": 30.666666666666668
+    },
+    {
+      "rule": "random",
+      "lines": "Monaco / USDA-16-154 / USDA-17-036",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 13216.666666666666,
+      "market": 10190.0,
+      "no1": 7166.666666666667,
+      "uninjured": 29.166666666666668
+    },
+    {
+      "rule": "random",
+      "lines": "Monaco / USDA-16-154 / USDA-17-037",
+      "probability": 0.011904761904761904,
+      "overlap": 2,
+      "total": 14696.666666666666,
+      "market": 12486.666666666666,
+      "no1": 8860.0,
+      "uninjured": 34.6
+    },
+    {
+      "rule": "random",
+      "lines": "Monaco / USDA-16-154 / USDA-17-077",
+      "probability": 0.011904761904761904,
+      "overlap": 2,
+      "total": 14666.666666666666,
+      "market": 12576.666666666666,
+      "no1": 8920.0,
+      "uninjured": 38.56666666666667
+    },
+    {
+      "rule": "random",
+      "lines": "Monaco / USDA-16-160 / USDA-16-169",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 14486.666666666666,
+      "market": 9643.333333333334,
+      "no1": 6623.333333333333,
+      "uninjured": 25.666666666666668
+    },
+    {
+      "rule": "random",
+      "lines": "Monaco / USDA-16-160 / USDA-17-036",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 16543.333333333332,
+      "market": 9736.666666666666,
+      "no1": 6533.333333333333,
+      "uninjured": 24.166666666666668
+    },
+    {
+      "rule": "random",
+      "lines": "Monaco / USDA-16-160 / USDA-17-037",
+      "probability": 0.011904761904761904,
+      "overlap": 2,
+      "total": 18023.333333333332,
+      "market": 12033.333333333334,
+      "no1": 8226.666666666666,
+      "uninjured": 29.599999999999998
+    },
+    {
+      "rule": "random",
+      "lines": "Monaco / USDA-16-160 / USDA-17-077",
+      "probability": 0.011904761904761904,
+      "overlap": 2,
+      "total": 17993.333333333332,
+      "market": 12123.333333333334,
+      "no1": 8286.666666666666,
+      "uninjured": 33.56666666666667
+    },
+    {
+      "rule": "random",
+      "lines": "Monaco / USDA-16-169 / USDA-17-036",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 12490.0,
+      "market": 9736.666666666666,
+      "no1": 6923.333333333333,
+      "uninjured": 30.833333333333332
+    },
+    {
+      "rule": "random",
+      "lines": "Monaco / USDA-16-169 / USDA-17-037",
+      "probability": 0.011904761904761904,
+      "overlap": 2,
+      "total": 13970.0,
+      "market": 12033.333333333334,
+      "no1": 8616.666666666666,
+      "uninjured": 36.266666666666666
+    },
+    {
+      "rule": "random",
+      "lines": "Monaco / USDA-16-169 / USDA-17-077",
+      "probability": 0.011904761904761904,
+      "overlap": 2,
+      "total": 13940.0,
+      "market": 12123.333333333334,
+      "no1": 8676.666666666666,
+      "uninjured": 40.233333333333334
+    },
+    {
+      "rule": "random",
+      "lines": "Monaco / USDA-17-036 / USDA-17-037",
+      "probability": 0.011904761904761904,
+      "overlap": 2,
+      "total": 16026.666666666666,
+      "market": 12126.666666666666,
+      "no1": 8526.666666666666,
+      "uninjured": 34.766666666666666
+    },
+    {
+      "rule": "random",
+      "lines": "Monaco / USDA-17-036 / USDA-17-077",
+      "probability": 0.011904761904761904,
+      "overlap": 2,
+      "total": 15996.666666666666,
+      "market": 12216.666666666666,
+      "no1": 8586.666666666666,
+      "uninjured": 38.733333333333334
+    },
+    {
+      "rule": "random",
+      "lines": "Monaco / USDA-17-037 / USDA-17-077",
+      "probability": 0.011904761904761904,
+      "overlap": 3,
+      "total": 17476.666666666668,
+      "market": 14513.333333333334,
+      "no1": 10280.0,
+      "uninjured": 44.166666666666664
+    },
+    {
+      "rule": "random",
+      "lines": "USDA-16-154 / USDA-16-160 / USDA-16-169",
+      "probability": 0.011904761904761904,
+      "overlap": 0,
+      "total": 14760.0,
+      "market": 9613.333333333334,
+      "no1": 6653.333333333333,
+      "uninjured": 23.166666666666668
+    },
+    {
+      "rule": "random",
+      "lines": "USDA-16-154 / USDA-16-160 / USDA-17-036",
+      "probability": 0.011904761904761904,
+      "overlap": 0,
+      "total": 16816.666666666668,
+      "market": 9706.666666666666,
+      "no1": 6563.333333333333,
+      "uninjured": 21.666666666666668
+    },
+    {
+      "rule": "random",
+      "lines": "USDA-16-154 / USDA-16-160 / USDA-17-037",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 18296.666666666668,
+      "market": 12003.333333333334,
+      "no1": 8256.666666666666,
+      "uninjured": 27.099999999999998
+    },
+    {
+      "rule": "random",
+      "lines": "USDA-16-154 / USDA-16-160 / USDA-17-077",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 18266.666666666668,
+      "market": 12093.333333333334,
+      "no1": 8316.666666666666,
+      "uninjured": 31.066666666666666
+    },
+    {
+      "rule": "random",
+      "lines": "USDA-16-154 / USDA-16-169 / USDA-17-036",
+      "probability": 0.011904761904761904,
+      "overlap": 0,
+      "total": 12763.333333333334,
+      "market": 9706.666666666666,
+      "no1": 6953.333333333333,
+      "uninjured": 28.333333333333332
+    },
+    {
+      "rule": "random",
+      "lines": "USDA-16-154 / USDA-16-169 / USDA-17-037",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 14243.333333333334,
+      "market": 12003.333333333334,
+      "no1": 8646.666666666666,
+      "uninjured": 33.766666666666666
+    },
+    {
+      "rule": "random",
+      "lines": "USDA-16-154 / USDA-16-169 / USDA-17-077",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 14213.333333333334,
+      "market": 12093.333333333334,
+      "no1": 8706.666666666666,
+      "uninjured": 37.733333333333334
+    },
+    {
+      "rule": "random",
+      "lines": "USDA-16-154 / USDA-17-036 / USDA-17-037",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 16300.0,
+      "market": 12096.666666666666,
+      "no1": 8556.666666666666,
+      "uninjured": 32.266666666666666
+    },
+    {
+      "rule": "random",
+      "lines": "USDA-16-154 / USDA-17-036 / USDA-17-077",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 16270.0,
+      "market": 12186.666666666666,
+      "no1": 8616.666666666666,
+      "uninjured": 36.233333333333334
+    },
+    {
+      "rule": "random",
+      "lines": "USDA-16-154 / USDA-17-037 / USDA-17-077",
+      "probability": 0.011904761904761904,
+      "overlap": 2,
+      "total": 17750.0,
+      "market": 14483.333333333334,
+      "no1": 10310.0,
+      "uninjured": 41.666666666666664
+    },
+    {
+      "rule": "random",
+      "lines": "USDA-16-160 / USDA-16-169 / USDA-17-036",
+      "probability": 0.011904761904761904,
+      "overlap": 0,
+      "total": 16090.0,
+      "market": 9253.333333333334,
+      "no1": 6320.0,
+      "uninjured": 23.333333333333332
+    },
+    {
+      "rule": "random",
+      "lines": "USDA-16-160 / USDA-16-169 / USDA-17-037",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 17570.0,
+      "market": 11550.0,
+      "no1": 8013.333333333333,
+      "uninjured": 28.766666666666666
+    },
+    {
+      "rule": "random",
+      "lines": "USDA-16-160 / USDA-16-169 / USDA-17-077",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 17540.0,
+      "market": 11640.0,
+      "no1": 8073.333333333333,
+      "uninjured": 32.733333333333334
+    },
+    {
+      "rule": "random",
+      "lines": "USDA-16-160 / USDA-17-036 / USDA-17-037",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 19626.666666666668,
+      "market": 11643.333333333334,
+      "no1": 7923.333333333333,
+      "uninjured": 27.266666666666666
+    },
+    {
+      "rule": "random",
+      "lines": "USDA-16-160 / USDA-17-036 / USDA-17-077",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 19596.666666666668,
+      "market": 11733.333333333334,
+      "no1": 7983.333333333333,
+      "uninjured": 31.233333333333334
+    },
+    {
+      "rule": "random",
+      "lines": "USDA-16-160 / USDA-17-037 / USDA-17-077",
+      "probability": 0.011904761904761904,
+      "overlap": 2,
+      "total": 21076.666666666668,
+      "market": 14030.0,
+      "no1": 9676.666666666666,
+      "uninjured": 36.666666666666664
+    },
+    {
+      "rule": "random",
+      "lines": "USDA-16-169 / USDA-17-036 / USDA-17-037",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 15573.333333333334,
+      "market": 11643.333333333334,
+      "no1": 8313.333333333334,
+      "uninjured": 33.93333333333333
+    },
+    {
+      "rule": "random",
+      "lines": "USDA-16-169 / USDA-17-036 / USDA-17-077",
+      "probability": 0.011904761904761904,
+      "overlap": 1,
+      "total": 15543.333333333334,
+      "market": 11733.333333333334,
+      "no1": 8373.333333333334,
+      "uninjured": 37.9
+    },
+    {
+      "rule": "random",
+      "lines": "USDA-16-169 / USDA-17-037 / USDA-17-077",
+      "probability": 0.011904761904761904,
+      "overlap": 2,
+      "total": 17023.333333333332,
+      "market": 14030.0,
+      "no1": 10066.666666666666,
+      "uninjured": 43.333333333333336
+    },
+    {
+      "rule": "random",
+      "lines": "USDA-17-036 / USDA-17-037 / USDA-17-077",
+      "probability": 0.011904761904761904,
+      "overlap": 2,
+      "total": 19080.0,
+      "market": 14123.333333333334,
+      "no1": 9976.666666666666,
+      "uninjured": 41.833333333333336
+    }
+  ],
+  "summary": [
+    {
+      "rule": "total",
+      "sets": 1,
+      "total": 19080.0,
+      "market": 14123.333333333334,
+      "no1": 9976.666666666666,
+      "uninjured": 41.833333333333336,
+      "overlap": 2,
+      "low": 14123.333333333334,
+      "high": 14123.333333333334
+    },
+    {
+      "rule": "market",
+      "sets": 2,
+      "total": 14878.333333333334,
+      "market": 11913.333333333334,
+      "no1": 8540.0,
+      "uninjured": 37.81666666666666,
+      "overlap": 1,
+      "low": 11733.333333333334,
+      "high": 12093.333333333334
+    },
+    {
+      "rule": "no1",
+      "sets": 1,
+      "total": 12763.333333333334,
+      "market": 9706.666666666666,
+      "no1": 6953.333333333333,
+      "uninjured": 28.333333333333332,
+      "overlap": 0,
+      "low": 9706.666666666666,
+      "high": 9706.666666666666
+    },
+    {
+      "rule": "uninjured",
+      "sets": 1,
+      "total": 17476.666666666668,
+      "market": 14513.333333333334,
+      "no1": 10280.0,
+      "uninjured": 44.166666666666664,
+      "overlap": 3,
+      "low": 14513.333333333334,
+      "high": 14513.333333333334
+    },
+    {
+      "rule": "balance",
+      "sets": 1,
+      "total": 17750.0,
+      "market": 14483.333333333334,
+      "no1": 10310.0,
+      "uninjured": 41.666666666666664,
+      "overlap": 2,
+      "low": 14483.333333333334,
+      "high": 14483.333333333334
+    },
+    {
+      "rule": "random",
+      "sets": 84,
+      "total": 14515.555555555555,
+      "market": 10885.555555555555,
+      "no1": 7791.111111111111,
+      "uninjured": 29.92222222222222,
+      "overlap": 1,
+      "low": 8436.666666666666,
+      "high": 14513.333333333334
+    }
+  ],
+  "errors": [
+    {
+      "trait": "total",
+      "rule": "mean",
+      "n": 9,
+      "mae": 5240.37037037037,
+      "bias": 2598.8888888888896,
+      "gain": 0.0,
+      "wins_omitting_one": 0,
+      "min_gain": 0.0,
+      "max_gain": 0.0
+    },
+    {
+      "trait": "total",
+      "rule": "line",
+      "n": 9,
+      "mae": 3607.777777777778,
+      "bias": 2598.8888888888887,
+      "gain": 1632.5925925925928,
+      "wins_omitting_one": 9,
+      "min_gain": 967.3611111111113,
+      "max_gain": 2192.3611111111113
+    },
+    {
+      "trait": "total",
+      "rule": "half",
+      "n": 9,
+      "mae": 4050.740740740741,
+      "bias": 2598.888888888889,
+      "gain": 1189.6296296296298,
+      "wins_omitting_one": 9,
+      "min_gain": 903.6805555555557,
+      "max_gain": 1516.1805555555557
+    },
+    {
+      "trait": "total",
+      "rule": "quarter",
+      "n": 9,
+      "mae": 4645.555555555556,
+      "bias": 2598.8888888888905,
+      "gain": 594.8148148148149,
+      "wins_omitting_one": 9,
+      "min_gain": 451.8402777777778,
+      "max_gain": 758.090277777778
+    },
+    {
+      "trait": "market",
+      "rule": "mean",
+      "n": 9,
+      "mae": 4076.0493827160494,
+      "bias": 2873.333333333333,
+      "gain": 0.0,
+      "wins_omitting_one": 0,
+      "min_gain": 0.0,
+      "max_gain": 0.0
+    },
+    {
+      "trait": "market",
+      "rule": "line",
+      "n": 9,
+      "mae": 3135.5555555555557,
+      "bias": 2873.3333333333335,
+      "gain": 940.4938271604938,
+      "wins_omitting_one": 9,
+      "min_gain": 518.1944444444443,
+      "max_gain": 1288.1944444444443
+    },
+    {
+      "trait": "market",
+      "rule": "half",
+      "n": 9,
+      "mae": 3484.691358024692,
+      "bias": 2873.333333333334,
+      "gain": 591.3580246913575,
+      "wins_omitting_one": 9,
+      "min_gain": 395.3472222222217,
+      "max_gain": 780.3472222222217
+    },
+    {
+      "trait": "market",
+      "rule": "quarter",
+      "n": 9,
+      "mae": 3780.37037037037,
+      "bias": 2873.3333333333326,
+      "gain": 295.6790123456792,
+      "wins_omitting_one": 9,
+      "min_gain": 197.6736111111113,
+      "max_gain": 390.1736111111113
+    },
+    {
+      "trait": "no1",
+      "rule": "mean",
+      "n": 9,
+      "mae": 1961.3580246913584,
+      "bias": 403.33333333333417,
+      "gain": 0.0,
+      "wins_omitting_one": 0,
+      "min_gain": 0.0,
+      "max_gain": 0.0
+    },
+    {
+      "trait": "no1",
+      "rule": "line",
+      "n": 9,
+      "mae": 2216.6666666666665,
+      "bias": 403.3333333333333,
+      "gain": -255.3086419753082,
+      "wins_omitting_one": 1,
+      "min_gain": -562.7777777777774,
+      "max_gain": 94.72222222222263
+    },
+    {
+      "trait": "no1",
+      "rule": "half",
+      "n": 9,
+      "mae": 1812.962962962963,
+      "bias": 403.3333333333337,
+      "gain": 148.39506172839538,
+      "wins_omitting_one": 7,
+      "min_gain": -38.95833333333303,
+      "max_gain": 357.91666666666697
+    },
+    {
+      "trait": "no1",
+      "rule": "quarter",
+      "n": 9,
+      "mae": 1884.0740740740744,
+      "bias": 403.33333333333394,
+      "gain": 77.28395061728406,
+      "wins_omitting_one": 7,
+      "min_gain": -16.006944444444343,
+      "max_gain": 182.43055555555566
+    },
+    {
+      "trait": "uninjured",
+      "rule": "mean",
+      "n": 9,
+      "mae": 9.662962962962963,
+      "bias": -2.9444444444444446,
+      "gain": 0.0,
+      "wins_omitting_one": 0,
+      "min_gain": 0.0,
+      "max_gain": 0.0
+    },
+    {
+      "trait": "uninjured",
+      "rule": "line",
+      "n": 9,
+      "mae": 8.833333333333334,
+      "bias": -2.944444444444444,
+      "gain": 0.82962962962963,
+      "wins_omitting_one": 6,
+      "min_gain": -1.7194444444444443,
+      "max_gain": 2.9305555555555562
+    },
+    {
+      "trait": "uninjured",
+      "rule": "half",
+      "n": 9,
+      "mae": 9.125925925925927,
+      "bias": -2.9444444444444446,
+      "gain": 0.5370370370370373,
+      "wins_omitting_one": 7,
+      "min_gain": -0.7222222222222219,
+      "max_gain": 1.6027777777777783
+    },
+    {
+      "trait": "uninjured",
+      "rule": "quarter",
+      "n": 9,
+      "mae": 9.394444444444446,
+      "bias": -2.944444444444444,
+      "gain": 0.2685185185185179,
+      "wins_omitting_one": 7,
+      "min_gain": -0.3611111111111116,
+      "max_gain": 0.801388888888888
+    },
+    {
+      "trait": "total",
+      "rule": "rain",
+      "n": 9,
+      "mae": 4328.703515522134,
+      "bias": 3984.863876154066,
+      "gain": 911.6668548482371,
+      "wins_omitting_one": 9,
+      "min_gain": 259.16776433829045,
+      "max_gain": 1583.371648221941
+    },
+    {
+      "trait": "market",
+      "rule": "rain",
+      "n": 9,
+      "mae": 3247.257848776626,
+      "bias": 3016.294142312556,
+      "gain": 828.7915339394232,
+      "wins_omitting_one": 9,
+      "min_gain": 416.0144984685064,
+      "max_gain": 1191.7615094450605
+    },
+    {
+      "trait": "total",
+      "rule": "automatic",
+      "n": 9,
+      "mae": 8567.24050922883,
+      "bias": 8567.24050922883,
+      "gain": -3326.87013885846,
+      "wins_omitting_one": 0,
+      "min_gain": -4169.14503100793,
+      "max_gain": -2516.94853283064
+    },
+    {
+      "trait": "market",
+      "rule": "automatic",
+      "n": 9,
+      "mae": 6459.649113110721,
+      "bias": 6459.649113110721,
+      "gain": -2383.5997303946724,
+      "wins_omitting_one": 0,
+      "min_gain": -2899.833937329011,
+      "max_gain": -1931.9418244860803
+    }
+  ],
+  "predictions": [
+    {
+      "line": "Beauregard",
+      "trait": "total",
+      "rule": "mean",
+      "predicted": 17114.444444444445,
+      "actual": 7890.0,
+      "bias": 9224.444444444445,
+      "error": 9224.444444444445
+    },
+    {
+      "line": "Beauregard",
+      "trait": "total",
+      "rule": "line",
+      "predicted": 11790.0,
+      "actual": 7890.0,
+      "bias": 3900.0,
+      "error": 3900.0
+    },
+    {
+      "line": "Beauregard",
+      "trait": "total",
+      "rule": "half",
+      "predicted": 14452.222222222223,
+      "actual": 7890.0,
+      "bias": 6562.222222222223,
+      "error": 6562.222222222223
+    },
+    {
+      "line": "Beauregard",
+      "trait": "total",
+      "rule": "quarter",
+      "predicted": 15783.333333333334,
+      "actual": 7890.0,
+      "bias": 7893.333333333334,
+      "error": 7893.333333333334
+    },
+    {
+      "line": "Covington",
+      "trait": "total",
+      "rule": "mean",
+      "predicted": 17114.444444444445,
+      "actual": 9890.0,
+      "bias": 7224.444444444445,
+      "error": 7224.444444444445
+    },
+    {
+      "line": "Covington",
+      "trait": "total",
+      "rule": "line",
+      "predicted": 10160.0,
+      "actual": 9890.0,
+      "bias": 270.0,
+      "error": 270.0
+    },
+    {
+      "line": "Covington",
+      "trait": "total",
+      "rule": "half",
+      "predicted": 13637.222222222223,
+      "actual": 9890.0,
+      "bias": 3747.2222222222226,
+      "error": 3747.2222222222226
+    },
+    {
+      "line": "Covington",
+      "trait": "total",
+      "rule": "quarter",
+      "predicted": 15375.833333333334,
+      "actual": 9890.0,
+      "bias": 5485.833333333334,
+      "error": 5485.833333333334
+    },
+    {
+      "line": "Monaco",
+      "trait": "total",
+      "rule": "mean",
+      "predicted": 17114.444444444445,
+      "actual": 11340.0,
+      "bias": 5774.444444444445,
+      "error": 5774.444444444445
+    },
+    {
+      "line": "Monaco",
+      "trait": "total",
+      "rule": "line",
+      "predicted": 14150.0,
+      "actual": 11340.0,
+      "bias": 2810.0,
+      "error": 2810.0
+    },
+    {
+      "line": "Monaco",
+      "trait": "total",
+      "rule": "half",
+      "predicted": 15632.222222222223,
+      "actual": 11340.0,
+      "bias": 4292.222222222223,
+      "error": 4292.222222222223
+    },
+    {
+      "line": "Monaco",
+      "trait": "total",
+      "rule": "quarter",
+      "predicted": 16373.333333333334,
+      "actual": 11340.0,
+      "bias": 5033.333333333334,
+      "error": 5033.333333333334
+    },
+    {
+      "line": "USDA-16-154",
+      "trait": "total",
+      "rule": "mean",
+      "predicted": 17114.444444444445,
+      "actual": 12160.0,
+      "bias": 4954.444444444445,
+      "error": 4954.444444444445
+    },
+    {
+      "line": "USDA-16-154",
+      "trait": "total",
+      "rule": "line",
+      "predicted": 17780.0,
+      "actual": 12160.0,
+      "bias": 5620.0,
+      "error": 5620.0
+    },
+    {
+      "line": "USDA-16-154",
+      "trait": "total",
+      "rule": "half",
+      "predicted": 17447.222222222223,
+      "actual": 12160.0,
+      "bias": 5287.222222222223,
+      "error": 5287.222222222223
+    },
+    {
+      "line": "USDA-16-154",
+      "trait": "total",
+      "rule": "quarter",
+      "predicted": 17280.833333333336,
+      "actual": 12160.0,
+      "bias": 5120.833333333336,
+      "error": 5120.833333333336
+    },
+    {
+      "line": "USDA-16-160",
+      "trait": "total",
+      "rule": "mean",
+      "predicted": 17114.444444444445,
+      "actual": 22140.0,
+      "bias": -5025.555555555555,
+      "error": 5025.555555555555
+    },
+    {
+      "line": "USDA-16-160",
+      "trait": "total",
+      "rule": "line",
+      "predicted": 19050.0,
+      "actual": 22140.0,
+      "bias": -3090.0,
+      "error": 3090.0
+    },
+    {
+      "line": "USDA-16-160",
+      "trait": "total",
+      "rule": "half",
+      "predicted": 18082.222222222223,
+      "actual": 22140.0,
+      "bias": -4057.7777777777774,
+      "error": 4057.7777777777774
+    },
+    {
+      "line": "USDA-16-160",
+      "trait": "total",
+      "rule": "quarter",
+      "predicted": 17598.333333333336,
+      "actual": 22140.0,
+      "bias": -4541.666666666664,
+      "error": 4541.666666666664
+    },
+    {
+      "line": "USDA-16-169",
+      "trait": "total",
+      "rule": "mean",
+      "predicted": 17114.444444444445,
+      "actual": 9980.0,
+      "bias": 7134.444444444445,
+      "error": 7134.444444444445
+    },
+    {
+      "line": "USDA-16-169",
+      "trait": "total",
+      "rule": "line",
+      "predicted": 18140.0,
+      "actual": 9980.0,
+      "bias": 8160.0,
+      "error": 8160.0
+    },
+    {
+      "line": "USDA-16-169",
+      "trait": "total",
+      "rule": "half",
+      "predicted": 17627.222222222223,
+      "actual": 9980.0,
+      "bias": 7647.222222222223,
+      "error": 7647.222222222223
+    },
+    {
+      "line": "USDA-16-169",
+      "trait": "total",
+      "rule": "quarter",
+      "predicted": 17370.833333333336,
+      "actual": 9980.0,
+      "bias": 7390.833333333336,
+      "error": 7390.833333333336
+    },
+    {
+      "line": "USDA-17-036",
+      "trait": "total",
+      "rule": "mean",
+      "predicted": 17114.444444444445,
+      "actual": 16150.0,
+      "bias": 964.4444444444453,
+      "error": 964.4444444444453
+    },
+    {
+      "line": "USDA-17-036",
+      "trait": "total",
+      "rule": "line",
+      "predicted": 19960.0,
+      "actual": 16150.0,
+      "bias": 3810.0,
+      "error": 3810.0
+    },
+    {
+      "line": "USDA-17-036",
+      "trait": "total",
+      "rule": "half",
+      "predicted": 18537.222222222223,
+      "actual": 16150.0,
+      "bias": 2387.2222222222226,
+      "error": 2387.2222222222226
+    },
+    {
+      "line": "USDA-17-036",
+      "trait": "total",
+      "rule": "quarter",
+      "predicted": 17825.833333333336,
+      "actual": 16150.0,
+      "bias": 1675.8333333333358,
+      "error": 1675.8333333333358
+    },
+    {
+      "line": "USDA-17-037",
+      "trait": "total",
+      "rule": "mean",
+      "predicted": 17114.444444444445,
+      "actual": 20590.0,
+      "bias": -3475.5555555555547,
+      "error": 3475.5555555555547
+    },
+    {
+      "line": "USDA-17-037",
+      "trait": "total",
+      "rule": "line",
+      "predicted": 19140.0,
+      "actual": 20590.0,
+      "bias": -1450.0,
+      "error": 1450.0
+    },
+    {
+      "line": "USDA-17-037",
+      "trait": "total",
+      "rule": "half",
+      "predicted": 18127.222222222223,
+      "actual": 20590.0,
+      "bias": -2462.7777777777774,
+      "error": 2462.7777777777774
+    },
+    {
+      "line": "USDA-17-037",
+      "trait": "total",
+      "rule": "quarter",
+      "predicted": 17620.833333333336,
+      "actual": 20590.0,
+      "bias": -2969.1666666666642,
+      "error": 2969.1666666666642
+    },
+    {
+      "line": "USDA-17-077",
+      "trait": "total",
+      "rule": "mean",
+      "predicted": 17114.444444444445,
+      "actual": 20500.0,
+      "bias": -3385.5555555555547,
+      "error": 3385.5555555555547
+    },
+    {
+      "line": "USDA-17-077",
+      "trait": "total",
+      "rule": "line",
+      "predicted": 23860.0,
+      "actual": 20500.0,
+      "bias": 3360.0,
+      "error": 3360.0
+    },
+    {
+      "line": "USDA-17-077",
+      "trait": "total",
+      "rule": "half",
+      "predicted": 20487.222222222223,
+      "actual": 20500.0,
+      "bias": -12.777777777777374,
+      "error": 12.777777777777374
+    },
+    {
+      "line": "USDA-17-077",
+      "trait": "total",
+      "rule": "quarter",
+      "predicted": 18800.833333333336,
+      "actual": 20500.0,
+      "bias": -1699.1666666666642,
+      "error": 1699.1666666666642
+    },
+    {
+      "line": "Beauregard",
+      "trait": "market",
+      "rule": "mean",
+      "predicted": 13758.888888888889,
+      "actual": 7260.0,
+      "bias": 6498.888888888889,
+      "error": 6498.888888888889
+    },
+    {
+      "line": "Beauregard",
+      "trait": "market",
+      "rule": "line",
+      "predicted": 10430.0,
+      "actual": 7260.0,
+      "bias": 3170.0,
+      "error": 3170.0
+    },
+    {
+      "line": "Beauregard",
+      "trait": "market",
+      "rule": "half",
+      "predicted": 12094.444444444445,
+      "actual": 7260.0,
+      "bias": 4834.444444444445,
+      "error": 4834.444444444445
+    },
+    {
+      "line": "Beauregard",
+      "trait": "market",
+      "rule": "quarter",
+      "predicted": 12926.666666666666,
+      "actual": 7260.0,
+      "bias": 5666.666666666666,
+      "error": 5666.666666666666
+    },
+    {
+      "line": "Covington",
+      "trait": "market",
+      "rule": "mean",
+      "predicted": 13758.888888888889,
+      "actual": 8890.0,
+      "bias": 4868.888888888889,
+      "error": 4868.888888888889
+    },
+    {
+      "line": "Covington",
+      "trait": "market",
+      "rule": "line",
+      "predicted": 9440.0,
+      "actual": 8890.0,
+      "bias": 550.0,
+      "error": 550.0
+    },
+    {
+      "line": "Covington",
+      "trait": "market",
+      "rule": "half",
+      "predicted": 11599.444444444445,
+      "actual": 8890.0,
+      "bias": 2709.4444444444453,
+      "error": 2709.4444444444453
+    },
+    {
+      "line": "Covington",
+      "trait": "market",
+      "rule": "quarter",
+      "predicted": 12679.166666666666,
+      "actual": 8890.0,
+      "bias": 3789.166666666666,
+      "error": 3789.166666666666
+    },
+    {
+      "line": "Monaco",
+      "trait": "market",
+      "rule": "mean",
+      "predicted": 13758.888888888889,
+      "actual": 10610.0,
+      "bias": 3148.8888888888887,
+      "error": 3148.8888888888887
+    },
+    {
+      "line": "Monaco",
+      "trait": "market",
+      "rule": "line",
+      "predicted": 13250.0,
+      "actual": 10610.0,
+      "bias": 2640.0,
+      "error": 2640.0
+    },
+    {
+      "line": "Monaco",
+      "trait": "market",
+      "rule": "half",
+      "predicted": 13504.444444444445,
+      "actual": 10610.0,
+      "bias": 2894.4444444444453,
+      "error": 2894.4444444444453
+    },
+    {
+      "line": "Monaco",
+      "trait": "market",
+      "rule": "quarter",
+      "predicted": 13631.666666666666,
+      "actual": 10610.0,
+      "bias": 3021.666666666666,
+      "error": 3021.666666666666
+    },
+    {
+      "line": "USDA-16-154",
+      "trait": "market",
+      "rule": "mean",
+      "predicted": 13758.888888888889,
+      "actual": 10520.0,
+      "bias": 3238.8888888888887,
+      "error": 3238.8888888888887
+    },
+    {
+      "line": "USDA-16-154",
+      "trait": "market",
+      "rule": "line",
+      "predicted": 15510.0,
+      "actual": 10520.0,
+      "bias": 4990.0,
+      "error": 4990.0
+    },
+    {
+      "line": "USDA-16-154",
+      "trait": "market",
+      "rule": "half",
+      "predicted": 14634.444444444445,
+      "actual": 10520.0,
+      "bias": 4114.444444444445,
+      "error": 4114.444444444445
+    },
+    {
+      "line": "USDA-16-154",
+      "trait": "market",
+      "rule": "quarter",
+      "predicted": 14196.666666666666,
+      "actual": 10520.0,
+      "bias": 3676.666666666666,
+      "error": 3676.666666666666
+    },
+    {
+      "line": "USDA-16-160",
+      "trait": "market",
+      "rule": "mean",
+      "predicted": 13758.888888888889,
+      "actual": 9160.0,
+      "bias": 4598.888888888889,
+      "error": 4598.888888888889
+    },
+    {
+      "line": "USDA-16-160",
+      "trait": "market",
+      "rule": "line",
+      "predicted": 11250.0,
+      "actual": 9160.0,
+      "bias": 2090.0,
+      "error": 2090.0
+    },
+    {
+      "line": "USDA-16-160",
+      "trait": "market",
+      "rule": "half",
+      "predicted": 12504.444444444445,
+      "actual": 9160.0,
+      "bias": 3344.4444444444453,
+      "error": 3344.4444444444453
+    },
+    {
+      "line": "USDA-16-160",
+      "trait": "market",
+      "rule": "quarter",
+      "predicted": 13131.666666666666,
+      "actual": 9160.0,
+      "bias": 3971.666666666666,
+      "error": 3971.666666666666
+    },
+    {
+      "line": "USDA-16-169",
+      "trait": "market",
+      "rule": "mean",
+      "predicted": 13758.888888888889,
+      "actual": 9160.0,
+      "bias": 4598.888888888889,
+      "error": 4598.888888888889
+    },
+    {
+      "line": "USDA-16-169",
+      "trait": "market",
+      "rule": "line",
+      "predicted": 15600.0,
+      "actual": 9160.0,
+      "bias": 6440.0,
+      "error": 6440.0
+    },
+    {
+      "line": "USDA-16-169",
+      "trait": "market",
+      "rule": "half",
+      "predicted": 14679.444444444445,
+      "actual": 9160.0,
+      "bias": 5519.444444444445,
+      "error": 5519.444444444445
+    },
+    {
+      "line": "USDA-16-169",
+      "trait": "market",
+      "rule": "quarter",
+      "predicted": 14219.166666666666,
+      "actual": 9160.0,
+      "bias": 5059.166666666666,
+      "error": 5059.166666666666
+    },
+    {
+      "line": "USDA-17-036",
+      "trait": "market",
+      "rule": "mean",
+      "predicted": 13758.888888888889,
+      "actual": 9440.0,
+      "bias": 4318.888888888889,
+      "error": 4318.888888888889
+    },
+    {
+      "line": "USDA-17-036",
+      "trait": "market",
+      "rule": "line",
+      "predicted": 15510.0,
+      "actual": 9440.0,
+      "bias": 6070.0,
+      "error": 6070.0
+    },
+    {
+      "line": "USDA-17-036",
+      "trait": "market",
+      "rule": "half",
+      "predicted": 14634.444444444445,
+      "actual": 9440.0,
+      "bias": 5194.444444444445,
+      "error": 5194.444444444445
+    },
+    {
+      "line": "USDA-17-036",
+      "trait": "market",
+      "rule": "quarter",
+      "predicted": 14196.666666666666,
+      "actual": 9440.0,
+      "bias": 4756.666666666666,
+      "error": 4756.666666666666
+    },
+    {
+      "line": "USDA-17-037",
+      "trait": "market",
+      "rule": "mean",
+      "predicted": 13758.888888888889,
+      "actual": 16330.0,
+      "bias": -2571.1111111111113,
+      "error": 2571.1111111111113
+    },
+    {
+      "line": "USDA-17-037",
+      "trait": "market",
+      "rule": "line",
+      "predicted": 15150.0,
+      "actual": 16330.0,
+      "bias": -1180.0,
+      "error": 1180.0
+    },
+    {
+      "line": "USDA-17-037",
+      "trait": "market",
+      "rule": "half",
+      "predicted": 14454.444444444445,
+      "actual": 16330.0,
+      "bias": -1875.5555555555547,
+      "error": 1875.5555555555547
+    },
+    {
+      "line": "USDA-17-037",
+      "trait": "market",
+      "rule": "quarter",
+      "predicted": 14106.666666666666,
+      "actual": 16330.0,
+      "bias": -2223.333333333334,
+      "error": 2223.333333333334
+    },
+    {
+      "line": "USDA-17-077",
+      "trait": "market",
+      "rule": "mean",
+      "predicted": 13758.888888888889,
+      "actual": 16600.0,
+      "bias": -2841.1111111111113,
+      "error": 2841.1111111111113
+    },
+    {
+      "line": "USDA-17-077",
+      "trait": "market",
+      "rule": "line",
+      "predicted": 17690.0,
+      "actual": 16600.0,
+      "bias": 1090.0,
+      "error": 1090.0
+    },
+    {
+      "line": "USDA-17-077",
+      "trait": "market",
+      "rule": "half",
+      "predicted": 15724.444444444445,
+      "actual": 16600.0,
+      "bias": -875.5555555555547,
+      "error": 875.5555555555547
+    },
+    {
+      "line": "USDA-17-077",
+      "trait": "market",
+      "rule": "quarter",
+      "predicted": 14741.666666666666,
+      "actual": 16600.0,
+      "bias": -1858.333333333334,
+      "error": 1858.333333333334
+    },
+    {
+      "line": "Beauregard",
+      "trait": "no1",
+      "rule": "mean",
+      "predicted": 8194.444444444445,
+      "actual": 5990.0,
+      "bias": 2204.4444444444453,
+      "error": 2204.4444444444453
+    },
+    {
+      "line": "Beauregard",
+      "trait": "no1",
+      "rule": "line",
+      "predicted": 4900.0,
+      "actual": 5990.0,
+      "bias": -1090.0,
+      "error": 1090.0
+    },
+    {
+      "line": "Beauregard",
+      "trait": "no1",
+      "rule": "half",
+      "predicted": 6547.222222222223,
+      "actual": 5990.0,
+      "bias": 557.2222222222226,
+      "error": 557.2222222222226
+    },
+    {
+      "line": "Beauregard",
+      "trait": "no1",
+      "rule": "quarter",
+      "predicted": 7370.833333333334,
+      "actual": 5990.0,
+      "bias": 1380.833333333334,
+      "error": 1380.833333333334
+    },
+    {
+      "line": "Covington",
+      "trait": "no1",
+      "rule": "mean",
+      "predicted": 8194.444444444445,
+      "actual": 6800.0,
+      "bias": 1394.4444444444453,
+      "error": 1394.4444444444453
+    },
+    {
+      "line": "Covington",
+      "trait": "no1",
+      "rule": "line",
+      "predicted": 5350.0,
+      "actual": 6800.0,
+      "bias": -1450.0,
+      "error": 1450.0
+    },
+    {
+      "line": "Covington",
+      "trait": "no1",
+      "rule": "half",
+      "predicted": 6772.222222222223,
+      "actual": 6800.0,
+      "bias": -27.777777777777374,
+      "error": 27.777777777777374
+    },
+    {
+      "line": "Covington",
+      "trait": "no1",
+      "rule": "quarter",
+      "predicted": 7483.333333333334,
+      "actual": 6800.0,
+      "bias": 683.3333333333339,
+      "error": 683.3333333333339
+    },
+    {
+      "line": "Monaco",
+      "trait": "no1",
+      "rule": "mean",
+      "predicted": 8194.444444444445,
+      "actual": 7440.0,
+      "bias": 754.4444444444453,
+      "error": 754.4444444444453
+    },
+    {
+      "line": "Monaco",
+      "trait": "no1",
+      "rule": "line",
+      "predicted": 7890.0,
+      "actual": 7440.0,
+      "bias": 450.0,
+      "error": 450.0
+    },
+    {
+      "line": "Monaco",
+      "trait": "no1",
+      "rule": "half",
+      "predicted": 8042.222222222223,
+      "actual": 7440.0,
+      "bias": 602.2222222222226,
+      "error": 602.2222222222226
+    },
+    {
+      "line": "Monaco",
+      "trait": "no1",
+      "rule": "quarter",
+      "predicted": 8118.333333333334,
+      "actual": 7440.0,
+      "bias": 678.3333333333339,
+      "error": 678.3333333333339
+    },
+    {
+      "line": "USDA-16-154",
+      "trait": "no1",
+      "rule": "mean",
+      "predicted": 8194.444444444445,
+      "actual": 7530.0,
+      "bias": 664.4444444444453,
+      "error": 664.4444444444453
+    },
+    {
+      "line": "USDA-16-154",
+      "trait": "no1",
+      "rule": "line",
+      "predicted": 10340.0,
+      "actual": 7530.0,
+      "bias": 2810.0,
+      "error": 2810.0
+    },
+    {
+      "line": "USDA-16-154",
+      "trait": "no1",
+      "rule": "half",
+      "predicted": 9267.222222222223,
+      "actual": 7530.0,
+      "bias": 1737.2222222222226,
+      "error": 1737.2222222222226
+    },
+    {
+      "line": "USDA-16-154",
+      "trait": "no1",
+      "rule": "quarter",
+      "predicted": 8730.833333333334,
+      "actual": 7530.0,
+      "bias": 1200.833333333334,
+      "error": 1200.833333333334
+    },
+    {
+      "line": "USDA-16-160",
+      "trait": "no1",
+      "rule": "mean",
+      "predicted": 8194.444444444445,
+      "actual": 5630.0,
+      "bias": 2564.4444444444453,
+      "error": 2564.4444444444453
+    },
+    {
+      "line": "USDA-16-160",
+      "trait": "no1",
+      "rule": "line",
+      "predicted": 5990.0,
+      "actual": 5630.0,
+      "bias": 360.0,
+      "error": 360.0
+    },
+    {
+      "line": "USDA-16-160",
+      "trait": "no1",
+      "rule": "half",
+      "predicted": 7092.222222222223,
+      "actual": 5630.0,
+      "bias": 1462.2222222222226,
+      "error": 1462.2222222222226
+    },
+    {
+      "line": "USDA-16-160",
+      "trait": "no1",
+      "rule": "quarter",
+      "predicted": 7643.333333333334,
+      "actual": 5630.0,
+      "bias": 2013.333333333334,
+      "error": 2013.333333333334
+    },
+    {
+      "line": "USDA-16-169",
+      "trait": "no1",
+      "rule": "mean",
+      "predicted": 8194.444444444445,
+      "actual": 6800.0,
+      "bias": 1394.4444444444453,
+      "error": 1394.4444444444453
+    },
+    {
+      "line": "USDA-16-169",
+      "trait": "no1",
+      "rule": "line",
+      "predicted": 11250.0,
+      "actual": 6800.0,
+      "bias": 4450.0,
+      "error": 4450.0
+    },
+    {
+      "line": "USDA-16-169",
+      "trait": "no1",
+      "rule": "half",
+      "predicted": 9722.222222222223,
+      "actual": 6800.0,
+      "bias": 2922.2222222222226,
+      "error": 2922.2222222222226
+    },
+    {
+      "line": "USDA-16-169",
+      "trait": "no1",
+      "rule": "quarter",
+      "predicted": 8958.333333333334,
+      "actual": 6800.0,
+      "bias": 2158.333333333334,
+      "error": 2158.333333333334
+    },
+    {
+      "line": "USDA-17-036",
+      "trait": "no1",
+      "rule": "mean",
+      "predicted": 8194.444444444445,
+      "actual": 6530.0,
+      "bias": 1664.4444444444453,
+      "error": 1664.4444444444453
+    },
+    {
+      "line": "USDA-17-036",
+      "trait": "no1",
+      "rule": "line",
+      "predicted": 10250.0,
+      "actual": 6530.0,
+      "bias": 3720.0,
+      "error": 3720.0
+    },
+    {
+      "line": "USDA-17-036",
+      "trait": "no1",
+      "rule": "half",
+      "predicted": 9222.222222222223,
+      "actual": 6530.0,
+      "bias": 2692.2222222222226,
+      "error": 2692.2222222222226
+    },
+    {
+      "line": "USDA-17-036",
+      "trait": "no1",
+      "rule": "quarter",
+      "predicted": 8708.333333333334,
+      "actual": 6530.0,
+      "bias": 2178.333333333334,
+      "error": 2178.333333333334
+    },
+    {
+      "line": "USDA-17-037",
+      "trait": "no1",
+      "rule": "mean",
+      "predicted": 8194.444444444445,
+      "actual": 11610.0,
+      "bias": -3415.5555555555547,
+      "error": 3415.5555555555547
+    },
+    {
+      "line": "USDA-17-037",
+      "trait": "no1",
+      "rule": "line",
+      "predicted": 8710.0,
+      "actual": 11610.0,
+      "bias": -2900.0,
+      "error": 2900.0
+    },
+    {
+      "line": "USDA-17-037",
+      "trait": "no1",
+      "rule": "half",
+      "predicted": 8452.222222222223,
+      "actual": 11610.0,
+      "bias": -3157.7777777777774,
+      "error": 3157.7777777777774
+    },
+    {
+      "line": "USDA-17-037",
+      "trait": "no1",
+      "rule": "quarter",
+      "predicted": 8323.333333333334,
+      "actual": 11610.0,
+      "bias": -3286.666666666666,
+      "error": 3286.666666666666
+    },
+    {
+      "line": "USDA-17-077",
+      "trait": "no1",
+      "rule": "mean",
+      "predicted": 8194.444444444445,
+      "actual": 11790.0,
+      "bias": -3595.5555555555547,
+      "error": 3595.5555555555547
+    },
+    {
+      "line": "USDA-17-077",
+      "trait": "no1",
+      "rule": "line",
+      "predicted": 9070.0,
+      "actual": 11790.0,
+      "bias": -2720.0,
+      "error": 2720.0
+    },
+    {
+      "line": "USDA-17-077",
+      "trait": "no1",
+      "rule": "half",
+      "predicted": 8632.222222222223,
+      "actual": 11790.0,
+      "bias": -3157.7777777777774,
+      "error": 3157.7777777777774
+    },
+    {
+      "line": "USDA-17-077",
+      "trait": "no1",
+      "rule": "quarter",
+      "predicted": 8413.333333333334,
+      "actual": 11790.0,
+      "bias": -3376.666666666666,
+      "error": 3376.666666666666
+    },
+    {
+      "line": "Beauregard",
+      "trait": "uninjured",
+      "rule": "mean",
+      "predicted": 26.977777777777778,
+      "actual": 12.7,
+      "bias": 14.277777777777779,
+      "error": 14.277777777777779
+    },
+    {
+      "line": "Beauregard",
+      "trait": "uninjured",
+      "rule": "line",
+      "predicted": 16.2,
+      "actual": 12.7,
+      "bias": 3.5,
+      "error": 3.5
+    },
+    {
+      "line": "Beauregard",
+      "trait": "uninjured",
+      "rule": "half",
+      "predicted": 21.58888888888889,
+      "actual": 12.7,
+      "bias": 8.88888888888889,
+      "error": 8.88888888888889
+    },
+    {
+      "line": "Beauregard",
+      "trait": "uninjured",
+      "rule": "quarter",
+      "predicted": 24.283333333333335,
+      "actual": 12.7,
+      "bias": 11.583333333333336,
+      "error": 11.583333333333336
+    },
+    {
+      "line": "Covington",
+      "trait": "uninjured",
+      "rule": "mean",
+      "predicted": 26.977777777777778,
+      "actual": 27.6,
+      "bias": -0.6222222222222236,
+      "error": 0.6222222222222236
+    },
+    {
+      "line": "Covington",
+      "trait": "uninjured",
+      "rule": "line",
+      "predicted": 20.7,
+      "actual": 27.6,
+      "bias": -6.900000000000002,
+      "error": 6.900000000000002
+    },
+    {
+      "line": "Covington",
+      "trait": "uninjured",
+      "rule": "half",
+      "predicted": 23.83888888888889,
+      "actual": 27.6,
+      "bias": -3.761111111111113,
+      "error": 3.761111111111113
+    },
+    {
+      "line": "Covington",
+      "trait": "uninjured",
+      "rule": "quarter",
+      "predicted": 25.408333333333335,
+      "actual": 27.6,
+      "bias": -2.1916666666666664,
+      "error": 2.1916666666666664
+    },
+    {
+      "line": "Monaco",
+      "trait": "uninjured",
+      "rule": "mean",
+      "predicted": 26.977777777777778,
+      "actual": 34.0,
+      "bias": -7.022222222222222,
+      "error": 7.022222222222222
+    },
+    {
+      "line": "Monaco",
+      "trait": "uninjured",
+      "rule": "line",
+      "predicted": 35.1,
+      "actual": 34.0,
+      "bias": 1.1000000000000014,
+      "error": 1.1000000000000014
+    },
+    {
+      "line": "Monaco",
+      "trait": "uninjured",
+      "rule": "half",
+      "predicted": 31.03888888888889,
+      "actual": 34.0,
+      "bias": -2.9611111111111086,
+      "error": 2.9611111111111086
+    },
+    {
+      "line": "Monaco",
+      "trait": "uninjured",
+      "rule": "quarter",
+      "predicted": 29.008333333333333,
+      "actual": 34.0,
+      "bias": -4.991666666666667,
+      "error": 4.991666666666667
+    },
+    {
+      "line": "USDA-16-154",
+      "trait": "uninjured",
+      "rule": "mean",
+      "predicted": 26.977777777777778,
+      "actual": 26.5,
+      "bias": 0.47777777777777786,
+      "error": 0.47777777777777786
+    },
+    {
+      "line": "USDA-16-154",
+      "trait": "uninjured",
+      "rule": "line",
+      "predicted": 29.4,
+      "actual": 26.5,
+      "bias": 2.8999999999999986,
+      "error": 2.8999999999999986
+    },
+    {
+      "line": "USDA-16-154",
+      "trait": "uninjured",
+      "rule": "half",
+      "predicted": 28.18888888888889,
+      "actual": 26.5,
+      "bias": 1.68888888888889,
+      "error": 1.68888888888889
+    },
+    {
+      "line": "USDA-16-154",
+      "trait": "uninjured",
+      "rule": "quarter",
+      "predicted": 27.583333333333336,
+      "actual": 26.5,
+      "bias": 1.0833333333333357,
+      "error": 1.0833333333333357
+    },
+    {
+      "line": "USDA-16-160",
+      "trait": "uninjured",
+      "rule": "mean",
+      "predicted": 26.977777777777778,
+      "actual": 11.5,
+      "bias": 15.477777777777778,
+      "error": 15.477777777777778
+    },
+    {
+      "line": "USDA-16-160",
+      "trait": "uninjured",
+      "rule": "line",
+      "predicted": 30.5,
+      "actual": 11.5,
+      "bias": 19.0,
+      "error": 19.0
+    },
+    {
+      "line": "USDA-16-160",
+      "trait": "uninjured",
+      "rule": "half",
+      "predicted": 28.738888888888887,
+      "actual": 11.5,
+      "bias": 17.238888888888887,
+      "error": 17.238888888888887
+    },
+    {
+      "line": "USDA-16-160",
+      "trait": "uninjured",
+      "rule": "quarter",
+      "predicted": 27.858333333333334,
+      "actual": 11.5,
+      "bias": 16.358333333333334,
+      "error": 16.358333333333334
+    },
+    {
+      "line": "USDA-16-169",
+      "trait": "uninjured",
+      "rule": "mean",
+      "predicted": 26.977777777777778,
+      "actual": 31.5,
+      "bias": -4.522222222222222,
+      "error": 4.522222222222222
+    },
+    {
+      "line": "USDA-16-169",
+      "trait": "uninjured",
+      "rule": "line",
+      "predicted": 15.6,
+      "actual": 31.5,
+      "bias": -15.9,
+      "error": 15.9
+    },
+    {
+      "line": "USDA-16-169",
+      "trait": "uninjured",
+      "rule": "half",
+      "predicted": 21.288888888888888,
+      "actual": 31.5,
+      "bias": -10.211111111111112,
+      "error": 10.211111111111112
+    },
+    {
+      "line": "USDA-16-169",
+      "trait": "uninjured",
+      "rule": "quarter",
+      "predicted": 24.133333333333333,
+      "actual": 31.5,
+      "bias": -7.366666666666667,
+      "error": 7.366666666666667
+    },
+    {
+      "line": "USDA-17-036",
+      "trait": "uninjured",
+      "rule": "mean",
+      "predicted": 26.977777777777778,
+      "actual": 27.0,
+      "bias": -0.022222222222222143,
+      "error": 0.022222222222222143
+    },
+    {
+      "line": "USDA-17-036",
+      "trait": "uninjured",
+      "rule": "line",
+      "predicted": 11.0,
+      "actual": 27.0,
+      "bias": -16.0,
+      "error": 16.0
+    },
+    {
+      "line": "USDA-17-036",
+      "trait": "uninjured",
+      "rule": "half",
+      "predicted": 18.988888888888887,
+      "actual": 27.0,
+      "bias": -8.011111111111113,
+      "error": 8.011111111111113
+    },
+    {
+      "line": "USDA-17-036",
+      "trait": "uninjured",
+      "rule": "quarter",
+      "predicted": 22.983333333333334,
+      "actual": 27.0,
+      "bias": -4.016666666666666,
+      "error": 4.016666666666666
+    },
+    {
+      "line": "USDA-17-037",
+      "trait": "uninjured",
+      "rule": "mean",
+      "predicted": 26.977777777777778,
+      "actual": 43.3,
+      "bias": -16.32222222222222,
+      "error": 16.32222222222222
+    },
+    {
+      "line": "USDA-17-037",
+      "trait": "uninjured",
+      "rule": "line",
+      "predicted": 36.1,
+      "actual": 43.3,
+      "bias": -7.199999999999996,
+      "error": 7.199999999999996
+    },
+    {
+      "line": "USDA-17-037",
+      "trait": "uninjured",
+      "rule": "half",
+      "predicted": 31.53888888888889,
+      "actual": 43.3,
+      "bias": -11.761111111111106,
+      "error": 11.761111111111106
+    },
+    {
+      "line": "USDA-17-037",
+      "trait": "uninjured",
+      "rule": "quarter",
+      "predicted": 29.258333333333333,
+      "actual": 43.3,
+      "bias": -14.041666666666664,
+      "error": 14.041666666666664
+    },
+    {
+      "line": "USDA-17-077",
+      "trait": "uninjured",
+      "rule": "mean",
+      "predicted": 26.977777777777778,
+      "actual": 55.2,
+      "bias": -28.222222222222225,
+      "error": 28.222222222222225
+    },
+    {
+      "line": "USDA-17-077",
+      "trait": "uninjured",
+      "rule": "line",
+      "predicted": 48.2,
+      "actual": 55.2,
+      "bias": -7.0,
+      "error": 7.0
+    },
+    {
+      "line": "USDA-17-077",
+      "trait": "uninjured",
+      "rule": "half",
+      "predicted": 37.58888888888889,
+      "actual": 55.2,
+      "bias": -17.611111111111114,
+      "error": 17.611111111111114
+    },
+    {
+      "line": "USDA-17-077",
+      "trait": "uninjured",
+      "rule": "quarter",
+      "predicted": 32.28333333333333,
+      "actual": 55.2,
+      "bias": -22.91666666666667,
+      "error": 22.91666666666667
+    },
+    {
+      "line": "Beauregard",
+      "trait": "total",
+      "rule": "rain",
+      "predicted": 12744.786768153657,
+      "actual": 7890.0,
+      "bias": 4854.786768153657,
+      "error": 4854.786768153657
+    },
+    {
+      "line": "Beauregard",
+      "trait": "market",
+      "rule": "rain",
+      "predicted": 10605.548906024154,
+      "actual": 7260.0,
+      "bias": 3345.5489060241543,
+      "error": 3345.5489060241543
+    },
+    {
+      "line": "Beauregard",
+      "trait": "total",
+      "rule": "automatic",
+      "predicted": 15901.548337559378,
+      "actual": 7890.0,
+      "bias": 8011.548337559378,
+      "error": 8011.548337559378
+    },
+    {
+      "line": "Beauregard",
+      "trait": "market",
+      "rule": "automatic",
+      "predicted": 13232.44175390191,
+      "actual": 7260.0,
+      "bias": 5972.4417539019105,
+      "error": 5972.4417539019105
+    },
+    {
+      "line": "Covington",
+      "trait": "total",
+      "rule": "rain",
+      "predicted": 10982.784865516634,
+      "actual": 9890.0,
+      "bias": 1092.7848655166345,
+      "error": 1092.7848655166345
+    },
+    {
+      "line": "Covington",
+      "trait": "market",
+      "rule": "rain",
+      "predicted": 9627.881071182132,
+      "actual": 8890.0,
+      "bias": 737.8810711821316,
+      "error": 737.8810711821316
+    },
+    {
+      "line": "Covington",
+      "trait": "total",
+      "rule": "automatic",
+      "predicted": 13703.11544610715,
+      "actual": 9890.0,
+      "bias": 3813.115446107149,
+      "error": 3813.115446107149
+    },
+    {
+      "line": "Covington",
+      "trait": "market",
+      "rule": "automatic",
+      "predicted": 12012.614963808852,
+      "actual": 8890.0,
+      "bias": 3122.614963808852,
+      "error": 3122.614963808852
+    },
+    {
+      "line": "Monaco",
+      "trait": "total",
+      "rule": "rain",
+      "predicted": 15295.906087309098,
+      "actual": 11340.0,
+      "bias": 3955.9060873090984,
+      "error": 3955.9060873090984
+    },
+    {
+      "line": "Monaco",
+      "trait": "market",
+      "rule": "rain",
+      "predicted": 13519.986531606772,
+      "actual": 10610.0,
+      "bias": 2909.9865316067717,
+      "error": 2909.9865316067717
+    },
+    {
+      "line": "Monaco",
+      "trait": "total",
+      "rule": "automatic",
+      "predicted": 19084.555468741753,
+      "actual": 11340.0,
+      "bias": 7744.555468741753,
+      "error": 7744.555468741753
+    },
+    {
+      "line": "Monaco",
+      "trait": "market",
+      "rule": "automatic",
+      "predicted": 16868.75765491072,
+      "actual": 10610.0,
+      "bias": 6258.757654910722,
+      "error": 6258.757654910722
+    },
+    {
+      "line": "USDA-16-154",
+      "trait": "total",
+      "rule": "rain",
+      "predicted": 19219.87351465411,
+      "actual": 12160.0,
+      "bias": 7059.873514654111,
+      "error": 7059.873514654111
+    },
+    {
+      "line": "USDA-16-154",
+      "trait": "market",
+      "rule": "rain",
+      "predicted": 15756.999284591193,
+      "actual": 10520.0,
+      "bias": 5236.999284591193,
+      "error": 5236.999284591193
+    },
+    {
+      "line": "USDA-16-154",
+      "trait": "total",
+      "rule": "automatic",
+      "predicted": 23980.45203068751,
+      "actual": 12160.0,
+      "bias": 11820.45203068751,
+      "error": 11820.45203068751
+    },
+    {
+      "line": "USDA-16-154",
+      "trait": "market",
+      "rule": "automatic",
+      "predicted": 19659.857033066255,
+      "actual": 10520.0,
+      "bias": 9139.857033066255,
+      "error": 9139.857033066255
+    },
+    {
+      "line": "USDA-16-160",
+      "trait": "total",
+      "rule": "rain",
+      "predicted": 20592.721622843696,
+      "actual": 22140.0,
+      "bias": -1547.2783771563045,
+      "error": 1547.2783771563045
+    },
+    {
+      "line": "USDA-16-160",
+      "trait": "market",
+      "rule": "rain",
+      "predicted": 11079.938191283205,
+      "actual": 9160.0,
+      "bias": 1919.938191283205,
+      "error": 1919.938191283205
+    },
+    {
+      "line": "USDA-16-160",
+      "trait": "total",
+      "rule": "automatic",
+      "predicted": 25693.341461450906,
+      "actual": 22140.0,
+      "bias": 3553.3414614509056,
+      "error": 3553.3414614509056
+    },
+    {
+      "line": "USDA-16-160",
+      "trait": "market",
+      "rule": "automatic",
+      "predicted": 13824.332719799953,
+      "actual": 9160.0,
+      "bias": 4664.332719799953,
+      "error": 4664.332719799953
+    },
+    {
+      "line": "USDA-16-169",
+      "trait": "total",
+      "rule": "rain",
+      "predicted": 19609.027309101555,
+      "actual": 9980.0,
+      "bias": 9629.027309101555,
+      "error": 9629.027309101555
+    },
+    {
+      "line": "USDA-16-169",
+      "trait": "market",
+      "rule": "rain",
+      "predicted": 15833.857158994564,
+      "actual": 9160.0,
+      "bias": 6673.857158994564,
+      "error": 6673.857158994564
+    },
+    {
+      "line": "USDA-16-169",
+      "trait": "total",
+      "rule": "automatic",
+      "predicted": 24465.995491376347,
+      "actual": 9980.0,
+      "bias": 14485.995491376347,
+      "error": 14485.995491376347
+    },
+    {
+      "line": "USDA-16-169",
+      "trait": "market",
+      "rule": "automatic",
+      "predicted": 19755.7518665523,
+      "actual": 9160.0,
+      "bias": 10595.751866552298,
+      "error": 10595.751866552298
+    },
+    {
+      "line": "USDA-17-036",
+      "trait": "total",
+      "rule": "rain",
+      "predicted": 21576.41593658584,
+      "actual": 16150.0,
+      "bias": 5426.4159365858395,
+      "error": 5426.4159365858395
+    },
+    {
+      "line": "USDA-17-036",
+      "trait": "market",
+      "rule": "rain",
+      "predicted": 15633.280807439782,
+      "actual": 9440.0,
+      "bias": 6193.280807439782,
+      "error": 6193.280807439782
+    },
+    {
+      "line": "USDA-17-036",
+      "trait": "total",
+      "rule": "automatic",
+      "predicted": 26920.687431525464,
+      "actual": 16150.0,
+      "bias": 10770.687431525464,
+      "error": 10770.687431525464
+    },
+    {
+      "line": "USDA-17-036",
+      "trait": "market",
+      "rule": "automatic",
+      "predicted": 19505.494674522262,
+      "actual": 9440.0,
+      "bias": 10065.494674522262,
+      "error": 10065.494674522262
+    },
+    {
+      "line": "USDA-17-037",
+      "trait": "total",
+      "rule": "rain",
+      "predicted": 20690.010071455563,
+      "actual": 20590.0,
+      "bias": 100.01007145556287,
+      "error": 100.01007145556287
+    },
+    {
+      "line": "USDA-17-037",
+      "trait": "market",
+      "rule": "rain",
+      "predicted": 15290.663320911684,
+      "actual": 16330.0,
+      "bias": -1039.3366790883156,
+      "error": 1039.3366790883156
+    },
+    {
+      "line": "USDA-17-037",
+      "trait": "total",
+      "rule": "automatic",
+      "predicted": 25814.727326623117,
+      "actual": 20590.0,
+      "bias": 5224.727326623117,
+      "error": 5224.727326623117
+    },
+    {
+      "line": "USDA-17-037",
+      "trait": "market",
+      "rule": "automatic",
+      "predicted": 19078.014119340805,
+      "actual": 16330.0,
+      "bias": 2748.0141193408053,
+      "error": 2748.0141193408053
+    },
+    {
+      "line": "USDA-17-077",
+      "trait": "total",
+      "rule": "rain",
+      "predicted": 25792.248709766438,
+      "actual": 20500.0,
+      "bias": 5292.248709766438,
+      "error": 5292.248709766438
+    },
+    {
+      "line": "USDA-17-077",
+      "trait": "market",
+      "rule": "rain",
+      "predicted": 17768.492008779518,
+      "actual": 16600.0,
+      "bias": 1168.492008779518,
+      "error": 1168.492008779518
+    },
+    {
+      "line": "USDA-17-077",
+      "trait": "total",
+      "rule": "automatic",
+      "predicted": 32180.741588987854,
+      "actual": 20500.0,
+      "bias": 11680.741588987854,
+      "error": 11680.741588987854
+    },
+    {
+      "line": "USDA-17-077",
+      "trait": "market",
+      "rule": "automatic",
+      "predicted": 22169.577232093437,
+      "actual": 16600.0,
+      "bias": 5569.5772320934375,
+      "error": 5569.5772320934375
+    }
+  ],
+  "weeks": [
+    {
+      "weeks": "0",
+      "year": "2018",
+      "total_kg_ha": "10520",
+      "market_kg_ha": "8440",
+      "no1_kg_ha": "4810",
+      "total_group": "b",
+      "market_group": "b",
+      "no1_group": "b",
+      "extra_market": 0
+    },
+    {
+      "weeks": "0",
+      "year": "2019",
+      "total_kg_ha": "10710",
+      "market_kg_ha": "8260",
+      "no1_kg_ha": "5900",
+      "total_group": "",
+      "market_group": "",
+      "no1_group": "",
+      "extra_market": 0
+    },
+    {
+      "weeks": "2",
+      "year": "2018",
+      "total_kg_ha": "18230",
+      "market_kg_ha": "14330",
+      "no1_kg_ha": "8980",
+      "total_group": "a",
+      "market_group": "a",
+      "no1_group": "a",
+      "extra_market": 5890
+    },
+    {
+      "weeks": "2",
+      "year": "2019",
+      "total_kg_ha": "14610",
+      "market_kg_ha": "10980",
+      "no1_kg_ha": "8170",
+      "total_group": "",
+      "market_group": "",
+      "no1_group": "",
+      "extra_market": 2720
+    },
+    {
+      "weeks": "3",
+      "year": "2018",
+      "total_kg_ha": "18690",
+      "market_kg_ha": "16060",
+      "no1_kg_ha": "9440",
+      "total_group": "a",
+      "market_group": "a",
+      "no1_group": "a",
+      "extra_market": 7620
+    },
+    {
+      "weeks": "3",
+      "year": "2019",
+      "total_kg_ha": "15330",
+      "market_kg_ha": "11070",
+      "no1_kg_ha": "7530",
+      "total_group": "",
+      "market_group": "",
+      "no1_group": "",
+      "extra_market": 2810
+    },
+    {
+      "weeks": "4",
+      "year": "2018",
+      "total_kg_ha": "20960",
+      "market_kg_ha": "16150",
+      "no1_kg_ha": "9710",
+      "total_group": "a",
+      "market_group": "a",
+      "no1_group": "a",
+      "extra_market": 7710
+    },
+    {
+      "weeks": "4",
+      "year": "2019",
+      "total_kg_ha": "17510",
+      "market_kg_ha": "12970",
+      "no1_kg_ha": "9440",
+      "total_group": "",
+      "market_group": "",
+      "no1_group": "",
+      "extra_market": 4710
+    }
+  ],
+  "weather": [
+    {
+      "year": "2018",
+      "plant": "2018-06-20",
+      "days": "120",
+      "reported_rain_cm": "54.23",
+      "harvest": "2018-10-18",
+      "airport_rain_cm": 46.87
+    },
+    {
+      "year": "2019",
+      "plant": "2019-06-19",
+      "days": "120",
+      "reported_rain_cm": "80.65",
+      "harvest": "2019-10-17",
+      "airport_rain_cm": 58.21
+    }
+  ]
+}
