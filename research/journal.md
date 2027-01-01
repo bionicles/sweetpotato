@@ -92,3 +92,19 @@ Found that a later planting date could previously use information unavailable at
 34 tests passed. Offline browser exercises passed at widths 320 and 390 for the two-group follow-up draw, eligibility changes, file round trips, missed-family display and empty search. The broader field workflow ran at 390 and 1,280 pixels. Automated accessibility checks ran on the five initial tabs at 390 light, 320 dark and 1,280 in both themes. Earlier research interactions passed at 390 and 1,380. Inspected the two additional pages in the 26-page report. Automated checks leave user testing open.
 
 The numerical replay started before the exploratory follow-up and page changes were complete. Its first comparison flagged the planner HTML. All numerical files already included in that process matched. The new missed-family file was absent from that process. Repeated SP-12 and both page builds in the replay folder with the final modules. All 72 outputs then matched byte for byte. The two published PDF copies also match each other. Printed metadata and random follow-up draws remain outside the numerical replay.
+
+### 21 · 1 January 2027 · Scheduling and supply
+
+The [calendar plan](SP13.md) was recorded at 6f0e2ab. Trials compete for the same field every day they occupy it, even when nobody works on a plot. In the invented example, a second trial blocked the entire search on land alone. Recorded the first table and a follow-up at dd16d38. Adding 800 square feet restored 560 choices with the neighbor alone. With the weekday and limited material assumptions as well, only the flexible schedule found options, 70 in total. Moving support work saved eight of twelve individual closures for the original plan. Across 28 calendars, four years with no weekday-only plan at fixed dates gained a choice. These are consequences of the assumptions. See the [paper](operations.md).
+
+### 22 · Timing and arithmetic corrections
+
+Preparation can start before May 1. The decision date now defaults to April 1, the earliest permitted job in the default search. The same date limits incoming plot and quality measurements and prevents proposing past work. Airport weather still begins on May 1. The full simulation uses public historical data even if a historical plan is selected.
+
+The 12-plot example previously rounded five jobs up by an extra tenth of an hour because of small numerical representation errors. Converted task durations to hundredths before rounding up once to tenths. This changed total time from 29.6 to 29.1 hours, saving ten modeled dollars at the starting wage. Repeated the calendar experiment. Its feasibility counts, dates and yield results were unchanged. A test now checks that exactly 5.8 hours suffice for the harvest job.
+
+### 23 · Version 0.7.0 verification
+
+37 tests passed. Independent checks verified every selected schedule against dates, hours, equipment, material and field limits in the example. Exhaustive combinations of support dates matched the search counts for two weekday calendars. An initial test undercounted the number of scenarios. The corrected check uses two modes times five base cases, 28 calendars, twelve closures and two follow-ups, giving 94 rows and 94,752 candidate evaluations.
+
+The full replay matched 73 files byte for byte. Mobile tests at 320 and 390 pixels created a closure, moved a job, checked both exports, loaded a second trial, rejected repeat bookings, added example stock, diagnosed the space shortage, found the 70 feasible choices and reopened the plan. Initial tabs passed automated accessibility checks in both themes. The wider planner and earlier research page also passed offline exercises. Tested practice plans from tagged 0.5.0 and 0.6.0 pages. Both kept the starting yield estimate and preferred lines. Checked the two additional pages of the 28-page report. No local crew, inventory or independent field measurements were available to validate these assumptions.

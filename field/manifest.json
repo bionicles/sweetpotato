@@ -196,84 +196,120 @@
       "Confirm stock, parent identities and permissions",
       "Breeder",
       1,
-      0.04
+      0.04,
+      -2,
+      2,
+      ""
     ],
     [
       -14,
       "Reserve field space and prepare the plot list",
       "Field lead",
       1,
-      0.05
+      0.05,
+      -2,
+      2,
+      ""
     ],
     [
       -2,
       "Label plots and check water access",
       "Field lead",
       0.5,
-      0.08
+      0.08,
+      -1,
+      1,
+      ""
     ],
     [
       0,
       "Plant and record the actual count",
       "Field crew",
       1,
-      0.3
+      0.3,
+      0,
+      0,
+      "planter"
     ],
     [
       14,
       "Count living plants and record gaps",
       "Field crew",
       0.3,
-      0.1
+      0.1,
+      -1,
+      1,
+      ""
     ],
     [
       35,
       "Record growth, root-zone moisture and weather",
       "Field crew",
       0.3,
-      0.1
+      0.1,
+      -2,
+      2,
+      ""
     ],
     [
       70,
       "Review plant health and record visible damage",
       "Field crew",
       0.3,
-      0.1
+      0.1,
+      -2,
+      2,
+      ""
     ],
     [
       1000,
       "Harvest and weigh each plot separately",
       "Harvest crew",
       1,
-      0.4
+      0.4,
+      0,
+      0,
+      "harvester"
     ],
     [
       1001,
       "Sort by grade and weigh rejected roots",
       "Packing crew",
       0.5,
-      0.2
+      0.2,
+      0,
+      0,
+      "scale"
     ],
     [
       1007,
       "Measure dry matter and review quality records",
       "Quality lead",
       0.5,
-      0.16
+      0.16,
+      -1,
+      1,
+      ""
     ],
     [
       1030,
       "Weigh stored lots and review losses",
       "Packing crew",
       0.5,
-      0.14
+      0.14,
+      0,
+      0,
+      "scale"
     ],
     [
       1035,
       "Review results, holds and next season’s candidates",
       "Breeder",
       1,
-      0.08
+      0.08,
+      -2,
+      2,
+      ""
     ]
   ],
   "gaps": [
@@ -301,14 +337,14 @@
     [
       "Calendar",
       "Partial",
-      "Dated work list, editable crew roles, staff limits and calendar export. No local availability feed.",
-      "Named shifts, weekends, field access, equipment and competing trials",
+      "Crew hours, team absences, closures and shared equipment can change the search. Other trial bookings are manual. A draft schedule reserves nothing.",
+      "Dated crew rosters, access, equipment availability, shifts and competing work",
       "Replay actual work dates and compare hours and delays."
     ],
     [
       "Breeding pipeline",
       "Partial",
-      "A separate, illustrative nursery estimate uses published family summaries. It cannot identify compatible local parents or forecast a cultivar release.",
+      "The search can check free planting material by line and date. Nursery estimates remain separate. Parent compatibility, multiplication and stock losses need local evidence.",
       "Cross dates, compatibility, nursery losses, multiplication, release and propagation limits",
       "Reconstruct two cohorts from parent decisions to stock delivery."
     ],
@@ -350,7 +386,7 @@
     [
       "Costs and constraints",
       "Partial",
-      "Area, labor, budget, price, water and sorting are included. Expenses are placeholders.",
+      "Field occupancy, other work, budget, price, water and sorting are included. Expenses are guesses. An alternative schedule may cost more in practice.",
       "Actual invoices, buyer grades, storage limits, stock and water rights",
       "Reconstruct net returns and resource conflicts from farm accounts."
     ],
@@ -541,16 +577,18 @@
     "genetics": "Simulated cohort 111, nine lines, 30 independent positions, six copies each. Counts on imported lines are used for diversity only.",
     "water": "Soil and heat response are structural guesses. The endpoint is the Mozambique ratio, normalized to the demo season. Heat loss is capped at 0.25. Above 25% unmet demand the assumed loss rises linearly to total crop loss at 100% unmet demand, before applying the sensitivity multiplier.",
     "nursery": "Six directed pairings given equal effort, sample one response row per pairing with replacement, 512 trials using seed 8191. Fractional seeds per capsule rounded at random. Survival before selection is assumed perfect. Nursery costs are excluded.",
-    "dates": "All jobs are draft offsets in calendar days. 1000 is harvest day, 1001 the next day. Each row gives offset, task, role, base hours and hours per plot.",
+    "dates": "All jobs are draft offsets in calendar days. 1000 is harvest day, 1001 the next day. Each row gives offset, task, role, base hours and hours per plot. Last three entries are earliest and latest allowed shifts in days if flexibility is enabled, and the single equipment item assumed exclusive that day. These are guesses.",
     "search": "Optimize three of up to eleven candidates, one fixed comparison, rain only and optional automatic watering up to a seasonal cap, three planting dates and 95, 105, 115 days plus the current age. Keep all other constraints fixed. Missing markers preclude a positive diversity floor.",
     "controls": "The starting year, site, plot order seed, labels, active lines, form ranges, 2–4 repeats and allowable dates are design choices, not observed facts.",
-    "forecast": "Low and high multipliers are one minus and plus margin. Cases are [direction, probability]. Missing observations are dropped. Zero harvest is a failure. Past results are not corrected for weather. Every planting option uses prior plot data available strictly before May 1.",
+    "forecast": "Low and high multipliers are one minus and plus margin. Cases are [direction, probability]. Missing observations are dropped. Zero harvest is a failure. Past results are not corrected for weather. Every planting option uses prior plot data available strictly before the planning date.",
     "costs": "One buyer and one price. No fixed costs beyond the user input, no interest, capital purchases, insurance or research value. Include setup separately if needed.",
     "weights": "The effective sample is 35 historical seasons. Three shared residual cases per year create 105 weighted scenarios, not 105 independent years. Neither weather frequency nor error weights are calibrated.",
     "defaults": "Practice site, year 2027, May 15, 105 days, rain only, 3 repeats, 100% of historical rainfall, unchanged high temperatures, first three non-check lines, random layout seed 11, maximize accepted weight. The default price and yield round NC historical means to 4 and 0 decimal places.",
-    "quality": "Optional requirements use inclusive bounds for each plot. Only earlier harvest years known before May 1 qualify. All eligible readings must fit. Missing values or conflicting methods block qualification. The user chooses 1–10 required years. This rule is an unvalidated policy choice. Catalog limits are input bounds only, not buyer or legal thresholds. Timely plot sheets contribute dry matter alongside quality records. Matching readings count once. Contradictory plot records put the line on hold.",
+    "quality": "Optional requirements use inclusive bounds for each plot. Only earlier harvest years known before the planning date qualify. All eligible readings must fit. Missing values or conflicting methods block qualification. The user chooses 1–10 required years. This rule is an unvalidated policy choice. Catalog limits are input bounds only, not buyer or legal thresholds. Timely plot sheets contribute dry matter alongside quality records. Matching readings count once. Contradictory plot records put the line on hold.",
     "followUp": "One independent uniform draw per nonempty group of held lines. Incomplete evidence takes priority over out-of-range values. This optional research sample is separate from the planned trial. A single draw cannot estimate reliability.",
-    "screenStudy": "SP-12 thresholds of 25%, 30% and 35% dry matter are illustrative guesses. No buyer requirements are active by default. The site study differs from the app’s local years and cannot estimate its error rate."
+    "screenStudy": "SP-12 thresholds of 25%, 30% and 35% dry matter are illustrative guesses. No buyer requirements are active by default. The site study differs from the app’s local years and cannot estimate its error rate.",
+    "calendar": "One trial uses separate ordered days for each job. Staff limits are pooled hours across teams. One of each listed machine is assumed available unless booked. Field space is required from three days before planting through harvest inclusive. Flexible work is off by default. Moving an allowed job leaves expected yield and cost unchanged. Earliest dates break ties after minimizing number of changes and total distance. Default planning date is April 1, the earliest possible work day for May 1 planting. Only earlier imported plot and quality results are used. The user supplies intended bookings and inventory as known at that decision. Durations have two decimal places and round up once to the next tenth of an hour.",
+    "supply": "A slip is a young plant for setting out. The example needs 50 per plot regardless of area, set by the user. Availability means free counts after other commitments, inclusive of both dates, with no losses. Stock checks are off by default. Missing lines have zero usable stock when checked. No stock movements are inferred from the nursery illustration."
   },
   "traits": {
     "dry_pct": {
@@ -695,5 +733,17 @@
         7
       ]
     ]
+  },
+  "equipment": {
+    "planter": "Planter",
+    "harvester": "Harvester",
+    "scale": "Packing scale"
+  },
+  "operations": {
+    "slips": 50,
+    "lead": 3,
+    "maxRows": 240,
+    "defaultName": "Trial A",
+    "decision": "04-01"
   }
 }

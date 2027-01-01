@@ -68,3 +68,22 @@ footer{border-top:1px solid var(--line);padding:22px 0;margin-top:26px}
 #comparison h3{margin:18px 0 2px}
 #buyer summary,#limits,#buyer .tile,#ruleSummary{overflow-wrap:anywhere}
 #buyer{scroll-margin-top:84px}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;margin:14px 0;color:var(--muted)}
+.calendar button{position:relative;padding:4px 0;border-color:transparent;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums;font-size:14px;min-height:46px}
+.calendar button b{display:block;line-height:11px;font-size:11px}
+.calendar button.marked{background:var(--soft);color:var(--link)}
+.calendar button.booked{border-color:var(--muted)}
+.calendar button.clash{background:var(--note);color:var(--amber);border-color:var(--amber)}
+.calendar button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--link)}
+.month .flex button{min-width:44px;font-size:22px;padding:4px 8px}
+.month .flex h2{font-size:19px}
+#dayDetail,#bookingList,#workStatus,.job{overflow-wrap:anywhere}
+#demoWork h3{margin-top:22px}
+.tick{display:flex;align-items:center;gap:8px;min-height:44px}
+#workOptions button{margin-top:12px}
+#bookingForm input[type=date]{min-width:0}
+#workStatus,#addBooking{scroll-margin-top:85px}
+#jobs .sheet{min-width:0}
+#jobs .cols>div{min-width:0}
+@media(max-width:370px){.month{padding:11px}.calendar{gap:2px}.month .flex{gap:3px}}
+@media print{.calendar button{display:block;color:black!important}.month .flex button{display:none}#demoWork,#addBooking,#workOptions{display:none}}

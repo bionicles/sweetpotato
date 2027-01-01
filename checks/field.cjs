@@ -11,7 +11,7 @@ assert.equal(t.ical(p).split('BEGIN:VEVENT').length,13);
 assert.equal(r.area,2400);
 assert.equal(r.water,0);
 assert.equal(r.risks.length,0);
-near(r.hours,29.6);
+near(r.hours,29.1);
 near(r.stats.variety,data.expected);
 assert.equal(m.genetics([{markers:null}]),null);
 const ends=[0,6].map(v=>({markers:Array(30).fill(v)}));
@@ -93,14 +93,14 @@ near(r.paid,14053.88475502518);
 const q=t.quality;
 const spec={years:1,rules:[{key:'dry_pct',min:30,max:35}]};
 const restricted={...p,buyer:spec},header=q.template(restricted,roster).split('\r')[0];
-const quality=[header,...roster.slice(1,6).map((l,i)=>[p.site,l.id,'2026-10-10','2027-04-30','Plot-'+i,'dry_pct','Plot sheet',[30,35,33,29,null][i]].join(','))].join('\n');
+const quality=[header,...roster.slice(1,6).map((l,i)=>[p.site,l.id,'2026-10-10','2027-03-31','Plot-'+i,'dry_pct','Plot sheet',[30,35,33,29,null][i]].join(','))].join('\n');
 const evaluate=(text,plan=restricted,ledger=[])=>q.screen(plan,roster,ledger,text);
 const audit=evaluate(quality);
 assert.deepEqual(audit.eligible,p.picks);
 assert.match(audit.tests[4].checks[0].reason,/missing/);
 assert.equal(m.search(restricted,roster,[],audit).feasible,18);
 assert.throws(()=>m.search(restricted,roster,[]));
-const late=quality.replaceAll('2027-04-30','2027-05-01');
+const late=quality.replaceAll('2027-03-31','2027-04-01');
 assert.equal(evaluate(late).excluded,5);
 assert.equal(m.search(restricted,roster,[],evaluate(late)).best,null);
 assert.equal(evaluate(quality.replace('Plot sheet','Scale')).eligible.length,0);
@@ -113,17 +113,17 @@ for(const bad of [quality.replace('Plot-1','Plot-0'),quality.replace('Plot-1,dry
   quality.replace('dry_pct','__proto__'),quality.replace('Plot sheet','=1+1')])assert.throws(()=>evaluate(bad));
 assert.throws(()=>q.validate({...spec,rules:spec.rules.concat(spec.rules)}));
 assert.throws(()=>q.validate({...spec,years:0}));
-const known={...obs[2],id:p.picks[0],date:'2026-10-10',available:'2027-04-30',plot:'Plot-0',dm:31};
+const known={...obs[2],id:p.picks[0],date:'2026-10-10',available:'2027-03-31',plot:'Plot-0',dm:31};
 assert.deepEqual(evaluate('',restricted,[known]).eligible,[p.picks[0]]);
 assert.deepEqual(evaluate(quality,restricted,[known]).eligible,p.picks.slice(1));
 assert.equal(evaluate(quality,restricted,[{...known,dm:null}]).tests[0].checks[0].plots,1);
 assert.deepEqual(evaluate(quality,restricted,[{...known,plot:'Extra',dm:27}]).eligible,p.picks.slice(1));
-assert.deepEqual(evaluate(quality,restricted,[{...known,available:'2027-05-01'}]),audit);
-for(const start of data.bounds.start)assert.deepEqual(test({...p,start},[{...known,available:'2027-05-01'}]),test({...p,start}));
+assert.deepEqual(evaluate(quality,restricted,[{...known,available:'2027-04-01'}]),audit);
+for(const start of data.bounds.start)assert.deepEqual(test({...p,start},[{...known,available:'2027-04-01'}]),test({...p,start}));
 const saved={...state,quality,p:{...next,buyer:spec}};
 assert.deepEqual(t.restore(JSON.stringify(saved)),saved);
 const legacy=structuredClone(state);
-legacy.version='0.5.0';delete legacy.quality;delete legacy.p.buyer;delete legacy.completed[0].p.buyer;
+legacy.version='0.5.0';delete legacy.p.book;delete legacy.completed[0].p.book;delete legacy.quality;delete legacy.p.buyer;delete legacy.completed[0].p.buyer;
 assert.deepEqual(t.restore(JSON.stringify(legacy)),state);
 legacy.completed[0].csv=filled.replaceAll('2027-09-30','2028-05-03');
 assert.throws(()=>t.restore(JSON.stringify(legacy)),/cutoff/);
@@ -138,3 +138,51 @@ const indices=[4294967295,2];
 const three={tests:audit.tests.slice(4,7)};
 assert.equal(q.sample(restricted,three,()=>indices.shift()).selected[0].id,'SP07');
 assert.equal(indices.length,0);
+
+// Different field, machine and labor bottlenecks, including inclusive dates.
+const {lots,bookings}=practiceWork(m,p,roster);
+const withBook=(rows,options={})=>({...p,book:{...p.book,rows,...options}});
+const entry=(key,from,qty=1,to=from,line='')=>({source:'Other',from,to,key,qty,line});
+const dayOf=i=>r.jobs[i].date;
+assert.equal(test(withBook([entry('staff',dayOf(7),2.2)])).blocked.length,0);
+assert.equal(test(withBook([entry('staff',dayOf(7),2.3)])).blocked.length,1);
+assert.equal(test(withBook([entry('harvester',dayOf(7))])).blocked.length,1);
+assert.equal(test(withBook([entry('away',dayOf(7),1,dayOf(7),'Harvest crew')])).blocked.length,1);
+assert.equal(test(withBook([entry('away',dayOf(7),1,dayOf(7),'Someone else')])).blocked.length,0);
+assert.equal(test(withBook([entry('land','2027-06-09',1000,'2027-06-23'),entry('land','2027-06-23',700)])).land.short,100);
+assert.equal(test(withBook([entry('land',m.day(dayOf(7),1),3000)])).land.short,0);
+assert.equal(test(withBook([entry('land',dayOf(7),3000)])).land.short,1400);
+assert.equal(test(withBook([entry('land','2027-05-12',1600)])).land.short,0);
+assert.equal(test(withBook([entry('land','2027-05-12',1601)])).land.short,1);
+assert.deepEqual(test(withBook(lots,{requireStock:true})).shortages.map(l=>l.short),[1,150]);
+assert.equal(test(withBook(lots.slice(1),{requireStock:true})).shortages[0].id,roster[0].id);
+const delayed=withBook([entry('closed',dayOf(1))],{flex:true});
+assert.equal(m.tasks(delayed)[1].date,m.day(dayOf(1),-1));
+assert(t.ical(delayed).includes('DTSTART;VALUE=DATE:20270430'));
+assert(t.ical(withBook([entry('closed',dayOf(3))],{flex:true})).includes('[CONFLICT]'));
+const moved=withBook([entry('closed',dayOf(1)),entry('closed',m.day(dayOf(1),-1))],{flex:true});
+assert.equal(m.tasks(moved)[1].date,m.day(dayOf(1),1));
+const raw=t.work.write(p,lots.concat(bookings));
+const loaded=t.work.parse(raw,p,roster);
+assert(loaded.requireStock);
+assert.deepEqual(loaded.rows,lots.concat(bookings));
+assert.throws(()=>t.work.parse(raw,{...p,book:loaded},roster));
+for(const bad of [raw.replace(p.site,'Wrong'),raw.replace('Example batch',p.book.name),raw.replace('2027','2028'),
+    raw.replace('slips','unknown'),raw.replace('slips,150','slips,1.5'),raw.replace('slips,150,Check','slips,150,Unknown')]){
+ assert.throws(()=>t.work.parse(bad,p,roster))
+}
+const bookedState={...state,p:{...next,book:{...p.book,name:'New trial'}},completed:[{p:{...p,book:loaded},csv:filled}]};
+assert.deepEqual(t.restore(JSON.stringify(bookedState)),bookedState);
+const v6=structuredClone(state);
+v6.version='0.6.0';delete v6.p.book;delete v6.completed[0].p.book;
+assert.deepEqual(t.restore(JSON.stringify(v6)),state);
+for(const [offset,title,role,fixed,each] of data.jobs){
+ for(const n of [fixed,each])assert.equal(Number(n.toFixed(2)),n);
+}
+
+const later={...p,book:{...p.book,decision:'04-04'}};
+assert(m.tasks({...later,start:'05-01'})[0].why.includes('before planning date'));
+assert.equal(m.tasks({...later,start:'05-01',book:{...later.book,flex:true}})[0].date,'2027-04-04');
+assert.deepEqual(test(later).weather,r.weather);
+assert.throws(()=>t.check({...p,book:{...p.book,decision:'05-02'}},roster));
+assert.throws(()=>t.check({...p,book:{...p.book,decision:'02-29'}},roster));

@@ -9,7 +9,7 @@ const note=(str,warn=false)=>'<div class="'+(warn?'problem':'call')+'">'+str+'</
 const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
 const night=matchMedia('(prefers-color-scheme:dark)');
 function fresh(){return {version:fieldData.version,quality:"",roster:M.lines,demo:true,p:{...M.defaults},done:[],completed:[]}}
-let state=fresh(),screenReport,result,best,pending,jobFile,dirty=false;
+let state=fresh(),screenReport,result,best,pending,jobFile,dirty=false,workDirty=false;
 const groups={
  capacity:{attempts:'Attempts per combination',nursery:'Spaces for seedlings',advance:'Chance to advance (%)',goalLines:'New lines needed'},
  season:{site:'Site or farm',year:'Planting year',start:'Planting date',days:'Days until harvest',reps:'Repeats per line',minVariety:'Minimum genetic variety (0–0.5)'},
@@ -22,7 +22,7 @@ function settings(){
    $(id).innerHTML=Object.entries(fields).map(([k,title])=>{
      const b=fieldData.bounds[k],v=state.p[k],attr='name="'+k+'" required ';
      let control;
-     if(k==='site')control='<input '+attr+' maxlength="32" value="'+v+'" '+(state.completed.length||state.quality?'readonly':'')+'>';
+     if(k==='site')control='<input '+attr+' maxlength="32" value="'+v+'" '+(state.completed.length||state.quality||state.p.book.rows.length?'readonly':'')+'>';
      else if(k==='start'||k==='water'){
        const options=k==='water'?['Rain only','Automatic watering']:b;
        control='<select '+attr+'>'+options.map((o,i)=>'<option value="'+(k==='water'?i:o)+'" '+((k==='water'?i:o)===v?'selected':'')+'>'+(k==='water'?o:date(state.p.year+'-'+o))+'</option>').join('')+'</select>'
@@ -35,15 +35,17 @@ function settings(){
 function change(p,message){
  R.check(p,state.roster);
  if(state.completed.some(c=>c.p.year>=p.year))throw Error('Choose a year after the last harvest.');
- if(['site','year','start','days','reps','picks','area','seed'].some(k=>String(p[k])!==String(state.p[k])))state.done=[];
+ const revised=M.tasks(p).some((j,i)=>result.jobs[i].date!==j.date);
+ if(revised&&state.done.length)message+=' Work dates changed. Checked tasks reset.';
+ if(revised||['site','year','start','days','reps','picks','area','seed'].some(k=>String(p[k])!==String(state.p[k])))state.done=[];
  state.p=p;render();notify(message)
 }
 function notify(message){$('notice').textContent=message}
-function requireSaved(){if(dirty)throw Error('Choose Update plan before using the new settings.')}
+function requireSaved(){if(workDirty)throw Error('Apply work limits in Jobs before continuing.');if(dirty)throw Error('Choose Update plan before using the new settings.')}
 function safely(fn){return async e=>{try{await fn(e)}catch(err){notify(err.message);$('notice').scrollIntoView({block:'center'})}}}
 $('pipeline').oninput=$('settings').oninput=()=>{dirty=true;notify('Settings edited. Update the plan to recalculate.')};
 $('pipeline').onsubmit=$('settings').onsubmit=safely(e=>{
- e.preventDefault();const p={...state.p};
+ e.preventDefault();if(workDirty)throw Error("Apply work limits in Jobs before changing the plan.");const p={...state.p};
  for(const f of [$('settings'),$('pipeline')])if(!f.reportValidity())return;
  for(const [k,v] of [...new FormData($('settings')),...new FormData($('pipeline'))])p[k]=typeof p[k]==='number'?Number(v):v;
  change(p,'Plan updated.');if(e.target.id==='settings')window.scrollTo(0,0)
@@ -55,7 +57,7 @@ function season(){
  $('intro').textContent=(state.demo?'Practice trial with simulated lines. ':'Your line list. ')+'Uses Charleston weather from 1991–2025. No live field connection.';
  landscape($('farm'),p,night.matches);
  $('caption').textContent=4*p.reps+' plots   ·   '+num(r.area)+' sq ft   ·   '+(p.water?'Automatic watering':'Rain only');
- $('timeline').innerHTML=[['Plant',M.plant(p)],['Review',M.day(M.plant(p),35)],['Harvest',M.harvest(p)],['Storage',M.day(M.harvest(p),30)]].map(([k,d])=>'<div>'+date(d)+'<small>'+k+'</small></div>').join('');
+ $('timeline').innerHTML=[['Plant',M.plant(p)],['Review',result.jobs[5].date],['Harvest',M.harvest(p)],['Storage',result.jobs[10].date]].map(([k,d])=>'<div>'+date(d)+'<small>'+k+'</small></div>').join('');
  const job=r.jobs.find((_,i)=>!state.done.includes(i));
  $('next').innerHTML=note(job?'<b>Next open task · '+date(job.date)+'</b><br>'+job.title+' · '+job.role:'All draft tasks are checked off.');
  $('hero').innerHTML='<span class="num">'+num(r.paid)+'</span>lb / acre<p class="small">Middle 80% of cases &nbsp; '+num(r.low)+' – '+num(r.high)+' lb / acre</p>'+
@@ -81,15 +83,17 @@ $('find').onclick=safely(()=>{
  requireSaved();
  const s=M.search(state.p,state.roster,R.ledger(state),screenReport);best=s.best;
  let html=note(num(s.feasible)+' of '+num(s.tried)+' plans fit the limits.',!best);
+ const c=s.conflicts;
+ if(c.dates||c.land||c.stock)html+='<p class="small">Plans blocked by work dates '+num(c.dates)+', field space '+num(c.land)+', planting material '+num(c.stock)+'. A plan can have several problems. <a href="#jobs">Review Jobs</a></p>';
  if(best){
    const p=best.p,k=p.objective,show=v=>k==='net'?money(v):num(v)+' lb / acre';
    html+=tile('Current',show(result[k]))+tile('Best in this search',show(best[k]))+
-   '<p><b>'+p.picks.join(' · ')+'</b><br>Plant '+date(M.plant(p))+', harvest '+date(M.harvest(p))+'. '+(p.water?'Automatic watering.':'Rain only.')+'</p>'+tile('Average added water',num(best.water)+' mm')+
+   '<p><b>'+p.picks.join(' · ')+'</b><br>Plant '+date(M.plant(p))+', harvest '+date(M.harvest(p))+'. '+(p.water?'Automatic watering.':'Rain only.')+'</p>'+tile('Average added water',num(best.water)+' mm')+tile('Support dates moved',best.jobs.filter(j=>j.date!==j.original).length)+
    (best.net<0?note('Possible receipts fall '+money(-best.net)+' short of trial costs.',true):'')+
    (!state.demo&&best.rows.every(r=>!r.n)?note('No earlier records distinguish these lines. The shortlist reflects ties and any genetic minimum.',true):'')+
    '<p class="small">An estimate using the same years for every choice. New weather could change the order. Ties keep the first plan tried.</p><button id="accept">Use this plan</button>'
  }else if(screenReport.eligible.length<3)html+='<p>Fewer than three candidates meet the <a href="#trials">buyer requirements</a>.</p>';
- else html+='<p>Check available hours, budget, land and the genetic minimum.</p>';
+ else html+='<p>Review work and supply limits, budget and genetic variety.</p>';
  $('best').innerHTML=html;
  if(best)$('accept').onclick=safely(()=>{requireSaved();change(best.p,'Comparison plan applied.');window.scrollTo(0,0)})
 });
@@ -114,14 +118,18 @@ $('choose').onclick=safely(()=>{requireSaved();change({...state.p,picks:picked()
 $('shuffle').onclick=safely(()=>{requireSaved();change({...state.p,seed:state.p.seed%99999+1},'New plot order. Download a fresh sheet.')});
 function tasks(){
  const r=result;
- $('work').innerHTML=metrics([['Tasks checked off',state.done.length+' / '+r.jobs.length],['Busiest day',num(r.peak,1)+' h']])+r.jobs.map((j,i)=>'<div class="job"><b>'+date(j.date,true)+'</b><label><input type="checkbox" value="'+i+'" '+(state.done.includes(i)?'checked':'')+'>'+j.title+'</label><span class="'+(j.hours>state.p.hours?'problem':'small')+'"><input type="text" data-owner="'+i+'" aria-label="Assigned to task '+(i+1)+'" maxlength="32" value="'+j.role+'">'+j.hours+' h'+(j.hours>state.p.hours?' · over limit':'')+'</span></div>').join('')
+ $('work').innerHTML=metrics([['Tasks checked off',state.done.length+' / '+r.jobs.length],['Busiest day',num(r.peak,1)+' h']])+r.jobs.map((j,i)=>
+   '<div class="job"><b>'+date(j.date,true)+(j.date!==j.original?'<br><small>Moved from '+date(j.original)+'</small>':'')+'</b>'+
+   '<label><input type="checkbox" value="'+i+'" '+(state.done.includes(i)?'checked':'')+'>'+j.title+'</label>'+
+   '<span class="'+(j.why.length?'problem':'small')+'"><input type="text" data-owner="'+i+'" aria-label="Assigned to task '+(i+1)+'" maxlength="32" value="'+j.role+'">'+
+   j.hours+' h'+(j.tool?' · '+fieldData.equipment[j.tool]:'')+(j.why.length?'<br>'+j.why.join(' / '):'')+'</span></div>').join('')
 }
 $('work').onchange=safely(e=>{
  if(e.target.hasAttribute('data-owner')){
    const i=+e.target.dataset.owner,owners=state.p.owners.slice();
    owners[i]=e.target.value.trim();e.target.value=state.p.owners[i];
    R.check({...state.p,owners},state.roster);
-   state.p.owners=owners;result.jobs=M.tasks(state.p);e.target.value=owners[i];season();notify('Assignment updated.');return
+   requireSaved();change({...state.p,owners},'Assignment updated.');return
  }
  const i=+e.target.value;
  state.done=e.target.checked?[...state.done,i]:state.done.filter(x=>x!==i);
@@ -141,12 +149,14 @@ function forecast(){
  save(planName()+'-forecast.csv',R.csv(table))
 }
 const downloads={forecast,
+ commitments:()=>save(planName()+'-bookings.csv',R.work.write(state.p,M.work.commitments(state.p,result.jobs,result.land,result.area))),
+ entries:()=>save(planName()+'-entries.csv',R.work.write(state.p,state.p.book.rows)),
  currentQuality:()=>save(planName()+'-readings.csv',state.quality),
  qualities:()=>save(planName()+'-qualities.csv',R.quality.template(state.p,state.roster)),
  checks:()=>save(planName()+'-checks.csv',R.quality.exportChecks(state.p,screenReport)),
  plan:()=>save(planName()+'.json',JSON.stringify(state,null,2),'application/json'),
  lines:()=>save('lines.csv','line,markers\r\nComparison,\r\nLine-A,\r\nLine-B,\r\nLine-C,\r\n'),
- jobs:()=>save(planName()+'-work.csv',R.csv([['date','role','task','hours','done'],...result.jobs.map((j,i)=>[j.date,j.role,j.title.replaceAll(',',' /'),j.hours,state.done.includes(i)])])),
+ jobs:()=>save(planName()+'-work.csv',R.csv([['date','role','task','hours','done','original','equipment','conflicts'],...result.jobs.map((j,i)=>[j.date,j.role,j.title.replaceAll(',',' /'),j.hours,state.done.includes(i),j.original,j.tool,j.why.join(' / ').replaceAll(',',' /')])])),
  calendar:()=>save(planName()+'.ics',R.ical(state.p),'text/calendar'),
  plots:()=>save(planName()+'-plots.csv',R.template(state.p,state.roster))
 };
@@ -191,14 +201,19 @@ function preview(text){
  $('advance').onclick=safely(()=>{
    requireSaved();
    state.completed.push({p:{...state.p},csv:pending});
-   change({...state.p,year:state.p.year+1},'Harvest recorded. Save this new plan before closing.')
+   change({...state.p,year:state.p.year+1,book:{...state.p.book,decision:fieldData.operations.decision,rows:[]}},'Harvest recorded. Previous bookings archived. Check the new planning date and enter new work and supply.')
  })
 }
 $('file').onchange=safely(async e=>{
  const f=e.target.files[0];if(!f)return;
  $('review').innerHTML='';pending=null;
- if(f.size>2000000)throw Error('Use a file smaller than 2 MB.');
+ const limit=jobFile==='plan'?12000000:2000000;
+ if(f.size>limit)throw Error('Use a file smaller than '+limit/1000000+' MB.');
  const text=await f.text();
+ if(jobFile==='bookings'){
+   const book=R.work.parse(text,state.p,state.roster);
+   change({...state.p,book},'Added bookings to this season. Review conflicts.');return
+ }
  if(jobFile==='quality'){
    if(!text.trim())throw Error('Choose a filled quality sheet.');
    R.quality.records(text,state.p.site,state.roster);
@@ -211,7 +226,9 @@ $('file').onchange=safely(async e=>{
    const roster=R.rosterCSV(text);
    next={...fresh(),demo:false,roster,p:{...M.defaults,site:'My farm',picks:roster.slice(1,4).map(l=>l.id)}}
  }
- state=next;render();notify('Opened '+state.p.site+' · '+state.p.year+'.');location.hash='plan'
+ const old=jobFile==='plan'&&JSON.parse(text).version!==fieldData.version;
+ state=next;render();location.hash='plan';
+ setTimeout(()=>notify('Opened '+state.p.site+' · '+state.p.year+'.'+(old?' Updated labor rounding can change costs. Keep the earlier version to reproduce the old budget.':'')),50)
 });
 function measured(){
  const trade=waterTradeoffs(fieldData.paired);
@@ -250,7 +267,7 @@ function render(){
  result=M.run(state.p,state.roster,history,screenReport)(state.p.picks);
  updateBuyer(screenReport);
  best=null;pending=null;$('best').innerHTML='';$('review').innerHTML='';
- settings();season();trial();tasks();previous()
+ settings();season();trial();tasks();updateWork();previous()
 }
 function navigate(){
  const id=location.hash.slice(1)||'plan';
@@ -260,11 +277,11 @@ function navigate(){
  const key=['plan','trials','jobs','records','audit'].includes(id)?id:'plan';
  document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==key);
  document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- if(!dirty)notify('');
+ if(!dirty&&!workDirty)notify('');
  document.title=$(key).querySelector('h1').textContent+' · Sweetpotato';
  window.scrollTo(0,0);
  if(location.hash)$('main').focus({preventScroll:true})
 }
 window.addEventListener('hashchange',navigate);
-const updateBuyer=buyerPanel();
+const updateBuyer=buyerPanel(),updateWork=workPanel();
 render();evidence();measured();requirementsStudy();navigate()

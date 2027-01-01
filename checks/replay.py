@@ -5,6 +5,7 @@ from twin.analysis import summarize
 from twin.render import render
 from twin.field import benchmark
 from twin.requirements import study as screen_study
+from twin.calendar import study as work_study
 from twin.compare import compare
 from twin.horizon.replay import reproduce
 from pathlib import Path
@@ -27,6 +28,7 @@ def replay():
     delay(target/"SP10")
     benchmark(target)
     screen_study(target)
+    work_study(target)
     render(target)
     compare_outputs(target)
 

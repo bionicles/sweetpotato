@@ -60,7 +60,7 @@ function buyerPanel(){
    $('buyerStatus').innerHTML=note(status+(rules.length?' Each quality needs '+years+' harvest year'+(years>1?'s':'')+'. The search needs three candidates.':''),rules.length&&report.eligible.length<3);
    $('example').hidden=!state.demo||!!state.quality||!!rules.length||!!state.completed.length;
    $('clearQuality').disabled=$('downloadQuality').disabled=!state.quality;
-   $('fileStatus').textContent=report.used+' rows available from the quality sheet. '+report.excluded+' set aside. Only earlier harvest years reported before '+date(report.cutoff,true)+' count. That is the earliest planting date in the search.';
+   $('fileStatus').textContent=report.used+' rows available from the quality sheet. '+report.excluded+' set aside. Only earlier harvest years reported before '+date(report.cutoff,true)+' count. That is the planning date set in Jobs.';
    $('buyerRules').innerHTML=rules.map(({key,min,max})=>tile(catalog[key].name+' · '+min+' to '+max+'<br><small>'+catalog[key].unit+'</small>',
      '<button class="light" data-remove="'+key+'" aria-label="Remove '+catalog[key].name+'">Remove</button>')).join('');
    $('saveChecks').disabled=!rules.length;

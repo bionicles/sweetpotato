@@ -40,8 +40,8 @@
 <div><div class="sheet"><h2>Find a better plan</h2>
 <p>Try every group of three candidates with three planting dates, three harvest ages plus your own, and two watering options. Keep the comparison line and the number of repeats fixed.</p>
 <label>What matters most?<select id="goal"><option value="paid">Pounds the buyer accepts</option><option value="low">Pounds in a poor season</option><option value="dry">Dry matter in accepted roots</option><option value="net">Money left after trial costs</option></select></label>
-<p class="small">Automatic watering assumes equipment is available. Set the seasonal allowance to zero to exclude it. Every date uses records available before May 1. All estimates depend on assumptions.</p>
-<p id="ruleSummary"></p>
+<p class="small">Automatic watering assumes equipment is available. Set the seasonal allowance to zero to exclude it. All options use records available before the planning date in Jobs. All estimates depend on assumptions.</p>
+<p id="workSummary"></p><p id="ruleSummary"></p>
 <button id="find">Compare plans</button><div id="best" aria-live="polite"></div></div>
 <div class="sheet"><h2>What would change the result?</h2><div id="sensitivity"></div>
 <p class="small">Each row changes one setting. Changes may interact on a real farm.</p></div></div>
@@ -94,7 +94,7 @@
 <p class="small">These checks use earlier harvests. They cannot promise quality this season, verify resistance or clear food for sale. They limit the search. They do not change the estimated pounds after sorting and storage.</p>
 </div>
 <div class="sheet"><div id="lineTable"></div><div class="actions"><button id="choose">Use these three</button><span id="count" role="status"></span></div>
-<p class="small">Yield is total pounds per acre. Accepted means pounds left after sorting and storage. Dry matter is the percentage of root weight left after removing water. Records counts earlier measured plots available before May 1.</p></div>
+<p class="small">Yield is total pounds per acre. Accepted means pounds left after sorting and storage. Dry matter is the percentage of root weight left after removing water. Records counts earlier measured plots available before the planning date.</p></div>
 <div class="sheet"><div class="flex"><h2>Plot layout</h2><button class="light" id="shuffle">Shuffle positions</button></div>
 <p>Each block gets all four lines in a different random draw. This sketch has no surveyed coordinates. A new draw also changes plot labels in the records file.</p><div id="plots"></div>
 <div class="actions"><button data-save="plots" class="light">Download plot sheet</button><a href="#jobs">See work dates</a></div></div>
@@ -116,16 +116,74 @@
 <div class="sheet"><h2>Beyond the field trial</h2><p>Crossing, nurseries, supply of planting material and final release still need actual program records. Choosing a plant for a trial and choosing it as a parent are separate decisions.</p><a href="research.html#selection">Compare 48 parent selection rules over 2,400 simulated generations</a></div>
 </section>
 <section id="jobs" hidden>
-<h1>Work calendar</h1><p>Check off work as you go. Edit a role to assign a person or team. Dates and hours are draft estimates. Confirm field conditions, staffing, weekends and actual stock before assigning work.</p>
+<h1>Work calendar</h1>
+<p>See who is needed each day and where work clashes. These dates are estimates. Nothing is booked automatically.</p>
+<div id="workStatus" role="status"></div>
+<div class="cols">
+<div>
+<div class="sheet month">
+<div class="flex"><button id="prevMonth" class="light" aria-label="Previous month">‹</button><h2 id="monthName"></h2><button id="nextMonth" class="light" aria-label="Next month">›</button></div>
+<div class="calendar" id="monthDays"></div>
+<p class="small">● Trial job &nbsp; + Other booking &nbsp; ! Conflict</p>
+<div id="dayDetail" aria-live="polite"></div>
+<button class="light" id="goDate">Add an entry for this day</button>
+</div>
+<div class="sheet"><h2>Enough planting material?</h2>
+<p>A slip is a young sweetpotato plant. Enter the number needed per plot for your layout. Update it if you change plot size. This count limits supply only. It does not change yield. Count only plants free for this trial after other commitments.</p>
+<div id="supply"></div>
+<p class="small">A missing count means zero when the check is on. Nursery estimates never count as available plants. Check identity, health and permissions separately.</p></div>
+</div>
+<div>
+<div class="sheet"><h2>Set work limits</h2>
+<form id="workOptions">
+<div class="fields"><label>Trial name<input id="trialName" maxlength="32" required></label><label>Slips per plot<input id="slips" type="number" min="1" max="100000" required></label></div>
+<label>Planning date<input id="decisionDate" type="date" required></label>
+<p class="small">No job can start earlier. We only use plot and quality results known before this date. Enter bookings and available plants as you knew them then.</p>
+<label class="tick"><input id="weekdays" type="checkbox">Only work Monday to Friday</label>
+<label class="tick"><input id="flexWork" type="checkbox">Allow small changes to support dates</label>
+<label class="tick"><input id="requireStock" type="checkbox">Require enough slips for every line</label>
+<div class="actions"><button>Apply work limits</button><button type="button" class="light" id="resetOptions">Reset fields</button></div>
+</form>
+<details><summary>Which dates can move?</summary><p>We keep planting, harvest, sorting and the 30-day storage check fixed. We can shift other jobs by one or two days. We try the fewest changes first, then the shortest moves. Dates must stay in order, one job per day. For plans from earlier versions, a rounding correction can change labor and costs. If no schedule fits, you see the original dates with warnings.</p>
+<p>Land is needed from three days before planting through harvest. We assume one planter, one harvester and one packing scale, each reserved for the full day when used. Staff hours cover the whole crew. Edit daily hours and field size in Plan.</p><a href="@TREE@/research/operations.md">Study and assumptions</a></details>
+<div id="demoWork"><h3>Try an example</h3>
+<p>Use invented stock counts or another trial with the same dates. Review the conflicts, then compare plans again.</p>
+<div class="actions"><button class="light" id="sampleStock">Add example slips</button><button class="light" id="sampleOther">Add another trial</button></div></div>
+</div>
+<div class="sheet"><h2>Other work and supplies</h2>
+<details id="addBooking"><summary>Add a booking, closure or batch of slips</summary>
+<form id="bookingForm">
+<label>Resource<select id="workKind"></select></label>
+<div class="fields">
+<label>Other trial, reason or batch<input id="source" required maxlength="32"></label>
+<label id="amountLabel">Amount per day<input id="workAmount" required type="number" min="0.1" step="0.1" max="10000000"></label>
+<label>From<input id="workFrom" required type="date"></label>
+<label>Through<input id="workTo" required type="date"></label>
+<label id="lineLabel">Line<select id="stockLine"></select></label>
+<label id="teamLabel">Team name<input id="awayName" maxlength="32"></label>
+</div>
+<p class="small" id="bookingHint"></p><button>Add entry</button>
+</form></details>
+<div id="bookingList"></div>
+<details><summary>Use files from other trials</summary>
+<p>Give each trial a different name at the same site. Save its bookings and load them into the next trial. Rows add to the current list. A booking includes both dates. Check for overlap before merging. Accounts for shared land, hours and equipment. Track team absences and free slips separately.</p>
+<div class="actions"><button class="light" data-save="commitments">Save this trial’s bookings</button><button class="light" data-save="entries">Save other entries</button><button data-load="bookings">Add entries from file</button></div>
+<p class="small">Use the saved entries as a template. Keep the site, year and column order. <a href="@TREE@/research/data.md">File guide</a></p></details>
+<div class="actions"><a href="#plan">Compare plans</a><a href="#records">Save the full plan</a></div>
+</div>
+</div>
+</div>
+<h2 id="jobHeading">Who does what?</h2>
+<p>Edit a role to assign a person or team. Check off work as you go.</p>
 <div id="work"></div><div class="actions"><button data-save="calendar">Download calendar</button><button class="light" data-save="jobs">Task sheet</button><button class="light" onclick="window.print()">Print</button></div>
-<p class="small">Calendar events are all-day reminders. No invitations are sent. Save your plan to keep checked items. Changing the work dates or plot layout resets those checks.</p>
+<p class="small">Calendar events are all-day reminders. No invitations are sent. Save your plan to keep checked items. Changing the work dates or plot layout resets those checks. Exported calendars flag unresolved job conflicts. Check field space and stock before committing.</p>
 <div class="sheet"><h2>Before a line moves forward</h2><p>Check plant identity, local quality requirements, health records and independent food safety results. The planner cannot clear a lot for sale, recommend a variety for release or verify resistance to pests and disease.</p></div>
 </section>
 <section id="records" hidden>
 <h1>Bring your own records</h1>
 <p>Files stay in this tab. Save a copy before closing it. Opening a plan or a new roster replaces your working copy. Only use records you have permission to handle.</p>
 <div class="sheet"><h2>1. Start or reopen a trial</h2>
-<p>Save your plan with its line list, settings, quality sheet, completed work and past harvests. Keep a dated copy somewhere independent before weighing roots. These files can be edited.</p>
+<p>Save your plan with its line list, settings, bookings, quality sheet, completed work and past harvests. Keep a dated copy somewhere independent before weighing roots. These files can be edited.</p>
 <div class="actions"><button data-save="plan">Save plan</button><button class="light" data-save="forecast">Export forecast</button><button class="light" data-load="plan">Open saved plan</button></div>
 <details><summary>Start fresh with my lines</summary>
 <p>Use a comma-separated text file with 4 to 12 lines. List the comparison first. Give each line a unique short name using letters, numbers, spaces, periods, dashes or underscores. The optional second column is exactly 30 digits from 0 to 6 in a common marker order. Keep leading zeros.</p>
@@ -137,7 +195,7 @@
 <div class="actions"><button class="light" data-save="plots">Blank plot sheet</button><button data-load="plots">Check completed sheet</button></div>
 <div id="review" role="status"></div></div>
 <div class="sheet"><h2>3. Track earlier seasons</h2><div id="log"></div>
-<p class="small">Only earlier records at this site available before May 1 influence estimates. Each measured plot counts once. The starting guess has the weight of three plots by default. Averages mix past growing conditions. This simple update cannot isolate inherited effects.</p></div>
+<p class="small">Only earlier records at this site available before the planning date influence estimates. Each measured plot counts once. The starting guess has the weight of three plots by default. Averages mix past growing conditions. This simple update cannot isolate inherited effects.</p></div>
 <input id="file" type="file" hidden>
 </section>
 <section id="audit" hidden>
@@ -145,6 +203,12 @@
 <div class="sheet"><h2>Still a planning model</h2>
 <p>The app can follow a named trial across seasons when you load records. It has no live connection to Clemson or the U.S. Department of Agriculture. No independent local study confirms these predictions. It cannot yet serve as a verified digital twin, a model kept in step with a real program and checked against later outcomes.</p>
 <div id="gaps"></div></div>
+<div class="sheet"><div class="eyebrow">Invented example · Calendar study</div>
+<h2>Will moving a job free up a plan?</h2>
+<p>We tried the same 1,008 plans with different limits. Each count shows how many plans fit. Flexible dates can move some support jobs by up to two days.</p>
+<div id="workStudy"></div>
+<p>A neighboring trial needs the same 2,400 square feet as ours. The field has 4,000. Moving jobs alone cannot make up the missing 800. The last row adds that space while holding everything else fixed.</p>
+<a href="@TREE@/research/operations.md">Study and limits</a> · <a href="@TREE@/reports/SP13/calendar.csv">Every comparison</a></div>
 <div class="sheet" id="buyerStudy">
 <div class="eyebrow">Published measurements · Rwanda</div>
 <h2>Would a buyer’s rule work at another farm?</h2>

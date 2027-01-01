@@ -118,6 +118,10 @@ Here “synthetic” or “in silico” means made by computer simulation. A **d
 | Partial, open, implemented | Partial means a feature exists but still lacks necessary evidence or operations. Open means the stated prediction or clearance cannot be provided. Implemented means the specified software feature works in tests, without implying local scientific validation. |
 | Buyer requirement | A limit chosen for a specific outlet, such as a minimum amount of dry matter. Software entry limits have no commercial or legal standing. |
 | On hold | The line has missing, inconsistent or out-of-range evidence for a required quality. The automated search leaves it out. A researcher can still select it for observation. |
-| Cutoff | The date by which a record must have been available. Here, anything first known on May 1 or later is left out of the seasonal comparison. |
+| Cutoff | The date by which a record must have been available. Here, anything first known on the planning date or later is left out of the seasonal comparison. |
 | Panel rating | A score given by a group of tasters under an agreed procedure. A sweetness rating and a chemical measurement of sugar describe different things. |
 | Qualifying weight per planned place | Total yield known to meet a requirement divided by the original number of places. Unfilled places contribute zero. |
+| Slip | A young sweetpotato plant used to establish a plot. The stock check counts usable plants at planting time. |
+| Booking | A note that another trial needs staff time, space or a machine on given days. Entering a booking here does not reserve anything outside the planner. |
+| Work limits | The dates, people, equipment, available field area and plant counts used to check whether jobs fit. |
+| Feasible plan | A plan that passes every enabled check. A requirement omitted from the inputs cannot be checked. |

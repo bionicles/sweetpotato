@@ -12,13 +12,16 @@ function recordTools(data,M){
  function validDate(v){
    return /^\d{4}-\d\d-\d\d$/.test(v)&&Number.isFinite(Date.parse(v))&&M.day(v,0)===v
  }
- const quality=qualityTools(data,{require,number,validDate,validName,csv,clean,decision:M.cutoff});
+ const formats={require,number,validDate,validName,csv,clean};
+ const quality=qualityTools(data,{...formats,decision:M.cutoff});
+ const work=workRecords(data,formats);
  function check(p,roster){
    require(p&&Object.keys(p).length===Object.keys(M.defaults).length&&
      Object.keys(M.defaults).every(k=>Object.hasOwn(p,k)),'Unexpected plan fields.');
    for(const [key,base] of Object.entries(M.defaults)){
      const v=p[key],b=data.bounds[key];
-     if(key==='buyer')quality.validate(v);
+     if(key==='book')work.check(p,roster);
+     else if(key==='buyer')quality.validate(v);
      else if(key==='owners')require(Array.isArray(v)&&v.length===data.jobs.length&&v.every(validName),'Check team names. Use letters, numbers, spaces, dashes, underscores or periods.');
      else if(key==='picks')require(Array.isArray(v)&&v.length===3&&new Set(v).size===3&&
        v.every(id=>roster.slice(1).some(l=>l.id===id)),'Pick exactly three lines.');
@@ -86,13 +89,20 @@ function recordTools(data,M){
  }
  function restore(text){
    const s=JSON.parse(text);
-   const legacy=s.version==='0.5.0'&&data.version==='0.6.0';
+   const original=s.version,legacy=original==='0.5.0';
    if(legacy){
      for(const p of [s.p,...s.completed.map(c=>c.p)]){
        require(!Object.hasOwn(p,'buyer'),'Unexpected requirements in an older plan.');
        p.buyer=quality.fresh()
      }
-     s.version=data.version;s.quality=''
+     s.version='0.6.0';s.quality=''
+   }
+   if(s.version==='0.6.0'){
+     for(const p of [s.p,...s.completed.map(c=>c.p)]){
+       require(!Object.hasOwn(p,'book'),'Unexpected bookings in an older plan.');
+       p.book=emptyBook(data)
+     }
+     s.version='0.7.0'
    }
    require(s.version===data.version&&typeof s.quality==='string'&&typeof s.demo==='boolean'&&Array.isArray(s.completed)&&s.completed.length<=99,'Open a saved plan from version '+data.version+'.');
    const roster=s.demo?M.lines:rosterCSV('line,markers\n'+csv(s.roster.map(r=>[r.id,r.markers===null?'':r.markers.join('')])));
@@ -103,22 +113,24 @@ function recordTools(data,M){
      require(entry.p.year>previous&&entry.p.site===s.p.site,'Keep all seasons in order for the same site.');
      previous=entry.p.year
    }
-   quality.records(s.quality,s.p.site,roster);
+   const readings=quality.records(s.quality,s.p.site,roster);
    const past=ledger(s);
-   if(legacy)for(const p of [...s.completed.map(c=>c.p),s.p]){
-     require(!past.some(r=>r.status!=='missing'&&r.available>=M.cutoff(p)&&r.available<M.plant(p)),
-       'This plan used records after the new cutoff. Open it with version 0.5.0 to preserve the forecast.')
+   if(original!==data.version)for(const p of [...s.completed.map(c=>c.p),s.p]){
+     const prior=legacy?M.plant(p):p.year+'-05-01';
+     const changed=r=>r.available>=M.cutoff(p)&&r.available<prior;
+     require(!past.some(changed)&&!(p===s.p&&p.buyer.rules.length&&readings.some(changed)),
+       'Records may change under the earlier cutoff. Open this plan with version '+original+' to preserve the forecast.')
    }
    require(Array.isArray(s.done)&&s.done.every(i=>Number.isInteger(i)&&i>=0&&i<data.jobs.length),'Invalid work list.');
    return {version:data.version,quality:s.quality,roster,demo:s.demo,p:s.p,completed:s.completed.map(c=>({p:c.p,csv:c.csv})),done:s.done}
  }
  function ical(p){
    const date=d=>d.replaceAll('-','');
-   const items=M.tasks(p).flatMap((j,i)=>['BEGIN:VEVENT','UID:'+p.site.replaceAll(' ','_')+'-'+p.year+'-'+i+'@sweetpotato.local',
+   const items=M.tasks(p).flatMap((j,i)=>['BEGIN:VEVENT','UID:'+encodeURIComponent(p.site)+'-'+encodeURIComponent(p.book.name)+'-'+p.year+'-'+i+'@sweetpotato.local',
      'DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;VALUE=DATE:'+date(j.date),
-     'DTEND;VALUE=DATE:'+date(M.day(j.date,1)),'SUMMARY:'+j.title.replaceAll(',','\\,'),
+     'DTEND;VALUE=DATE:'+date(M.day(j.date,1)),'SUMMARY:'+(j.why.length?'[CONFLICT] ':'')+j.title.replaceAll(',','\\,'),
      'DESCRIPTION:'+j.role+' / '+j.hours+' staff hours','END:VEVENT']);
    return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sweetpotato//Planner//EN',...items,'END:VCALENDAR',''].join('\r\n')
  }
- return {quality,check,csv,rosterCSV,template,observations,score,delivery,ledger,restore,ical}
+ return {quality,work,check,csv,rosterCSV,template,observations,score,delivery,ledger,restore,ical}
 }

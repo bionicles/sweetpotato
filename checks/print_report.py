@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 version = Path('VERSION').read_text().strip()
 base = f'https://github.com/bionicles/sweetpotato/blob/v{version}/research/'
 pages = []
-for section, file in [('Field planning', 'field'), ('Farm questions', 'grower-needs'), ('Two groups', 'islands'), ('Long-run simulations', 'long'), ('Simulation results', 'paper'), ('Selection rules', 'exploration'), ('Next experiment', 'next'), ('Buyer requirements', 'quality')]:
+for section, file in [('Field planning', 'field'), ('Farm questions', 'grower-needs'), ('Two groups', 'islands'), ('Long-run simulations', 'long'), ('Simulation results', 'paper'), ('Selection rules', 'exploration'), ('Next experiment', 'next'), ('Buyer requirements', 'quality'), ('Shared work', 'operations')]:
     md = Path(f'research/{file}.md').read_text()
     md = re.sub(r'\]\(([\w.-]+\.md)\)', r']('+base+r'\1)', md)
     for part in re.split(r'(?=^## )', md, flags=re.M):
@@ -47,4 +47,4 @@ with sync_playwright() as pw:
     page.pdf(path='reports/research.pdf', print_background=True, prefer_css_page_size=True)
     browser.close()
     Path('docs/research.pdf').write_bytes(Path('reports/research.pdf').read_bytes())
-    assert len(gaps) == 26 and min(gaps) > 12
+    assert len(gaps) == 28 and min(gaps) > 12
