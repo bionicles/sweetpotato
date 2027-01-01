@@ -1,83 +1,83 @@
-# Sweetpotato · Plan a breeding trial
+# Sweetpotato trial planner
 
-[**Open the planner**](https://bionicles.github.io/sweetpotato/) · [Trial guide](research/field.md) · [Validation audit](research/validation.md) · [Assumptions and gaps](field/manifest.json) · [Research and calculator](https://bionicles.github.io/sweetpotato/research.html) · [Printable report](reports/research.pdf) · [Reproduction](#reproduce-v090)
+[**Open the planner**](https://bionicles.github.io/sweetpotato/) · [Research and harvest calculator](https://bionicles.github.io/sweetpotato/research.html) · [Printable report](reports/research.pdf) · [Release v0.9.0](https://github.com/bionicles/sweetpotato/tree/v0.9.0)
 
-**Version 0.9.0 is a scenario planner with manual updates.** A digital twin should track the state of a specific real program and demonstrate reliable predictions on new data. We have no verified connection to a Charleston breeding program or independent test on a future season. None of these results represents an endorsement, release recommendation, food safety decision or prediction of commercial gain.
+Plan a sweetpotato field trial, check whether the crew can carry it out, and compare a saved forecast with the harvest. You can start with a practice farm in your browser. No account or installation is needed.
 
-**Should we plan around last year's harvest?** [Test a trial history](https://bionicles.github.io/sweetpotato/#stations). We checked eight years of trials at two North Carolina stations. Using up to three years of site averages missed commercial weight by 14.55 kilograms per plot on average. Repeating the same line's previous result missed by 17.16. The longer average gives every line the same prediction, so it cannot tell you which one to keep. Of 95 prior line results, 44 had no complete follow-up. [Read how that affects the comparison](research/carolina.md).
+**Use the estimates for planning.** This project models a hypothetical Charleston program. It has no live connection to Clemson University or the U.S. Department of Agriculture. The field model has yet to prove its accuracy on a future local harvest. It cannot certify food safety, disease resistance or readiness to release a variety.
 
-**Did the model beat last year's harvest in Charleston?** [Try the nine lines](https://bionicles.github.io/sweetpotato/#local) from a [published USDA and Clemson study](https://doi.org/10.1017/wet.2022.99). For 2019 marketable yield, the average miss was 3,136 kilograms per hectare using each line’s 2018 result, 3,247 using the rain-only model and 6,460 with automatic watering. The study used a different watering schedule and grading time. See the [comparison](research/charleston.md) and [180 estimates](reports/SP14/predictions.csv). Compare your own forecasts in Records over two consecutive harvests.
+[Quick start](#quick-start) · [Orientation](#orientation) · [Reference](#reference) · [FAQ and troubleshooting](#faq-and-troubleshooting)
 
-**Can the trial run on those dates?** In [Jobs](https://bionicles.github.io/sweetpotato/#jobs) check other trials, free plants, staff hours and equipment. In the [calendar study](research/operations.md), moving one job restored 112 possible plans in a weekday-only example. Extra scheduling freedom could not replace missing land. These are invented stress tests.
+## Quick start
 
-**A high-yielding shortlist can hide useful lines.** At one Rwandan site a strict dry matter check more than doubled the qualifying yield of three choices while excluding 33 of 43 families that met the target locally. See the [cross-site study](research/quality.md) and [every choice](reports/SP12/choices.csv). The result supports checking some rejected lines locally.
+### Plan a trial that relies on rain
 
-## What you can do
+Suppose you have 12 plots and no irrigation equipment. Use the v0.9.0 practice farm to find a schedule, check the work and save a forecast. Start in a fresh tab so you can keep any existing work.
 
-1. Compare a fixed reference and three candidate lines across repeated plots. Set a water allowance, work hours, land, costs and a buyer target. Compare planting dates, harvest ages, watering and trial groups. A better plan inside the model can still be worse in the field.
-2. Check the plot list, genetic variety, likely demand for nursery space and draft work dates. Assign owners and download a spreadsheet or calendar. Dates, costs and probabilities are examples until verified.
-3. Use Records to save a local copy and export a forecast before harvest. Reopen that copy to score actual plot outcomes. Keep failures separate from missing measurements. Advance the season and save again. Imports stay in the browser. The model never promotes itself to verified status.
-4. Check the [published data extracts](evidence/trials), [460 retrospective comparisons](reports/SP11/external.csv) and [manifest](field/manifest.json). Four of eight leading irrigated lines also ranked in the top eight under drought in one study. A three-site yield comparison reversed when printed zeros were excluded. The studies do not validate the full planner.
-5. Open Trials to try invented measurements or load your own for up to 15 qualities. Require each candidate to meet all buyer limits, then compare plans. Check the reasons for every hold and draw a sample for separate review. Save the draw before updating the plan. Only results available before the planning date count.
+1. Open [Plan](https://bionicles.github.io/sweetpotato/#plan). Leave the defaults in place. The starting estimate is **14,054 pounds per acre** that a buyer might accept after sorting and storage.
+2. Select **Compare plans**. The example checks 1,008 plans. The highest estimate assumes automatic watering. Scroll to **What if we rely on rain?** and select **Use rain-only plan**.
+3. Check that the plan now shows **15,392 pounds per acre**, with planting on June 1 and harvest on September 14. The rain-only and automatic plans use different lines. Comparing those two plans cannot tell you what irrigation alone would do.
+4. Open **Jobs** in the same tab. Check the work dates and the estimated 29.1 staff hours. **Stock unchecked** means you still need to confirm enough young plants are available.
+5. Open **Records**. Choose **Save plan**, **Export forecast** and **Blank plot sheet**. You should have a plan you can reopen, a forecast to keep and a sheet with 12 plot rows.
 
-The field guide describes what remains open, including compatibility, nursery and field histories, soil measurements, storage grades, safety, quality and weather-related losses. [Program plan](research/plan.md) · [Record formats and units](research/data.md) · [Glossary](research/glossary.md)
+To resume, choose **Records → Open saved plan** and select the file ending in `.json`. Files stay on your device. Closing the tab discards unsaved changes.
 
-## What growers and breeders can use
+## Orientation
 
-[Farm questions and evidence](research/grower-needs.md) · [Compare two harvests](https://bionicles.github.io/sweetpotato/research.html#calculator) · [Two-group study](research/islands.md) · [Plan recorded in advance](research/SP10.md) · [Results](reports/SP10/summary.csv)
+A **line** is a group of plants tracked under one name. Each **block** is a set of nearby plots containing the same comparison line and three candidates. The practice farm repeats this arrangement three times. The comparison line gives you a common reference across blocks. A line can be a named variety or a candidate still under evaluation.
 
-**For growers**, compare the weight a buyer accepts after sorting and storage, the price paid and the full cost per acre. The page includes a local calculator for one outlet and links to field comparisons, interviews, grades and handling guidance. These questions come from published evidence, without a representative survey of South Carolina growers.
+| Your question | Where to go |
+|---|---|
+| Can I cover the costs at the price my buyer pays? | [Compare two harvests](https://bionicles.github.io/sweetpotato/research.html#calculator) using the weight the buyer accepts. |
+| Which candidates meet the buyer’s requirements? | [Trials](https://bionicles.github.io/sweetpotato/#trials) shows the measurements behind each decision. Review a sample of excluded lines too. |
+| Can we do the work on time? | [Jobs](https://bionicles.github.io/sweetpotato/#jobs) checks staff, equipment, other bookings and planting material. Exporting a calendar creates reminders only. |
+| How well did the forecasts work? | [Records](https://bionicles.github.io/sweetpotato/#records) scores a saved plan. The [history checker](https://bionicles.github.io/sweetpotato/#stations) compares past seasons separately. |
+| Which assumptions still need evidence? | [Evidence](https://bionicles.github.io/sweetpotato/#audit) lists gaps and the measurements needed to close them. |
 
-**For breeders**, use one group with six high scores and two unusual parents as the comparison for the next simulation. Splitting into two groups did not clear the planned threshold. In 32 fresh test sets over 2,400 generations the split averaged 0.8978 against 0.8982 under four kinds of change. The difference was −0.0004 with a 95% range of −0.0019 to +0.0010. Both plans lost about 0.043 when the same random changes were announced ten rounds late.
+### What the field checks tell us
 
-We searched 48 two-group settings and 35 one-group alternatives on practice cases. The chosen split adjusted group size, exchanges and use of stored plants, keeping one unusual place. The fresh comparison includes 48 rules, including a version varying all four decisions. Every plan could test 48 plants and choose eight parents. We measured the eight best trial choices separately. These are simulated decisions, with no yield or price forecasts.
+**Estimating a harvest and choosing a line are different tasks.** At two [North Carolina stations](research/carolina.md), the average over up to three earlier years missed commercial root weight by 14.55 kilograms per plot. Repeating each line’s last result missed by 17.16. The site average gives every line the same estimate, so it cannot rank candidates. Of 95 earlier line results, 44 lacked complete follow-up.
 
-## 300 generations, 12 objectives and 21 selection rules
+**Check the watering assumptions before committing resources.** In a [Charleston study](research/charleston.md), repeating each line’s 2018 result missed 2019 marketable yield by 3,136 kilograms per hectare on average. The automatic watering model missed by 6,460 and overestimated all nine lines. The study used different watering and grading procedures. [Explore the nine lines](https://bionicles.github.io/sweetpotato/#local).
 
-[**Long-run paper**](research/long.md) · [Protocols](research/SP05.md) · [Raw data guide](research/data.md) · [16 follow-up experiments](research/ideas.md)
+### What the simulations tell us
 
-The adaptive rule multiplied the fraction of starting genetic diversity lost by three, rounded to the nearest whole number of random places, then gave every place to the top scores for eight generations whenever priorities changed. Its comparison against five elite and three random picks was locked before validation. In the open population under changing priorities it gained **0.0031** on a zero-to-one scale. The 95% interval of −0.0020 to +0.0081 included zero.
+The [selection experiments](research/islands.md) ask which plants to keep as parents when priorities change. Over 2,400 simulated generations, splitting parents into two groups showed no clear advantage over keeping one group with six high-scoring parents and two unusual ones. The scores measure performance under invented priorities. They do not predict farm yield or profit.
 
-* **What is elite?** With 12 artificial benefits, 99.7% of eligible founders were on the first Pareto front, the group that no other eligible option could beat on one benefit while matching all the rest. Ranking by today's score, the weakest trait, the contribution to a team and future offspring value answer different questions.
-* **Can variety help?** After a change, offering eight distinct stored founders once rather than eight copies of one raised later mean score by 0.0228. The median effect was zero. In a separate closed experiment, spending 100 generations seeking novelty preserved later options at a substantial earlier score cost.
-* **When should a reserve be used?** With the same number of introductions and a cap of two per generation, prompt access after a change gained 0.0164 over regular access in a separate repeat test. Hidden screen misses rose from 0.62% to 1.05%. Verify measurement reliability and the cost of delays before using this result to guide decisions.
+## Reference
 
-The long runs use four groups of three artificial benefits. Stable keeps 85% of the score on one group. Shift moves that weight to a different group five times. The earlier three-benefit pilot below used a different definition.
+### Files and units
 
-## What does a random place buy in the earlier pilot?
+| File | What to do with it |
+|---|---|
+| Saved plan (`.json`, structured text) | Reopen the trial with its settings and earlier records. Keep a dated copy before planting. |
+| Forecast (`.csv`, comma-separated values) | Keep the original predictions in pounds per acre. Use the saved plan to score the harvest. |
+| Plot sheet (`.csv`) | Enter actual area in square feet and weights in pounds. Keep the original site, plot and line names. |
+| History sheet (`.csv`) | Use kilograms per comparable plot. Loading this sheet leaves the active plan unchanged. |
 
-[Explore 12 rules](https://bionicles.github.io/sweetpotato/research.html#earlier) · [SP-04 comparison](research/exploration.md) · [Design](research/SP04.md) · [Results](reports/SP04/contrasts.csv)
+[File formats and examples](research/data.md) · [Field methods](research/field.md) · [Glossary](research/glossary.md) · [Assumptions and estimates](field/manifest.json) · [Validation checklist](research/validation.md)
 
-**Stable** assigns 50% of the score to yield, 30% to dry matter and 20% to performance under stress for all 24 cycles. **Shift** starts with those same priorities. At cycle 13 it changes them to 20%, 20% and 60%. This changes the scoring rule. Neither scenario introduces a weather event.
+### Research index
 
-Among eight places, reserving one random pick after seven elite picks increased average final diversity by 4.6% relative to elite while reducing the average final score by 0.0057. Reserving two raised diversity by 10.2% and reduced the score by 0.0120. This exploratory result describes these simulations only. The comparison table includes every rule, both noise levels and both schedules. The 95% intervals describe the difference from elite for individual comparisons.
+Each SP number identifies a study. Follow the study links for methods, results and limitations.
 
-## What we learned in the first two studies
+| Studies | Question and supporting material |
+|---|---|
+| SP-01 to SP-04 | [How should we choose parents?](research/paper.md) · [Proposed retesting study](research/next.md) · [Random choices](research/exploration.md) |
+| SP-05 to SP-09 | [How do diversity and stored plants affect adaptation?](research/long.md) · [Study plan](research/SP05.md) |
+| SP-10 | [One group or two?](research/islands.md) · [Study plan](research/SP10.md) · [48 strategies](reports/SP10/summary.csv) |
+| SP-11 to SP-13 | [Historical forecast errors](reports/SP11/external.csv) · [Buyer requirements](research/quality.md) · [Work schedules](research/operations.md) |
+| SP-14 and SP-15 | [Charleston estimates](reports/SP14/predictions.csv) · [North Carolina comparisons](reports/SP15/) · [Sources and checks](evidence/trials/README.md) |
 
-Two experiments each evaluated 24 rounds of choosing eight of 48 simulated candidates. Elite selection takes the highest eligible scores. Each alternative had to demonstrate a gain greater than 0.010 on a zero-to-one scale, including uncertainty in that estimate.
+[Grower questions](research/grower-needs.md) · [Program design](research/plan.md) · [Research journal](research/journal.md) · [Design decisions](research/decisions.md) · [Published sources](research/sources.md) · [Future experiments](research/ideas.md)
 
-| Alternative to elite | Average change and 95% simulation interval | Conclusion |
-|---|---|---|
-| Reserve four places for candidates on a Pareto front, a group in which no other eligible option improves one benefit without sacrificing another | +0.0011 [−0.0051, +0.0072] | The chosen sets were identical in 89.1% of development comparisons. |
-| Discount scores near a noisy measurement cutoff | +0.0140 [+0.0083, +0.0197] | Fewer above-limit choices, but the lower bound missed the required gain. |
+For the original study files, random number settings and the commits recording the study rules, see the [v0.9.0 archive guide](https://github.com/bionicles/sweetpotato/blob/v0.9.0/README.md#how-to-read-the-data).
 
-**Next decision.** Compare the cost of retesting uncertain candidates with testing more candidates once. Keep a random retest group to distinguish the value of extra observations from the value of choosing whom to retest. Test explicitly for errors shared across repeated measurements.
+### Reproduce v0.9.0
 
-[![Interactive study preview](reports/preview.png)](https://bionicles.github.io/sweetpotato/)
+To use the app offline, download the [release archive](https://github.com/bionicles/sweetpotato/archive/refs/tags/v0.9.0.zip), extract it and open `docs/index.html`. Keep the `docs` folder together for the research page and report.
 
-## Follow the evidence
-
-* [Program design](research/plan.md) covers objectives, evidence gates, calendar, missing data, safety, resource allocation, long-run selection, inference, maps, papers, invention review and other crops.
-* [SP-01 protocol](research/protocol.md) and [SP-02 protocol](research/SP02.md) record the decision rules. [Journal](research/journal.md) and [design decisions](research/decisions.md) document alternatives and limitations.
-* [Study manuscript](research/paper.md) and [proposed SP-03 manuscript](research/next.md) explain the evidence and next test. [Sources](research/sources.md) identify the data and relevant published work.
-* [SP-01 results](reports/) and [SP-02 results](reports/SP02/) include every development and validation run, averaged trajectories, world-level differences and decision summaries. The [Blood audit](blood/README.md) checks paired sums in a separate language.
-* [Glossary](research/glossary.md) defines crop science, statistics and software terms. The site works offline from [docs/index.html](docs/index.html) with no remote code or data requests.
-
-## Reproduce v0.9.0
-
-For SP-10 alone, run `python3 -m twin.islands.study development`, `python3 -m twin.islands.study validation`, `python3 -m twin.islands.analysis` and `python3 -m twin.islands.delay` in sequence after setup in a disposable copy. These write to reports/SP10. The full replay below keeps the archived results separate.
-
-Use Git, Node.js 24.22 for the JavaScript tests, g++ 14.2.0 with C++17 support, Python 3.12.14 and the pinned numerical packages. The tested computer ran 64-bit Debian Linux. Run these commands from a fresh directory. The file check verifies the downloaded copy. The replay rebuilds the evidence in a separate folder and compares it with the archived results.
+To verify the calculations, use a fresh directory with at least 1 GB free. The tested setup used 64-bit Debian Linux, Git, Python 3.12.14, Node.js 24.22 and g++ 14.2 with C++17 support.
 
 ```sh
 git clone --branch v0.9.0 --depth 1 https://github.com/bionicles/sweetpotato.git
@@ -90,26 +90,55 @@ python3 -m unittest discover -s checks -v
 OPENBLAS_NUM_THREADS=1 python3 -m checks.replay
 ```
 
-Exact reproduction covers 84 files including arrays, tables, decisions and both web pages. Arithmetic libraries and processor differences can affect the last digits. Investigate differences before citing results. Checksums identify file changes relative to this version. They cannot establish scientific validity.
+The checksum command checks downloaded files against the release. Expect **45 tests** and **84 matching files**. The replay takes several minutes and writes to `.build/replay`. It starts from archived inputs, including North Carolina summaries. [Recheck the original plot records](evidence/trials/README.md#north-carolina-advanced-yield-trials) separately with network access.
 
-**Optional report checks.** Install `requirements-reports.txt` in the same environment. The tested setup used Chromium 156 at `/usr/bin/chromium`, Playwright 1.62.0, Pandoc 3.1.11.1 and Liberation fonts. Run `python3 -m checks.planner` for local file and layout tests. Install optional accessibility checks first with `npm install --prefix .build/a11y axe-core@4.10.3`. Run `python3 -m checks.browser` to exercise the earlier interactive report offline and `python3 -m checks.print_report` to reprint the study manuscripts. PDF metadata and screenshots can vary by device and date. Check the archived files before reprinting. See [Blood instructions](blood/README.md) for the optional independent calculation.
+<details>
+<summary>Optional browser checks, report generation and individual studies</summary>
 
-To regenerate SP-11 through SP-15 and the two pages, run `python3 -m twin.field`, `python3 -m twin.requirements`, `python3 -m twin.calendar`, `python3 -m twin.charleston`, `python3 -m twin.carolina` and `python3 -m twin.render` from the repository root. These commands replace the SP-11 summary, its table of predictions, three SP-12 tables, the SP-13 calendar comparison, seven SP-14 files, four SP-15 tables and both web pages. The offline replay uses the archived inputs, including North Carolina site summaries. [Source check instructions](evidence/trials/README.md#north-carolina-advanced-yield-trials) explain how to recheck the public records independently. The standalone planner requires no server, cookies, account or data submission. Save both pages and the report together for offline navigation.
+Install the report tools in the same Python environment. The tested setup used Chromium 156 at `/usr/bin/chromium`, Playwright 1.62.0, Pandoc 3.1.11.1 and Liberation fonts.
 
-### How to read the data
+```sh
+python3 -m pip install -r requirements-reports.txt
+npm install --prefix .build/a11y axe-core@4.10.3
+python3 -m checks.planner
+python3 -m checks.browser
+python3 -m checks.print_report
+```
 
-SP-01 and SP-02 use independent simulated populations for development and validation. SP-04 uses a new set of 192 worlds (stream 6) without tuning. Stream identifiers are 1 and 2 for SP-01, 3 and 4 for SP-02. The earlier long runs use streams 71 through 77. SP-10 uses 101 and 102. Its [data layout](research/data.md#sp-10--2400-rounds) is different from the pilot files below. See the [data guide](research/data.md) for axes, diagnostic checks and an independent calculation. The shared seed is 30012027. Event channels 1–5 cover founders, offspring, measurement noise, repeat measurements and the lottery. The same events are paired within a comparison. Study-specific estimates must be compared against their own controls. Development data and now-public validation cases must never be used as fresh confirmation.
+The last command replaces the PDF. Fonts and document metadata can vary. Use a separate copy for commands that replace archived outputs.
 
-| File | Meaning |
-|---|---|
-| development.npy, validation.npy | Five axes in order of rule, scenario, world, evaluated cycle and metric. Read names and units alongside the matching JSON metadata. World indices begin at zero. |
-| SP04/contrasts.csv | Each rule at cycles 1, 12, 13 and 24. Value is its score. Mean, low and high refer to the change from elite and its 95% interval. Average pools the four scenarios within each world. |
-| choice.json | All development means and the selected challenger. Recorded before the corresponding validation. |
-| summary.json | Terminal paired interval, decision, per-scenario effects, interaction, sensitivity to removing one world and development overlap. |
-| trajectories.csv | Cycle means across worlds. Value is average hidden benefit with zero for failed places. Diversity averages 2p(1−p), where p is the fraction of copies of a variant. Exceed is the share of scheduled places above the hidden cutoff. Active and assayed are proportions of worlds. Above and slots are counts. q10 and q90 mark the lower and upper tenths of the value distribution. |
-| paired.csv | Per-world terminal score differences by scenario and the equally weighted mean. |
-| climate.csv | Observed airport weather only. See [station details and units](research/sources.md). |
+* To regenerate SP-10, run `python3 -m twin.islands.study development`, `python3 -m twin.islands.study validation`, `python3 -m twin.islands.analysis` and `python3 -m twin.islands.delay` in order.
+* To regenerate SP-11 through SP-15 and both pages, run `python3 -m twin.field`, `python3 -m twin.requirements`, `python3 -m twin.calendar`, `python3 -m twin.charleston`, `python3 -m twin.carolina` and `python3 -m twin.render` in order.
+* See the [data guide](research/data.md) for the simulation files and the [Blood audit](blood/README.md) for an independent arithmetic check.
 
-### Version history and updates
+</details>
 
-The [SP-15 plan](research/SP15.md) was recorded in `f4c389c` with two sensitivity checks in `6ea05c0` and a later grade check in `19e6cc9`. The [SP-14 plan](research/SP14.md) is in `6750460`. The SP-13 plan is in `6f0e2ab` and its follow-up in `dd16d38`. The SP-12 plan is in `87a2918` and its exploratory follow-up in `af333ab`. The SP-01 design was recorded at `920efc0` and its choice at `b97e38b`. The SP-02 design and choice are `13523cb` and `30fda85`. The SP-04 comparison and amendment are `0b37abc` and `57f6a5d`. The long-run plan and training locks are `af1efdf` and `8f8e0ef`. Additional prospective checks were defined in `b09d45e`, `6780061` and `feff106`. The release tag identifies the complete analysis and public page. Before publishing a new version, update VERSION and the dated interpretation, rerun the checks, review the changed assumptions, refresh SHA256SUMS, create a new tag and publish only the checked docs directory to the gh-pages branch. Keep prior study locks and release tags intact.
+## FAQ and troubleshooting
+
+### How do I use my own lines?
+
+Save any current work first. In **Records → Start fresh with my lines**, download **Example line list**. Enter 4–12 unique names, with the comparison first. If you have no genetic measurements, leave the second column empty and keep the comma after each name. Import the list, set your site in **Plan** and choose **Update plan**.
+
+### Why do zero plans fit?
+
+Check the warnings in **Plan** and the blocked dates in **Jobs**. In **Trials**, confirm that at least three candidates meet the buyer’s requirements. If stock checking is on, missing counts mean zero available plants. Without genetic measurements, a positive minimum for genetic variety blocks the search. Only set it to zero if your trial can proceed without that check.
+
+### Why is a measurement missing from the forecast?
+
+The planner uses earlier results from the same site available **before** the planning date in Jobs. Check the result’s availability date, line name and site. A measurement received on the planning date is too late for that comparison.
+
+### How do I record a failed or unmeasured plot?
+
+Use `failed` with zero total weight and zero weight passing the first sort for a lost crop. Use `missing` with blank measurements if nobody measured it. Keep a row for every plot, including failed and unmeasured ones. Reopen the original plan, choose **Check completed sheet**, review the errors and save a new copy after advancing the season.
+
+### Does a 100% chance mean the harvest is guaranteed?
+
+No. It means every modeled case reached the target. The planner reuses 35 years of airport weather and assumed chances of better or worse harvests. Conditions at your field can fall outside those cases.
+
+### What do “stable” and “shift” mean?
+
+**Stable** keeps the scoring priorities fixed. **Shift** changes them during the simulation. In the [24-round example](research/exploration.md), the change starts at round 13. In the [300-generation study](research/long.md), priorities change five times. Neither label describes a weather event.
+
+### What if the replay reports a difference?
+
+Check the release tag and run `sha256sum -c SHA256SUMS` before regenerating files. Compare the first differing file with the archive. Processor and numerical library differences can affect the last digits. Record the discrepancy and investigate it before citing the result.
