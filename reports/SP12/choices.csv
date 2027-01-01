@@ -1,0 +1,163 @@
+site,minimum,rule,zeros,place,family,predicted,status,weight,dry_pct
+Karama,25,yield,keep,1,Otada 24 × Ukerewe,11.350000000000001,meets,6.4,28.7
+Karama,25,yield,keep,2,Ukerewe × K513261,10.350000000000001,meets,5.2,26.3
+Karama,25,yield,keep,3,2005-020 × Ukerewe,10.15,meets,4.9,32.3
+Karama,25,yield,exclude,1,Nsasagatebo × 8-1038,16.8,absent,,
+Karama,25,yield,exclude,2,Otada 24 × Ukerewe,11.350000000000001,meets,6.4,28.7
+Karama,25,yield,exclude,3,Ukerewe × K513261,10.350000000000001,meets,5.2,26.3
+Karama,25,average,keep,1,Otada 24 × Ukerewe,11.350000000000001,meets,6.4,28.7
+Karama,25,average,keep,2,Ukerewe × K513261,10.350000000000001,meets,5.2,26.3
+Karama,25,average,keep,3,2005-020 × Ukerewe,10.15,meets,4.9,32.3
+Karama,25,average,exclude,1,Otada 24 × Ukerewe,11.350000000000001,meets,6.4,28.7
+Karama,25,average,exclude,2,Ukerewe × K513261,10.350000000000001,meets,5.2,26.3
+Karama,25,average,exclude,3,2005-020 × Ukerewe,10.15,meets,4.9,32.3
+Karama,25,both,keep,1,Otada 24 × Ukerewe,11.350000000000001,meets,6.4,28.7
+Karama,25,both,keep,2,Ukerewe × K513261,10.350000000000001,meets,5.2,26.3
+Karama,25,both,keep,3,2005-020 × Ukerewe,10.15,meets,4.9,32.3
+Karama,25,both,exclude,1,Otada 24 × Ukerewe,11.350000000000001,meets,6.4,28.7
+Karama,25,both,exclude,2,Ukerewe × K513261,10.350000000000001,meets,5.2,26.3
+Karama,25,both,exclude,3,2005-020 × Ukerewe,10.15,meets,4.9,32.3
+Karama,30,yield,keep,1,Otada 24 × Ukerewe,11.350000000000001,below,6.4,28.7
+Karama,30,yield,keep,2,Ukerewe × K513261,10.350000000000001,below,5.2,26.3
+Karama,30,yield,keep,3,2005-020 × Ukerewe,10.15,meets,4.9,32.3
+Karama,30,yield,exclude,1,Nsasagatebo × 8-1038,16.8,absent,,
+Karama,30,yield,exclude,2,Otada 24 × Ukerewe,11.350000000000001,below,6.4,28.7
+Karama,30,yield,exclude,3,Ukerewe × K513261,10.350000000000001,below,5.2,26.3
+Karama,30,average,keep,1,Otada 24 × Ukerewe,11.350000000000001,below,6.4,28.7
+Karama,30,average,keep,2,Ukerewe × K513261,10.350000000000001,below,5.2,26.3
+Karama,30,average,keep,3,2005-020 × Ukerewe,10.15,meets,4.9,32.3
+Karama,30,average,exclude,1,Otada 24 × Ukerewe,11.350000000000001,below,6.4,28.7
+Karama,30,average,exclude,2,Ukerewe × K513261,10.350000000000001,below,5.2,26.3
+Karama,30,average,exclude,3,2005-020 × Ukerewe,10.15,meets,4.9,32.3
+Karama,30,both,keep,1,Otada 24 × Ukerewe,11.350000000000001,below,6.4,28.7
+Karama,30,both,keep,2,Ukerewe × K513261,10.350000000000001,below,5.2,26.3
+Karama,30,both,keep,3,2005-020 × Ukerewe,10.15,meets,4.9,32.3
+Karama,30,both,exclude,1,Otada 24 × Ukerewe,11.350000000000001,below,6.4,28.7
+Karama,30,both,exclude,2,Ukerewe × K513261,10.350000000000001,below,5.2,26.3
+Karama,30,both,exclude,3,2005-020 × Ukerewe,10.15,meets,4.9,32.3
+Karama,35,yield,keep,1,Otada 24 × Ukerewe,11.350000000000001,below,6.4,28.7
+Karama,35,yield,keep,2,Ukerewe × K513261,10.350000000000001,below,5.2,26.3
+Karama,35,yield,keep,3,2005-020 × Ukerewe,10.15,below,4.9,32.3
+Karama,35,yield,exclude,1,Nsasagatebo × 8-1038,16.8,absent,,
+Karama,35,yield,exclude,2,Otada 24 × Ukerewe,11.350000000000001,below,6.4,28.7
+Karama,35,yield,exclude,3,Ukerewe × K513261,10.350000000000001,below,5.2,26.3
+Karama,35,average,keep,1,8-1038 × K513261,9.8,failed,0.0,
+Karama,35,average,keep,2,4-160 × Nsasagatebo,9.1,below,9.8,34.5
+Karama,35,average,keep,3,Ukerewe × Otada 24,7.2,below,5.6,25.9
+Karama,35,average,exclude,1,8-1038 × K513261,9.8,absent,,
+Karama,35,average,exclude,2,4-160 × Nsasagatebo,9.1,below,9.8,34.5
+Karama,35,average,exclude,3,Ukerewe × Otada 24,7.2,below,5.6,25.9
+Karama,35,both,keep,1,8-1038 × K513261,9.8,failed,0.0,
+Karama,35,both,keep,2,Otada 24 × 8-1038,6.4,below,0.7,29.1
+Karama,35,both,keep,3,,,empty,,
+Karama,35,both,exclude,1,8-1038 × K513261,9.8,absent,,
+Karama,35,both,exclude,2,Otada 24 × 8-1038,6.4,below,0.7,29.1
+Karama,35,both,exclude,3,,,empty,,
+Masoro,25,yield,keep,1,4-160 × Nsasagatebo,13.55,meets,0.9,37.8
+Masoro,25,yield,keep,2,K513261 × 2005-034,12.75,meets,2.0,36.4
+Masoro,25,yield,keep,3,Otada 24 × Ukerewe,12.0,meets,5.1,36.5
+Masoro,25,yield,exclude,1,Nsasagatebo × 8-1038,16.8,absent,,
+Masoro,25,yield,exclude,2,4-160 × Nsasagatebo,13.55,meets,0.9,37.8
+Masoro,25,yield,exclude,3,K513261 × 2005-034,12.75,meets,2.0,36.4
+Masoro,25,average,keep,1,4-160 × Nsasagatebo,13.55,meets,0.9,37.8
+Masoro,25,average,keep,2,K513261 × 2005-034,12.75,meets,2.0,36.4
+Masoro,25,average,keep,3,Otada 24 × Ukerewe,12.0,meets,5.1,36.5
+Masoro,25,average,exclude,1,4-160 × Nsasagatebo,13.55,meets,0.9,37.8
+Masoro,25,average,exclude,2,K513261 × 2005-034,12.75,meets,2.0,36.4
+Masoro,25,average,exclude,3,Otada 24 × Ukerewe,12.0,meets,5.1,36.5
+Masoro,25,both,keep,1,4-160 × Nsasagatebo,13.55,meets,0.9,37.8
+Masoro,25,both,keep,2,K513261 × 2005-034,12.75,meets,2.0,36.4
+Masoro,25,both,keep,3,Otada 24 × Ukerewe,12.0,meets,5.1,36.5
+Masoro,25,both,exclude,1,4-160 × Nsasagatebo,13.55,meets,0.9,37.8
+Masoro,25,both,exclude,2,K513261 × 2005-034,12.75,meets,2.0,36.4
+Masoro,25,both,exclude,3,Otada 24 × Ukerewe,12.0,meets,5.1,36.5
+Masoro,30,yield,keep,1,4-160 × Nsasagatebo,13.55,meets,0.9,37.8
+Masoro,30,yield,keep,2,K513261 × 2005-034,12.75,meets,2.0,36.4
+Masoro,30,yield,keep,3,Otada 24 × Ukerewe,12.0,meets,5.1,36.5
+Masoro,30,yield,exclude,1,Nsasagatebo × 8-1038,16.8,absent,,
+Masoro,30,yield,exclude,2,4-160 × Nsasagatebo,13.55,meets,0.9,37.8
+Masoro,30,yield,exclude,3,K513261 × 2005-034,12.75,meets,2.0,36.4
+Masoro,30,average,keep,1,4-160 × Nsasagatebo,13.55,meets,0.9,37.8
+Masoro,30,average,keep,2,K513261 × 2005-034,12.75,meets,2.0,36.4
+Masoro,30,average,keep,3,Otada 24 × Ukerewe,12.0,meets,5.1,36.5
+Masoro,30,average,exclude,1,4-160 × Nsasagatebo,13.55,meets,0.9,37.8
+Masoro,30,average,exclude,2,K513261 × 2005-034,12.75,meets,2.0,36.4
+Masoro,30,average,exclude,3,Otada 24 × Ukerewe,12.0,meets,5.1,36.5
+Masoro,30,both,keep,1,4-160 × Nsasagatebo,13.55,meets,0.9,37.8
+Masoro,30,both,keep,2,K513261 × 2005-034,12.75,meets,2.0,36.4
+Masoro,30,both,keep,3,8-1038 × 2005-034,10.65,meets,2.6,35.0
+Masoro,30,both,exclude,1,4-160 × Nsasagatebo,13.55,meets,0.9,37.8
+Masoro,30,both,exclude,2,K513261 × 2005-034,12.75,meets,2.0,36.4
+Masoro,30,both,exclude,3,8-1038 × 2005-034,10.65,meets,2.6,35.0
+Masoro,35,yield,keep,1,4-160 × Nsasagatebo,13.55,meets,0.9,37.8
+Masoro,35,yield,keep,2,K513261 × 2005-034,12.75,meets,2.0,36.4
+Masoro,35,yield,keep,3,Otada 24 × Ukerewe,12.0,meets,5.1,36.5
+Masoro,35,yield,exclude,1,Nsasagatebo × 8-1038,16.8,absent,,
+Masoro,35,yield,exclude,2,4-160 × Nsasagatebo,13.55,meets,0.9,37.8
+Masoro,35,yield,exclude,3,K513261 × 2005-034,12.75,meets,2.0,36.4
+Masoro,35,average,keep,1,,,empty,,
+Masoro,35,average,keep,2,,,empty,,
+Masoro,35,average,keep,3,,,empty,,
+Masoro,35,average,exclude,1,,,empty,,
+Masoro,35,average,exclude,2,,,empty,,
+Masoro,35,average,exclude,3,,,empty,,
+Masoro,35,both,keep,1,,,empty,,
+Masoro,35,both,keep,2,,,empty,,
+Masoro,35,both,keep,3,,,empty,,
+Masoro,35,both,exclude,1,,,empty,,
+Masoro,35,both,exclude,2,,,empty,,
+Masoro,35,both,exclude,3,,,empty,,
+Rubona,25,yield,keep,1,Nsasagatebo × Otada 24,14.35,meets,1.4,32.4
+Rubona,25,yield,keep,2,K513261 × Nsasagatebo,9.8,meets,4.2,37.4
+Rubona,25,yield,keep,3,Ukerewe × K513261,7.800000000000001,meets,10.3,32.9
+Rubona,25,yield,exclude,1,Nsasagatebo × Otada 24,14.35,meets,1.4,32.4
+Rubona,25,yield,exclude,2,8-1038 × K513261,13.3,meets,6.3,36.8
+Rubona,25,yield,exclude,3,K513261 × Nsasagatebo,9.8,meets,4.2,37.4
+Rubona,25,average,keep,1,Nsasagatebo × Otada 24,14.35,meets,1.4,32.4
+Rubona,25,average,keep,2,K513261 × Nsasagatebo,9.8,meets,4.2,37.4
+Rubona,25,average,keep,3,Ukerewe × K513261,7.800000000000001,meets,10.3,32.9
+Rubona,25,average,exclude,1,Nsasagatebo × Otada 24,14.35,meets,1.4,32.4
+Rubona,25,average,exclude,2,K513261 × Nsasagatebo,9.8,meets,4.2,37.4
+Rubona,25,average,exclude,3,Ukerewe × K513261,7.800000000000001,meets,10.3,32.9
+Rubona,25,both,keep,1,Nsasagatebo × Otada 24,14.35,meets,1.4,32.4
+Rubona,25,both,keep,2,Ukerewe × K513261,7.800000000000001,meets,10.3,32.9
+Rubona,25,both,keep,3,Ukerewe × 8-1038,7.4,meets,10.4,32.3
+Rubona,25,both,exclude,1,Nsasagatebo × Otada 24,14.35,meets,1.4,32.4
+Rubona,25,both,exclude,2,Ukerewe × K513261,7.800000000000001,meets,10.3,32.9
+Rubona,25,both,exclude,3,Ukerewe × 8-1038,7.4,meets,10.4,32.3
+Rubona,30,yield,keep,1,Nsasagatebo × Otada 24,14.35,meets,1.4,32.4
+Rubona,30,yield,keep,2,K513261 × Nsasagatebo,9.8,meets,4.2,37.4
+Rubona,30,yield,keep,3,Ukerewe × K513261,7.800000000000001,meets,10.3,32.9
+Rubona,30,yield,exclude,1,Nsasagatebo × Otada 24,14.35,meets,1.4,32.4
+Rubona,30,yield,exclude,2,8-1038 × K513261,13.3,meets,6.3,36.8
+Rubona,30,yield,exclude,3,K513261 × Nsasagatebo,9.8,meets,4.2,37.4
+Rubona,30,average,keep,1,Nsasagatebo × Otada 24,14.35,meets,1.4,32.4
+Rubona,30,average,keep,2,Ukerewe × K513261,7.800000000000001,meets,10.3,32.9
+Rubona,30,average,keep,3,Ukerewe × 8-1038,7.4,meets,10.4,32.3
+Rubona,30,average,exclude,1,Nsasagatebo × Otada 24,14.35,meets,1.4,32.4
+Rubona,30,average,exclude,2,Ukerewe × K513261,7.800000000000001,meets,10.3,32.9
+Rubona,30,average,exclude,3,Ukerewe × 8-1038,7.4,meets,10.4,32.3
+Rubona,30,both,keep,1,Ukerewe × 8-1038,7.4,meets,10.4,32.3
+Rubona,30,both,keep,2,K513261 × 2005-034,6.95,meets,13.6,31.4
+Rubona,30,both,keep,3,Otada 24 × 4-160,6.9,meets,8.8,31.2
+Rubona,30,both,exclude,1,Ukerewe × 8-1038,7.4,meets,10.4,32.3
+Rubona,30,both,exclude,2,K513261 × 2005-034,6.95,meets,13.6,31.4
+Rubona,30,both,exclude,3,Otada 24 × 4-160,6.9,meets,8.8,31.2
+Rubona,35,yield,keep,1,Nsasagatebo × Otada 24,14.35,below,1.4,32.4
+Rubona,35,yield,keep,2,K513261 × Nsasagatebo,9.8,meets,4.2,37.4
+Rubona,35,yield,keep,3,Ukerewe × K513261,7.800000000000001,below,10.3,32.9
+Rubona,35,yield,exclude,1,Nsasagatebo × Otada 24,14.35,below,1.4,32.4
+Rubona,35,yield,exclude,2,8-1038 × K513261,13.3,meets,6.3,36.8
+Rubona,35,yield,exclude,3,K513261 × Nsasagatebo,9.8,meets,4.2,37.4
+Rubona,35,average,keep,1,K513261 × 2005-034,6.95,below,13.6,31.4
+Rubona,35,average,keep,2,4-160 × Nsasagatebo,5.3500000000000005,below,17.3,32.9
+Rubona,35,average,keep,3,Ukerewe × 2005-034,5.1,below,7.0,33.8
+Rubona,35,average,exclude,1,K513261 × 2005-034,6.95,below,13.6,31.4
+Rubona,35,average,exclude,2,4-160 × Nsasagatebo,5.3500000000000005,below,17.3,32.9
+Rubona,35,average,exclude,3,Ukerewe × 2005-034,5.1,below,7.0,33.8
+Rubona,35,both,keep,1,Ukerewe × 2005-034,5.1,below,7.0,33.8
+Rubona,35,both,keep,2,,,empty,,
+Rubona,35,both,keep,3,,,empty,,
+Rubona,35,both,exclude,1,Ukerewe × 2005-034,5.1,below,7.0,33.8
+Rubona,35,both,exclude,2,,,empty,,
+Rubona,35,both,exclude,3,,,empty,,
