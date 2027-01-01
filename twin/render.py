@@ -34,7 +34,7 @@ def render(out=OUT):
     planner=(field/'index.html').read_text().replace('/*LIBRARY*/',program)
     planner=planner.replace('/*APP*/',(field/'ui.js').read_text()).replace('/*STYLE*/',(field/'style.css').read_text())
     planner=planner.replace('@TREE@',f'https://github.com/bionicles/sweetpotato/tree/v{version}')
-    dataset=json.dumps(dict(version=version,local=json.loads((out/'SP14/study.json').read_text()),calendar=rows(out/'SP13/calendar.csv'),screening=rows(out/'SP12/summary.csv'),missed=rows(out/'SP12/missed.csv'),**pack(out)),separators=(',',':')).replace('<',r'\u003c')
+    dataset=json.dumps(dict(version=version,stations=json.loads(Path('evidence/trials/carolina.json').read_text())['groups'],local=json.loads((out/'SP14/study.json').read_text()),calendar=rows(out/'SP13/calendar.csv'),screening=rows(out/'SP12/summary.csv'),missed=rows(out/'SP12/missed.csv'),**pack(out)),separators=(',',':')).replace('<',r'\u003c')
     (docs/'index.html').write_text(planner.replace('@VERSION@',version).replace('/*DATA*/',dataset))
 
 

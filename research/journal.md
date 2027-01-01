@@ -122,3 +122,21 @@ The [comparison](charleston.md) gave a warning for planning. Automatic watering 
 41 tests passed. Replacing all weather from 2019 onward changed the reporting totals but left every earlier-weather estimate unchanged. Checked 84 possible shortlists and both tied options. Verified all 180 estimates against the intended outcomes and checked the error summaries. The full replay matched 80 files. Rechecked both pages after clarifying the date search description.
 
 The offline planner exercised selecting and replacing lines, changing the weeding budget, the rain-only plan, two consecutive harvests and review downloads. Automated accessibility checks passed on tested screens at 320, 390 and 1,280 pixels across system light and dark settings. The earlier reader passed at 390 and 1,380 pixels. Reviewed both new pages of the 30-page report. Next, test repeated lines against more independent seasons, preserving field management, outcome units and timing.
+
+### 26 · 1 January 2027 · Eight years of North Carolina station trials
+
+Read the [SweetPotatoBase policy](https://sweetpotatobase.org/usage_policy) and identified 16 trials that specified 50-foot plots. Reviewed the trial descriptions and part of the first season before recording [SP-15](SP15.md). No Charleston site appeared in that study list. Kept North Carolina State University's plot data outside the public repository. Archived derived station summaries, study references and an input fingerprint.
+
+Matched 464 planned plots and 33 unique line identifiers. All had four planned plots per line within a station and year. Eight plots lacked both weights. After checking completeness and comparison roles, defined separate checks for incomplete lines and candidates alone. After computing results, found one grade discrepancy in study 1543 and added a fourth check. No weights were corrected. Held results left the complete-line error comparison unchanged.
+
+### 27 · One forecast cannot answer every question
+
+The [two-station comparison](carolina.md) found the longer site average had the smallest average commercial miss, 14.55 kg per plot. Repeating the same line missed by 17.16. Comparing candidates alone nearly erased that advantage. Giving every candidate result equal weight reversed it. A rule adapting to earlier performance did not beat the longer average. The earlier Charleston result compared a single previous year with a line’s own weight. These experiments can coexist.
+
+The second question was which line to keep. Prior local commercial weight selected the later leader in all seven candidate-only comparisons with a choice. This striking result uses only a subset of returning lines and overlapping years. Of 69 earlier complete candidate results, 42 had no complete match. We cannot infer how unobserved alternatives would have performed. Do not use the result to eliminate follow-up trials.
+
+### 28 · Version 0.9.0 verification
+
+A second retrieval matched the source fingerprint and all 128 site summaries. The separate arithmetic audit used exact fractions and name matching to check the 84 primary commercial forecast rows and all 13 one-line choices. Tests covered a changed future season, a missing year, zero weight, ties, partial lines and same-year exclusion. All 45 unit tests passed.
+
+During the long replay the running process still held the old list of browser modules when the new history reader was added. It stopped at the calendar check. Restarted the field analyses in a fresh process using the already regenerated simulation files. All 84 archived outputs matched byte for byte. Reviewed both new print pages and corrected a clipped mobile menu. The app keeps the separate history file out of the active plan. Earlier records with measured areas and planning dates now support a second forecast comparison using up to three years. The underlying yield model has not been refitted.

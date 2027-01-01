@@ -71,7 +71,7 @@ function recordTools(data,M){
    return obs.map(r=>{
      const line=result.selected.find(x=>x.id===r.id),truth=r.status==='missing'?null:plotRate(r,'pounds');
      const sorted=truth===null?null:plotRate(r,'passed');
-     return {...r,truth,sorted,last:line.last,forecast:line.gross,gradeForecast:line.gross*line.grade,dmForecast:line.dm,
+     return {...r,truth,sorted,recent:result.recent,last:line.last,forecast:line.gross,gradeForecast:line.gross*line.grade,dmForecast:line.dm,
              base:result.p.yield,error:truth===null?null:Math.abs(line.gross-truth),
              simpleError:truth===null?null:Math.abs(result.p.yield-truth)}
    })
@@ -104,7 +104,7 @@ function recordTools(data,M){
      }
      s.version='0.7.0'
    }
-   if(s.version==='0.7.0')s.version='0.8.0';
+   if(['0.7.0','0.8.0'].includes(s.version))s.version='0.9.0';
    require(s.version===data.version&&typeof s.quality==='string'&&typeof s.demo==='boolean'&&Array.isArray(s.completed)&&s.completed.length<=99,'Open a saved plan from version '+data.version+'.');
    const roster=s.demo?M.lines:rosterCSV('line,markers\n'+csv(s.roster.map(r=>[r.id,r.markers===null?'':r.markers.join('')])));
    require(JSON.stringify(roster)===JSON.stringify(s.roster),'The line registry has changed.');
@@ -133,5 +133,5 @@ function recordTools(data,M){
      'DESCRIPTION:'+j.role+' / '+j.hours+' staff hours','END:VEVENT']);
    return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sweetpotato//Planner//EN',...items,'END:VCALENDAR',''].join('\r\n')
  }
- return {quality,work,check,csv,rosterCSV,template,observations,score,delivery,ledger,restore,ical}
+ return {history:historyTools(formats),quality,work,check,csv,rosterCSV,template,observations,score,delivery,ledger,restore,ical}
 }

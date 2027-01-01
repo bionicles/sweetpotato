@@ -1,6 +1,6 @@
 # What would make the planner a verified twin?
 
-Version 0.8.0 · Read this before using an output for a program decision.
+Version 0.9.0 · Read this before using an output for a program decision.
 
 A credible twin needs a real counterpart, a way of keeping its records current and an independent test that the forecasts improve decisions. This software passes a narrower test. It can take a trial from an initial plan to a matched harvest and into a new season. The first local check found substantial misses. We have no independent test on later plots. A file import is never evidence of institutional affiliation.
 
@@ -10,12 +10,13 @@ A credible twin needs a real counterpart, a way of keeping its records current a
 |---|---|---|
 | Inputs | Published numerical rows and station data in the repository. Daily values checked against 210 monthly summaries. | Rounding, zero coding, unobserved management differences, station versus field conditions. |
 | Charleston | [SP-14](charleston.md) checked 96 table entries with their group labels against a local study. Compared 180 estimates with 36 line outcomes in 2019. Automatic watering overestimated every line’s marketable yield. | The forecasts reuse one site and one later year. The study watered and graded differently. No plot histories, measured daily applications or independent forecast dates. |
+| North Carolina | [SP-15](carolina.md) matched 464 listed plots to the source, with eight missing harvests. Compared six forecasts. Checked grade totals, identifier consistency and dependence on which lines returned. | Plot area, receipt date and reasons for missing follow-up are unknown. These historical station comparisons cannot validate local irrigation, genetic effects or delivered weight. |
 | Inheritance | Six-copy calculation checked on identical and opposite parents. Candidate variety compared with the Python implementation. | Missing chromosome relationships, double reduction (inheriting copies descended from the same chromosome), fertility and local variant effects. |
 | Decisions | Same 35 weather histories and constraints for every choice. Checks on land, peak hours, costs, no available water, empty feasible sets and known reference plans. | Favorable guesses can cause a plan to win. No independent comparison of selected plans. |
 | Buyer requirements | [SP-12](quality.md) checked choices across sites. Tests cover missing values, mixed methods, signed color readings, conflicting plots, cutoff dates and empty shortlists. | Local choice of requirements, completeness, future accuracy and the cost of dropping useful lines remain unknown. |
 | Operations | [SP-13](operations.md) checked invented schedules, equipment conflicts, staff limits, field overlaps, stock windows and calendar files. | No independent team, machine or inventory ledger. No real bookings. A date change could affect yield or quality. |
 | Records | Synthetic trial round trip with a saved plan, failed crop, unmeasured plot, invalid weights and a later season. Date ordering and delayed availability checked. | The app cannot know if the plan was saved before harvest or if someone changed IDs outside the program. |
-| Prediction checks | Same-plot comparison against last year’s line average. Absolute errors for total and graded weights and dry matter. Probability score only with full accepted weights at the planned areas. | Missing delivery lots can bias the sample. Calibration needs independent seasons with a range of conditions. |
+| Prediction checks | Same-plot comparison against last year’s line average and up to three years of site averages. Absolute errors for total and graded weights and dry matter. Probability score only with full accepted weights at the planned areas. | Missing delivery lots can bias the sample. Calibration needs independent seasons with a range of conditions. |
 | Access | Keyboard-operable controls, local files, screen-size checks and automated accessibility checks with system light and dark colors. | Automated checks cannot establish full accessibility. Test with a screen reader, bright sunlight, field gloves and users who prefer other languages. |
 
 ## What to collect first

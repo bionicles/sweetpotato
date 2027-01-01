@@ -28,6 +28,7 @@
 <a href="#audit">Check the evidence</a></div></div>
 <div id="limits"></div>
 <a class="localLink" href="#local"><span><small>From the Charleston field trials · 2018–19</small><b>Which three lines would you keep?</b></span><span aria-hidden="true">→</span></a>
+<a class="moreYears" href="#stations"><span><small>North Carolina · 464 plots over eight seasons</small><b>How much can last year tell us?</b></span><span aria-hidden="true">→</span></a>
 <div class="cols">
 <div class="sheet"><h2>Set up the trial</h2>
 <p>One comparison line and three candidates. A line is a set of plants tracked under one name. The comparison stays in every plan.</p>
@@ -195,16 +196,57 @@
 <p>Use <b>ok</b> for a harvest, <b>failed</b> with two zero weights for a lost crop, or <b>missing</b> with blank measurements. Record total pounds, pounds passing the first sort and optional dry matter percent. In the last column, record pounds accepted at delivery if known. Include a zero there for a failed plot. The target chance can be checked only with every final weight at the planned plot sizes. Use a decimal point and no thousands separators. Keep every row, including plots you could not measure.</p>
 <div class="actions"><button class="light" data-save="plots">Blank plot sheet</button><button data-load="plots">Check completed sheet</button></div>
 <div id="review" role="status"></div></div>
-<div class="sheet"><h2>3. Track earlier seasons</h2><p>Check the model against reusing each line’s last harvest. Both estimates appear in the forecast download before you enter the next result.</p><div id="historyCheck"></div>
+<div class="sheet"><h2>3. Track earlier seasons</h2><p>Compare the model with each line’s previous harvest and the site average over up to three earlier years. The site estimate gives each complete line equal weight within a year, then averages the years. All three estimates appear in the forecast download before the next harvest.</p><div id="historyCheck"></div>
 <button class="light" data-save="agreement" id="saveComparison">Save plot comparisons</button><div id="log"></div>
 <p class="small">Only earlier records at this site available before the planning date influence estimates. Each measured plot counts once. The starting guess has the weight of three plots by default. Averages mix past growing conditions. This simple update cannot isolate inherited effects.</p></div>
+<a class="historyLink" href="#stations">Compare forecasts across eight North Carolina seasons or try your own history</a>
 <input id="file" type="file" hidden>
+</section>
+<section id="stations" hidden>
+<div class="eyebrow">Forecast check · Repeated field trials</div>
+<h1>How much can last year tell us?</h1>
+<p id="stationNote">At two North Carolina stations, using up to three years of site averages gave the smallest average miss for commercial weight across complete records. That estimate gives every line the same value. To choose between lines, their own earlier results still helped.</p>
+<div class="sheet">
+<h2 id="stationSource"></h2>
+<div class="fields">
+<label>What should we predict?<select id="stationTrait"><option value="commercial">Commercial weight</option><option value="total">Total root weight</option></select></label>
+<label>Which results should count?<select id="stationMode"><option value="complete">Complete lines</option><option value="test">Candidates only</option><option value="partial">Allow missing plots</option><option value="grades">Hold disputed grade</option></select></label>
+</div>
+<div id="stationCounts" role="status"></div>
+<p class="small">A match means the same line at the same site in two consecutive years. The same line can count several times. Commercial weight means roots classified for sale. A buyer may accept less.</p>
+<div class="actions"><button class="light" id="stationClear" hidden>Restore North Carolina</button><button id="stationExport" data-save="lineReview" hidden>Save my line predictions</button></div>
+</div>
+<div class="cols">
+<div class="sheet"><h2>How much will we harvest?</h2><div id="stationScores"></div></div>
+<div><div class="sheet"><h2>Which line should we keep?</h2><div id="stationPairs"></div></div>
+<div class="sheet"><h2>Why change the records?</h2>
+<p>Complete lines have a weight for every listed plot. Candidates only leaves standard comparison varieties out of scoring. Site averages still include them. Allow missing plots uses any available weights for a line.</p>
+<p>In one North Carolina plot the commercial weight and the sum of its three grades differ by 10.06 kg. Holding that grade drops that line for that site and year. The matched results in North Carolina stayed the same.</p></div></div>
+</div>
+<div class="sheet">
+<h2>Check the comparisons</h2>
+<details><summary>How each method works</summary>
+<p>We predict each returning line’s average plot weight. We assume earlier weights were available before the new season. We average errors across lines at a site, then give each site and year combination equal weight.</p>
+<p><b>Site average</b> gives each eligible line last year one vote. <b>Same line</b> repeats the line’s own local result. <b>Half of each</b> averages those two. <b>Line across sites</b> averages last year’s results for that line wherever measured.</p>
+<p><b>Up to three years</b> averages available annual site averages in the preceding three calendar years. <b>Best so far</b> uses the method with the smallest average miss across all earlier tests. It starts with Site average. A tie favors the first method in this explanation.</p>
+<p>Average miss ignores the direction of the error. Repeated plots share growing conditions. These comparisons cannot establish how well the Charleston watering model works.</p></details>
+<details><summary>Errors by site and year in kilograms</summary><div id="stationDetails"></div></details>
+<details><summary>Which results were missing?</summary><div id="stationCoverage"></div></details>
+</div>
+<div class="sheet"><h2>Test your own trial history</h2>
+<p>Compare similar plots of the same size across seasons. Use one row per plot, including missing results. We cannot detect omitted rows. Use the same grading rules and line names throughout. Keep measurements in kilograms. Only compare years where earlier results were available in time.</p>
+<p class="small">Download the invented example to see the columns. Give each plot a unique name within its site and year. Label comparison varieties <b>check</b> and candidates <b>test</b>. A blank means missing. Zero means you measured zero. Use simple names without commas, starting with a letter or digit.</p>
+<div class="actions"><button class="light" data-save="history">Example history</button><button data-load="history">Check a history file</button></div>
+<p class="small">This file stays in this tab. It does not change your plan or saved records. Use <a href="#records">Records</a> for forecasts made with your own planning dates.</p></div>
+<div class="sheet"><h2>Where the example comes from</h2>
+<p>North Carolina State University’s Advanced Yield Trials at Clinton and Cunningham, 2008–2015, from <a href="https://sweetpotatobase.org/usage_policy">SweetPotatoBase</a>. The descriptions say 50-foot plots. Harvested area is uncertain. The weights cannot establish yield per acre. These public data may change.</p>
+<div class="actions"><a href="@TREE@/research/carolina.md">Read the study</a><a href="@TREE@/reports/SP15">Results</a><a href="@TREE@/evidence/trials">Sources</a><a href="#local">Charleston study</a></div></div>
 </section>
 <section id="local" hidden>
 <div class="eyebrow">Charleston, South Carolina · 2018 and 2019</div>
 <h1>Which three lines would you keep?</h1>
 <p>At the U.S. Vegetable Laboratory, the three lines with the highest share of roots free of visible insect damage in 2018 had the highest marketable yields in 2019. Picking by marketable yield itself kept only one of those three. Two seasons cannot tell us whether that pattern will repeat.</p>
-<div class="localStrip" id="localFact"></div>
+<div class="localStrip" id="localFact"></div><a class="historyLink" href="#stations">Compare forecasts across eight North Carolina seasons or try your own history</a>
 <p class="small">These are published averages for nine lines, each a group of plants tracked under one name. They stay separate from your trial. <a href="#plan">Return to your plan</a></p>
 <div class="cols">
 <div class="sheet"><h2>Choose using the first year</h2>
@@ -264,6 +306,7 @@
 </section>
 <section id="audit" hidden>
 <h1>What can we trust?</h1>
+<div class="sheet"><h2>Can last year predict next year?</h2><p>We checked 464 plots at two North Carolina stations. A longer average helped with harvest planning. Choosing between lines needs a different test.</p><a class="historyLink" href="#stations">Compare forecasts across eight North Carolina seasons or try your own history</a></div>
 <div class="sheet"><h2>Two seasons at the Charleston lab</h2><p>We checked estimates against nine lines in a published trial. Last year’s marketable weight predicted the next year better than either watering scenario. The results cover a single change of season.</p><a href="#local">Try the Charleston comparison</a></div>
 <div class="sheet"><h2>Still a planning model</h2>
 <p>The app can follow a named trial across seasons when you load records. It has no live connection to Clemson or the U.S. Department of Agriculture. No independent local study confirms these predictions. It cannot yet serve as a verified digital twin, a model kept in step with a real program and checked against later outcomes.</p>
@@ -293,7 +336,7 @@
 <p>The first comparison uses the previous year as a simple guess. The drought check uses other lines’ average drought yield. The site checks use the average across other sites. Smaller errors are better. Each check tests just one idea, without validating the complete planner.</p>
 <a href="@TREE@/evidence/trials">Data sources and permissions</a> · <a href="@TREE@/reports/SP11/external.csv">Individual predictions</a></div>
 <div class="sheet"><h2>Where the starting numbers come from</h2><div id="assumptions"></div></div>
-<div class="sheet"><h2>Repeat the work</h2><p>Save your plan and open it with this same version. The same settings and records give the same results. All research data are bundled with the app. To use the planner offline, download its single HTML file, a webpage you can open in a browser.</p><div class="actions"><a href="./index.html" download="sweetpotato-planner.html">Offline planner</a><a href="@TREE@">Code and setup</a><a href="@TREE@/research/field.md">Model guide</a><a href="./research.pdf">Printable report</a><a href="research.html#check">Earlier studies</a></div></div>
+<div class="sheet"><h2>Repeat the work</h2><p>Save your plan and open it with this same version. The same settings and records give the same results. The app includes the numbers used by its charts. North Carolina plot records stay at the source. To use the planner offline, download its single HTML file, a webpage you can open in a browser.</p><div class="actions"><a href="./index.html" download="sweetpotato-planner.html">Offline planner</a><a href="@TREE@">Code and setup</a><a href="@TREE@/research/field.md">Model guide</a><a href="./research.pdf">Printable report</a><a href="research.html#check">Earlier studies</a></div></div>
 </section>
 <footer><span>Sweetpotato · @VERSION@</span><a href="research.html#farm">Grower questions and calculator</a><a href="@TREE@/field/manifest.json">All assumptions and gaps</a></footer>
 </main>

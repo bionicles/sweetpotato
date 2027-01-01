@@ -213,3 +213,21 @@ assert.equal(compareHarvests(t.score(r,all)).n,0);
 assert.equal(reviewFile(repeated,t.csv).trim().split('\n').length,13);
 const v7=structuredClone(state);v7.version='0.7.0';
 assert.deepEqual(t.restore(JSON.stringify(v7)),state);
+assert.deepEqual(t.restore(JSON.stringify({...state,version:'0.8.0'})),state);
+const seasonEstimate=recentSite(next,all,m.cutoff(next));
+near(seasonEstimate.total,all.reduce((s,o)=>s+plotRate(o,'pounds'),0)/all.length);
+assert.equal(recentSite({...next,year:2031},all,'2031-04-01'),null);
+assert.equal(recentSite(next,all.map(o=>({...o,available:m.cutoff(next)})),m.cutoff(next)),null);
+const twoYears=all.concat(all.map(o=>({...o,plot:o.plot.replace('2027','2026'),pounds:o.pounds*2})));
+near(recentSite(next,twoYears,m.cutoff(next)).total,seasonEstimate.total*1.5);
+const fake=t.history.example(),checkHistory=transferStudy();
+assert.equal(t.history.parse(fake).length,64);
+for(const invalid of [fake.replace('test','check'),fake.replace('Farm A','<b>'),fake.replace('Farm A','farm a'),
+ fake.replace('2022','202.2'),fake+fake.split('\r\n')[1],fake.replace('Line 1','-cmd'),fake.replace(/,\d+,\d+\r\n/,',1,2\r\n')])
+ assert.throws(()=>t.history.parse(invalid));
+const zero=t.history.parse(fake.replace(/,\d+,\d+\r\n/,',0,0\r\n'))[0];
+assert.equal(zero.commercial,0);
+const demoRows=t.history.parse(fake).map(r=>({...r,value:r.commercial}));
+const output=checkHistory.collect(demoRows),evaluation=checkHistory.evaluate(output.cells);
+assert.equal(evaluation.n,24);
+assert.equal(t.history.predictions(output.detail,evaluation.choices,checkHistory.labels).trim().split('\n').length,25);

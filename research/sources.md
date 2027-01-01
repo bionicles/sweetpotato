@@ -44,3 +44,7 @@ The planner adds [October](../evidence/october.dly) from the same archived stati
 ```sh
 LC_ALL=C grep -E '^USW00013880(199[1-9]|20[01][0-9]|202[0-5])10(PRCP|TMAX)' USW00013880.dly > october.dly
 ```
+
+## Repeated North Carolina harvests
+
+The [NCSU study directory and checks](../evidence/trials/README.md#north-carolina-advanced-yield-trials) describe 16 trials at two stations, their data-use policy and a source-level replay. NCSU is North Carolina State University. The [analysis](carolina.md) uses public breeding records, which may include preliminary data. These records are separate from the statewide statistics used in SP-11. We did not find a peer-reviewed validation of these particular forecasts. The source provides weight, plot identity, line and check status. We still lack the actual forecast, measurement release dates, reason each candidate did or did not return, local water history and accepted delivery quantity.

@@ -136,3 +136,11 @@ Here “synthetic” or “in silico” means made by computer simulation. A **d
 * **Comparison letters** group averages within one year and measurement. A shared letter means the authors' test did not detect a difference using their 5% cutoff for evidence against equal averages. It cannot prove two results are equal.
 * **Average bias** is the average prediction minus the average measurement. Positive means too high overall. **Mean absolute error** averages the size of each miss, ignoring its direction so high and low errors cannot cancel.
 * **Break-even weight** is how much more you must sell at the stated price to cover the extra cost. Divide extra cost by price per unit.
+
+### Comparing harvest histories
+
+* **Check variety** means a line included as a standard for comparison. A candidate is a line being tested. Returning lines appear at the same site in two consecutive years.
+* **Site-year** means one location in one year. Each location contributes as many of these as it has usable test years.
+* **Net plot weight** means the weight harvested from the portion counted in the trial. Commercial weight is the portion graded for sale by the trial.
+* **Adaptive forecast** means a method that changes with experience. Here it uses the smallest average error seen before a test year. All locations in the test year wait until the following year to influence the choice.
+* **Sensitivity check** repeats an analysis while changing one assumption. Here we check whether candidate-only scoring, incomplete lines or one disputed grade change the conclusion.

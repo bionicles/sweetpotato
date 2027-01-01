@@ -5,7 +5,7 @@ import subprocess
 
 
 def field_library():
-    modules=('quality','operations','cases','model','records','landscape','nursery','tradeoffs','buyer','workview','charleston','review')
+    modules=('quality','operations','cases','model','records','landscape','nursery','tradeoffs','buyer','workview','charleston','review','transfer','stations')
     return '\n'.join(Path('field',f'{name}.js').read_text() for name in modules)
 
 

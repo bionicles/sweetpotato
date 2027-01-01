@@ -1,8 +1,10 @@
 # Sweetpotato · Plan a breeding trial
 
-[**Open the planner**](https://bionicles.github.io/sweetpotato/) · [Trial guide](research/field.md) · [Validation audit](research/validation.md) · [Assumptions and gaps](field/manifest.json) · [Research and calculator](https://bionicles.github.io/sweetpotato/research.html) · [Printable report](reports/research.pdf) · [Reproduction](#reproduce-v080)
+[**Open the planner**](https://bionicles.github.io/sweetpotato/) · [Trial guide](research/field.md) · [Validation audit](research/validation.md) · [Assumptions and gaps](field/manifest.json) · [Research and calculator](https://bionicles.github.io/sweetpotato/research.html) · [Printable report](reports/research.pdf) · [Reproduction](#reproduce-v090)
 
-**Version 0.8.0 is a scenario planner with manual updates.** A digital twin should track the state of a specific real program and demonstrate reliable predictions on new data. We have no verified connection to a Charleston breeding program or independent test on a future season. None of these results represents an endorsement, release recommendation, food safety decision or prediction of commercial gain.
+**Version 0.9.0 is a scenario planner with manual updates.** A digital twin should track the state of a specific real program and demonstrate reliable predictions on new data. We have no verified connection to a Charleston breeding program or independent test on a future season. None of these results represents an endorsement, release recommendation, food safety decision or prediction of commercial gain.
+
+**Should we plan around last year's harvest?** [Test a trial history](https://bionicles.github.io/sweetpotato/#stations). We checked eight years of trials at two North Carolina stations. Using up to three years of site averages missed commercial weight by 14.55 kilograms per plot on average. Repeating the same line's previous result missed by 17.16. The longer average gives every line the same prediction, so it cannot tell you which one to keep. Of 95 prior line results, 44 had no complete follow-up. [Read how that affects the comparison](research/carolina.md).
 
 **Did the model beat last year's harvest in Charleston?** [Try the nine lines](https://bionicles.github.io/sweetpotato/#local) from a [published USDA and Clemson study](https://doi.org/10.1017/wet.2022.99). For 2019 marketable yield, the average miss was 3,136 kilograms per hectare using each line’s 2018 result, 3,247 using the rain-only model and 6,460 with automatic watering. The study used a different watering schedule and grading time. See the [comparison](research/charleston.md) and [180 estimates](reports/SP14/predictions.csv). Compare your own forecasts in Records over two consecutive harvests.
 
@@ -71,14 +73,14 @@ Two experiments each evaluated 24 rounds of choosing eight of 48 simulated candi
 * [SP-01 results](reports/) and [SP-02 results](reports/SP02/) include every development and validation run, averaged trajectories, world-level differences and decision summaries. The [Blood audit](blood/README.md) checks paired sums in a separate language.
 * [Glossary](research/glossary.md) defines crop science, statistics and software terms. The site works offline from [docs/index.html](docs/index.html) with no remote code or data requests.
 
-## Reproduce v0.8.0
+## Reproduce v0.9.0
 
 For SP-10 alone, run `python3 -m twin.islands.study development`, `python3 -m twin.islands.study validation`, `python3 -m twin.islands.analysis` and `python3 -m twin.islands.delay` in sequence after setup in a disposable copy. These write to reports/SP10. The full replay below keeps the archived results separate.
 
 Use Git, Node.js 24.22 for the JavaScript tests, g++ 14.2.0 with C++17 support, Python 3.12.14 and the pinned numerical packages. The tested computer ran 64-bit Debian Linux. Run these commands from a fresh directory. The file check verifies the downloaded copy. The replay rebuilds the evidence in a separate folder and compares it with the archived results.
 
 ```sh
-git clone --branch v0.8.0 --depth 1 https://github.com/bionicles/sweetpotato.git
+git clone --branch v0.9.0 --depth 1 https://github.com/bionicles/sweetpotato.git
 cd sweetpotato
 sha256sum -c SHA256SUMS
 python3 -m venv .venv
@@ -88,11 +90,11 @@ python3 -m unittest discover -s checks -v
 OPENBLAS_NUM_THREADS=1 python3 -m checks.replay
 ```
 
-Exact reproduction covers 80 files including arrays, tables, decisions and both web pages. Arithmetic libraries and processor differences can affect the last digits. Investigate differences before citing results. Checksums identify file changes relative to this version. They cannot establish scientific validity.
+Exact reproduction covers 84 files including arrays, tables, decisions and both web pages. Arithmetic libraries and processor differences can affect the last digits. Investigate differences before citing results. Checksums identify file changes relative to this version. They cannot establish scientific validity.
 
 **Optional report checks.** Install `requirements-reports.txt` in the same environment. The tested setup used Chromium 156 at `/usr/bin/chromium`, Playwright 1.62.0, Pandoc 3.1.11.1 and Liberation fonts. Run `python3 -m checks.planner` for local file and layout tests. Install optional accessibility checks first with `npm install --prefix .build/a11y axe-core@4.10.3`. Run `python3 -m checks.browser` to exercise the earlier interactive report offline and `python3 -m checks.print_report` to reprint the study manuscripts. PDF metadata and screenshots can vary by device and date. Check the archived files before reprinting. See [Blood instructions](blood/README.md) for the optional independent calculation.
 
-To regenerate SP-11 through SP-14 and the two pages, run `python3 -m twin.field`, `python3 -m twin.requirements`, `python3 -m twin.calendar`, `python3 -m twin.charleston` and `python3 -m twin.render` from the repository root. These commands replace the SP-11 summary, its table of predictions, three SP-12 tables, the SP-13 calendar comparison, seven SP-14 files and both web pages. They use the published extracts in this repository. The standalone planner requires no server, cookies, account or data submission. Save both pages and the report together for offline navigation.
+To regenerate SP-11 through SP-15 and the two pages, run `python3 -m twin.field`, `python3 -m twin.requirements`, `python3 -m twin.calendar`, `python3 -m twin.charleston`, `python3 -m twin.carolina` and `python3 -m twin.render` from the repository root. These commands replace the SP-11 summary, its table of predictions, three SP-12 tables, the SP-13 calendar comparison, seven SP-14 files, four SP-15 tables and both web pages. The offline replay uses the archived inputs, including North Carolina site summaries. [Source check instructions](evidence/trials/README.md#north-carolina-advanced-yield-trials) explain how to recheck the public records independently. The standalone planner requires no server, cookies, account or data submission. Save both pages and the report together for offline navigation.
 
 ### How to read the data
 
@@ -110,4 +112,4 @@ SP-01 and SP-02 use independent simulated populations for development and valida
 
 ### Version history and updates
 
-The [SP-14 plan](research/SP14.md) is in `6750460`. The SP-13 plan is in `6f0e2ab` and its follow-up in `dd16d38`. The SP-12 plan is in `87a2918` and its exploratory follow-up in `af333ab`. The SP-01 design was recorded at `920efc0` and its choice at `b97e38b`. The SP-02 design and choice are `13523cb` and `30fda85`. The SP-04 comparison and amendment are `0b37abc` and `57f6a5d`. The long-run plan and training locks are `af1efdf` and `8f8e0ef`. Additional prospective checks were defined in `b09d45e`, `6780061` and `feff106`. The release tag identifies the complete analysis and public page. Before publishing a new version, update VERSION and the dated interpretation, rerun the checks, review the changed assumptions, refresh SHA256SUMS, create a new tag and publish only the checked docs directory to the gh-pages branch. Keep prior study locks and release tags intact.
+The [SP-15 plan](research/SP15.md) was recorded in `f4c389c` with two sensitivity checks in `6ea05c0` and a later grade check in `19e6cc9`. The [SP-14 plan](research/SP14.md) is in `6750460`. The SP-13 plan is in `6f0e2ab` and its follow-up in `dd16d38`. The SP-12 plan is in `87a2918` and its exploratory follow-up in `af333ab`. The SP-01 design was recorded at `920efc0` and its choice at `b97e38b`. The SP-02 design and choice are `13523cb` and `30fda85`. The SP-04 comparison and amendment are `0b37abc` and `57f6a5d`. The long-run plan and training locks are `af1efdf` and `8f8e0ef`. Additional prospective checks were defined in `b09d45e`, `6780061` and `feff106`. The release tag identifies the complete analysis and public page. Before publishing a new version, update VERSION and the dated interpretation, rerun the checks, review the changed assumptions, refresh SHA256SUMS, create a new tag and publish only the checked docs directory to the gh-pages branch. Keep prior study locks and release tags intact.

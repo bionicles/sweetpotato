@@ -148,14 +148,16 @@ function save(name,text,type='text/csv'){
 }
 const planName=()=>state.p.site+'-'+state.p.year;
 function forecast(){
- const p=state.p,r=result,table=[['version','site','season','plant','harvest','line','expected_lb_acre','first_sort_lb_acre','dry_pct','accepted_lb_acre','target_lb_acre','probability','p10','p90','prior_total_lb_acre','prior_first_sort_lb_acre']];
+ const p=state.p,r=result,table=[['version','site','season','plant','harvest','line','expected_lb_acre','first_sort_lb_acre','dry_pct','accepted_lb_acre','target_lb_acre','probability','p10','p90','prior_total_lb_acre','prior_first_sort_lb_acre','site_total_lb_acre','site_first_sort_lb_acre']];
  for(const row of r.selected){
-   table.push([state.version,p.site,p.year,M.plant(p),M.harvest(p),row.id,row.gross,row.grade*row.gross,row.dm,row.paid,'','','','',row.last?.total,row.last?.sorted])
+   table.push([state.version,p.site,p.year,M.plant(p),M.harvest(p),row.id,row.gross,row.grade*row.gross,row.dm,row.paid,'','','','',row.last?.total,row.last?.sorted,r.recent?.total,r.recent?.sorted])
  }
- table.push([state.version,p.site,p.year,M.plant(p),M.harvest(p),'All plots','','','',r.paid,p.minSale,r.prob,r.low,r.high,'','']);
+ table.push([state.version,p.site,p.year,M.plant(p),M.harvest(p),'All plots','','','',r.paid,p.minSale,r.prob,r.low,r.high,'','','','']);
  save(planName()+'-forecast.csv',R.csv(table))
 }
 const downloads={forecast,
+ history:()=>save('example-history.csv',R.history.example()),
+ lineReview:()=>stations.download(),
  agreement:()=>save(planName()+'-comparison.csv',reviewFile(reviewed,R.csv)),
  commitments:()=>save(planName()+'-bookings.csv',R.work.write(state.p,M.work.commitments(state.p,result.jobs,result.land,result.area))),
  entries:()=>save(planName()+'-entries.csv',R.work.write(state.p,state.p.book.rows)),
@@ -216,10 +218,11 @@ function preview(text){
 }
 $('file').onchange=safely(async e=>{
  const f=e.target.files[0];if(!f)return;
- $('review').innerHTML='';pending=null;
+ if(jobFile!=='history'){$('review').innerHTML='';pending=null}
  const limit=jobFile==='plan'?12000000:2000000;
  if(f.size>limit)throw Error('Use a file smaller than '+limit/1000000+' MB.');
  const text=await f.text();
+ if(jobFile==='history'){stations.load(text);notify('Historical comparison updated.');$('stationSource').parentElement.scrollIntoView({block:'center'});return}
  if(jobFile==='bookings'){
    const book=R.work.parse(text,state.p,state.roster);
    change({...state.p,book},'Added bookings to this season. Review conflicts.');return
@@ -284,15 +287,15 @@ function navigate(){
  if(['farm','selection','earlier','weather','check','calculator'].includes(id)){
    location.replace('research.html#'+id);return
  }
- const key=['plan','trials','jobs','records','audit','local'].includes(id)?id:'plan';
- $('site').textContent=key==='local'?'Published field study':state.p.site+' · '+state.p.year;
+ const key=['plan','trials','jobs','records','audit','local','stations'].includes(id)?id:'plan';
+ $('site').textContent=['local','stations'].includes(key)?'Historical comparison':state.p.site+' · '+state.p.year;
  document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==key);
- document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+(key==='local'?'audit':key))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+(['local','stations'].includes(key)?'audit':key))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(!dirty&&!workDirty)notify('');
  document.title=$(key).querySelector('h1').textContent+' · Sweetpotato';
  window.scrollTo(0,0);
  if(location.hash)$('main').focus({preventScroll:true})
 }
 window.addEventListener('hashchange',navigate);
-const updateBuyer=buyerPanel(),updateWork=workPanel();
+const updateBuyer=buyerPanel(),updateWork=workPanel(),stations=stationView();
 render();evidence();measured();requirementsStudy();charlestonView();navigate()

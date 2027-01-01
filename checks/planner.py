@@ -27,6 +27,37 @@ def upload(page,which,text):
     request.value.set_files(dict(name=file,mimeType='text/plain',buffer=text.encode()))
 
 
+def station_check(page,width,theme):
+    open_tab(page,'audit')
+    page.locator('#audit .historyLink').click()
+    page.locator('#stations').wait_for(state='visible')
+    assert page.evaluate('document.body.scrollWidth<=innerWidth')
+    assert '14.55' in page.inner_text('#stationScores')
+    assert '80.48' in page.inner_text('#stationPairs')
+    page.screenshot(path=str(WORK/f'stations-{width}-{theme}.png'))
+    page.select_option('#stationMode','test')
+    assert '12.86' in page.inner_text('#stationScores')
+    page.select_option('#stationMode','partial')
+    assert '14.89' in page.inner_text('#stationScores')
+    page.select_option('#stationTrait','total')
+    assert '13.30' in page.inner_text('#stationScores')
+    page.select_option('#stationMode','grades')
+    assert '12.65' in page.inner_text('#stationScores')
+    if AXE.exists():
+        assert not page.evaluate('''async()=> (await axe.run(document,{runOnly:{
+          type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']
+          }})).violations.map(x=>[x.id,x.nodes.map(n=>n.target).slice(0,5)])''')
+    example=download(page,'history')
+    upload(page,'history',example)
+    page.locator('#stationExport').wait_for(state='visible')
+    assert len(download(page,'lineReview').splitlines())==25
+    upload(page,'history',example+example.splitlines()[1]+'\n')
+    page.wait_for_function("document.querySelector('#notice').textContent.includes('Repeated plot')")
+    page.click('#stationClear')
+    assert '14.55' in page.inner_text('#stationScores')
+    open_tab(page,'plan')
+
+
 def local_check(page,width,theme):
     page.set_default_timeout(12000)
     page.locator('.localLink').click()
@@ -239,7 +270,9 @@ def exercise(page):
     page.locator('#plan').wait_for(state='visible')
     assert '2028' in page.inner_text('#site')
     open_tab(page,'records')
-    assert 'prior_total_lb_acre' in download(page,'forecast')
+    forecast=download(page,'forecast')
+    assert 'prior_total_lb_acre' in forecast and 'site_total_lb_acre' in forecast
+    assert all(len(r.split(','))==18 for r in forecast.splitlines())
     template=download(page,'plots').strip().splitlines()
     second='\n'.join([template[0]]+[s[:-5]+'2028-10-03,ok,50,40,31,36' for s in template[1:]])
     upload(page,'plots',second)
@@ -275,6 +308,7 @@ with sync_playwright() as pw:
                   type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']
                   }})).violations.map(x=>[x.id,x.nodes.map(n=>n.target).slice(0,5)])""")
                 assert not violations,(name,theme,violations)
+        station_check(page,width,theme)
         local_check(page,width,theme)
         page.goto('about:blank')
         page.set_content(Path('docs/index.html').read_text())

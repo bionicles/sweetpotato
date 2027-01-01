@@ -93,7 +93,7 @@ function makePlanner(data) {
  function run(p,roster,history,screen){
    if(p.buyer.rules.length&&!screen)throw Error('Check the quality requirements before ranking lines.');
    const weather=histories(p),res=resources(p,weather);
-   const rows=roster.map(l=>predict(p,l,history,weather));
+   const rows=roster.map(l=>predict(p,l,history,weather)),recent=recentSite(p,history,cutoff(p));
    return picks=>{
      const pool=roster.filter(l=>picks.includes(l.id));
      if(pool.length!==3||pool.includes(roster[0]))throw Error('Select three distinct lines beside the comparison.');
@@ -111,7 +111,7 @@ function makePlanner(data) {
      }
      if(stats&&stats.variety<p.minVariety)risks.push('The three lines fall below the genetic variety minimum.');
      if(!stats&&p.minVariety>0)risks.push('Genetic counts are missing. Supply them or set the minimum to zero.');
-     return {p:{...p,picks},weather,rows,selected,series,paid,dry,net,stats,stock,shortages,...res,risks,...distribution(p,series)}
+     return {p:{...p,picks},recent,weather,rows,selected,series,paid,dry,net,stats,stock,shortages,...res,risks,...distribution(p,series)}
    }
  }
  function search(p,roster,history,screen){

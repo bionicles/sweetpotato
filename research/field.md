@@ -1,6 +1,6 @@
 # Is this a digital twin of a breeding program?
 
-**Field planner · version 0.8.0 · 1 January 2027**
+**Field planner · version 0.9.0 · 1 January 2027**
 
 The earlier software was a selection experiment. It could test how to choose parents over many simulated generations. It had no record of a particular farm's plants, field work or actual harvests.
 
@@ -12,7 +12,7 @@ The new planner can track one trial across seasons from local files. It can gene
 2. In Trials, set optional [buyer requirements](quality.md) and choose three lines beside the comparison. A line is a group of plants tracked under one name. A block is a group of four plots. Each line appears once per block. Shuffle before printing labels. Do not shuffle after associating a plot with planted material.
 3. In Jobs, set the planning date. Check stock, other bookings, closures and team absences. A staff hour is one person's work for one hour. Review the [work calendar](operations.md) before downloading it. The app cannot book resources.
 4. In Records, save the plan and export the forecast and blank plot sheet. Keep an independent dated copy before planting. The files stay on the device unless you share them. Files contain names and farm information. Store them appropriately. Closing the page loses unsaved work.
-5. Reopen the original plan before loading results. Compare the errors with those from reusing last year’s harvest, then advance to the next season and save again. Review the [gap list and assumptions](https://bionicles.github.io/sweetpotato/#audit) as evidence arrives.
+5. Reopen the original plan before loading results. Compare with last year and the [three-year site estimate](carolina.md), then advance to the next season and save again. Review the [gap list and assumptions](https://bionicles.github.io/sweetpotato/#audit) as evidence arrives.
 
 ### A decision boundary
 

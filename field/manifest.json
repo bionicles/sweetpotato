@@ -365,7 +365,7 @@
     [
       "Yield and dry matter",
       "Partial",
-      "Two Charleston seasons allow a historical test on nine line averages. No independent later plots, local dry matter series or delivery weights.",
+      "Nine lines have published Charleston averages over two years. A second check used 464 North Carolina plots across eight years. No independent later Charleston plots, local dry matter series or delivery weights.",
       "Repeated local yields, checks, root weights and drying methods",
       "Beat a simple comparison on future farms and years."
     ],
@@ -591,6 +591,7 @@
     "screenStudy": "SP-12 thresholds of 25%, 30% and 35% dry matter are illustrative guesses. No buyer requirements are active by default. The site study differs from the app’s local years and cannot estimate its error rate.",
     "calendar": "One trial uses separate ordered days for each job. Staff limits are pooled hours across teams. One of each listed machine is assumed available unless booked. Field space is required from three days before planting through harvest inclusive. Flexible work is off by default. Moving an allowed job leaves expected yield and cost unchanged. Earliest dates break ties after minimizing number of changes and total distance. Default planning date is April 1, the earliest possible work day for May 1 planting. Only earlier imported plot and quality results are used. The user supplies intended bookings and inventory as known at that decision. Durations have two decimal places and round up once to the next tenth of an hour.",
     "supply": "A slip is a young plant for setting out. The example needs 50 per plot regardless of area, set by the user. Availability means free counts after other commitments, inclusive of both dates, with no losses. Stock checks are off by default. Missing lines have zero usable stock when checked. No stock movements are inferred from the nursery illustration.",
+    "stationStudy": "SP-15 assumes equal-size plots, consistent grading and access to all earlier harvests before each test year. A site-year counts once. No weight-to-area conversion. Eight missing weights and one disputed grade are explicit. The separate history file never changes the plan.",
     "localStudy": "Wadl and colleagues, 2023, DOI 10.1017/wet.2022.99. Annual averages from 2018 and 2019, with four field replicates. Approximate grade comparison only. Treating a line average as a starting value and using 1991–2018 airport weather are retrospective analysis choices. The two watering options do not reproduce measured field watering."
   },
   "traits": {

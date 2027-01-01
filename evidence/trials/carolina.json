@@ -1,0 +1,4502 @@
+{
+  "digest": "4a1c5da11d63eeb692759e3eaaeefbfe708be1f9dbb18fabc891e548452d98ad",
+  "flagged": [
+    {
+      "study": 1543,
+      "plot": "242458",
+      "gap": 10.06
+    }
+  ],
+  "studies": [
+    {
+      "study": 1410,
+      "name": "08ADYT0006CUN",
+      "year": 2008,
+      "site": "Cunningham",
+      "planned": 24
+    },
+    {
+      "study": 1411,
+      "name": "08ADYT0008HCR",
+      "year": 2008,
+      "site": "Clinton",
+      "planned": 32
+    },
+    {
+      "study": 1428,
+      "name": "09ADYT0008CUN",
+      "year": 2009,
+      "site": "Cunningham",
+      "planned": 32
+    },
+    {
+      "study": 1429,
+      "name": "09ADYT0008HCR",
+      "year": 2009,
+      "site": "Clinton",
+      "planned": 32
+    },
+    {
+      "study": 1447,
+      "name": "10ADYT0005CUN",
+      "year": 2010,
+      "site": "Cunningham",
+      "planned": 20
+    },
+    {
+      "study": 1448,
+      "name": "10ADYT0005HCR",
+      "year": 2010,
+      "site": "Clinton",
+      "planned": 20
+    },
+    {
+      "study": 1464,
+      "name": "11ADYT0007CUN",
+      "year": 2011,
+      "site": "Cunningham",
+      "planned": 28
+    },
+    {
+      "study": 1465,
+      "name": "11ADYT0007HCR",
+      "year": 2011,
+      "site": "Clinton",
+      "planned": 28
+    },
+    {
+      "study": 1478,
+      "name": "12ADYT0008CUN",
+      "year": 2012,
+      "site": "Cunningham",
+      "planned": 32
+    },
+    {
+      "study": 1479,
+      "name": "12ADYT0008HCR",
+      "year": 2012,
+      "site": "Clinton",
+      "planned": 32
+    },
+    {
+      "study": 1498,
+      "name": "13ADYT0008CUN",
+      "year": 2013,
+      "site": "Cunningham",
+      "planned": 32
+    },
+    {
+      "study": 1499,
+      "name": "13ADYT0008HCR",
+      "year": 2013,
+      "site": "Clinton",
+      "planned": 32
+    },
+    {
+      "study": 1521,
+      "name": "14ADYT0007HCR",
+      "year": 2014,
+      "site": "Clinton",
+      "planned": 28
+    },
+    {
+      "study": 1522,
+      "name": "14ADYT0008CUN",
+      "year": 2014,
+      "site": "Cunningham",
+      "planned": 32
+    },
+    {
+      "study": 1543,
+      "name": "15ADYT0007HCR",
+      "year": 2015,
+      "site": "Clinton",
+      "planned": 28
+    },
+    {
+      "study": 1544,
+      "name": "15ADYT0008CUN",
+      "year": 2015,
+      "site": "Cunningham",
+      "planned": 32
+    }
+  ],
+  "groups": {
+    "commercial_grades": [
+      {
+        "site": "Clinton",
+        "year": 2008,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 0,
+        "present": 8,
+        "n": 0,
+        "scores": null,
+        "selection": null
+      },
+      {
+        "site": "Cunningham",
+        "year": 2008,
+        "plots": 24,
+        "planned": 6,
+        "missing": 0,
+        "complete": 6,
+        "prior": 0,
+        "present": 6,
+        "n": 0,
+        "scores": null,
+        "selection": null
+      },
+      {
+        "site": "Clinton",
+        "year": 2009,
+        "plots": 32,
+        "planned": 8,
+        "missing": 1,
+        "complete": 7,
+        "prior": 8,
+        "present": 7,
+        "n": 4,
+        "scores": {
+          "site": {
+            "miss": 48.38718749999999,
+            "bias": -48.38718749999999
+          },
+          "line": {
+            "miss": 39.074999999999996,
+            "bias": -39.074999999999996
+          },
+          "blend": {
+            "miss": 43.73109374999999,
+            "bias": -43.73109374999999
+          },
+          "both": {
+            "miss": 33.356562499999995,
+            "bias": -33.356562499999995
+          },
+          "recent": {
+            "miss": 48.38718749999999,
+            "bias": -48.38718749999999
+          }
+        },
+        "selection": {
+          "line": 123.315,
+          "both": 123.315,
+          "random": 99.30125,
+          "highest": 123.315
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2009,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 6,
+        "present": 8,
+        "n": 5,
+        "scores": {
+          "site": {
+            "miss": 10.538000000000004,
+            "bias": -6.854666666666676
+          },
+          "line": {
+            "miss": 3.9960000000000035,
+            "bias": -3.425
+          },
+          "blend": {
+            "miss": 6.2765,
+            "bias": -5.1398333333333355
+          },
+          "both": {
+            "miss": 9.593499999999997,
+            "bias": -7.932500000000002
+          },
+          "recent": {
+            "miss": 10.538000000000004,
+            "bias": -6.854666666666676
+          }
+        },
+        "selection": {
+          "line": 87.0375,
+          "both": 87.0375,
+          "random": 75.4105,
+          "highest": 87.0375
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2010,
+        "plots": 20,
+        "planned": 5,
+        "missing": 0,
+        "complete": 5,
+        "prior": 7,
+        "present": 5,
+        "n": 1,
+        "scores": {
+          "site": {
+            "miss": 29.518214285714272,
+            "bias": 29.518214285714272
+          },
+          "line": {
+            "miss": 38.2125,
+            "bias": 38.2125
+          },
+          "blend": {
+            "miss": 33.86535714285714,
+            "bias": 33.86535714285714
+          },
+          "both": {
+            "miss": 28.619999999999997,
+            "bias": 28.619999999999997
+          },
+          "recent": {
+            "miss": 10.549888392857135,
+            "bias": 10.549888392857135
+          }
+        },
+        "selection": null
+      },
+      {
+        "site": "Cunningham",
+        "year": 2010,
+        "plots": 20,
+        "planned": 5,
+        "missing": 0,
+        "complete": 5,
+        "prior": 8,
+        "present": 5,
+        "n": 2,
+        "scores": {
+          "site": {
+            "miss": 14.44125,
+            "bias": 11.450937499999998
+          },
+          "line": {
+            "miss": 16.8325,
+            "bias": 16.38
+          },
+          "blend": {
+            "miss": 15.636875,
+            "bias": 13.915468749999999
+          },
+          "both": {
+            "miss": 21.62875,
+            "bias": 21.17625
+          },
+          "recent": {
+            "miss": 14.44125,
+            "bias": 10.209010416666661
+          }
+        },
+        "selection": {
+          "line": 45.1475,
+          "both": 45.1475,
+          "random": 59.588750000000005,
+          "highest": 74.03
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2011,
+        "plots": 28,
+        "planned": 7,
+        "missing": 1,
+        "complete": 6,
+        "prior": 5,
+        "present": 6,
+        "n": 3,
+        "scores": {
+          "site": {
+            "miss": 18.251166666666666,
+            "bias": -18.251166666666666
+          },
+          "line": {
+            "miss": 17.250000000000004,
+            "bias": -17.250000000000004
+          },
+          "blend": {
+            "miss": 17.750583333333335,
+            "bias": -17.750583333333335
+          },
+          "both": {
+            "miss": 13.202500000000002,
+            "bias": -13.202500000000002
+          },
+          "recent": {
+            "miss": 7.164907738095242,
+            "bias": -7.164907738095242
+          }
+        },
+        "selection": {
+          "line": 71.0475,
+          "both": 68.0325,
+          "random": 71.50416666666666,
+          "highest": 75.4325
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2011,
+        "plots": 28,
+        "planned": 7,
+        "missing": 0,
+        "complete": 7,
+        "prior": 5,
+        "present": 7,
+        "n": 3,
+        "scores": {
+          "site": {
+            "miss": 17.437333333333328,
+            "bias": -17.437333333333328
+          },
+          "line": {
+            "miss": 18.50916666666667,
+            "bias": -18.50916666666667
+          },
+          "blend": {
+            "miss": 17.973249999999997,
+            "bias": -17.973249999999997
+          },
+          "both": {
+            "miss": 22.556666666666672,
+            "bias": -22.556666666666672
+          },
+          "recent": {
+            "miss": 13.186159722222214,
+            "bias": -13.186159722222214
+          }
+        },
+        "selection": {
+          "line": 93.39,
+          "both": 70.3875,
+          "random": 80.85833333333333,
+          "highest": 93.39
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2012,
+        "plots": 32,
+        "planned": 8,
+        "missing": 2,
+        "complete": 6,
+        "prior": 6,
+        "present": 6,
+        "n": 6,
+        "scores": {
+          "site": {
+            "miss": 10.097361111111118,
+            "bias": 6.262083333333346
+          },
+          "line": {
+            "miss": 13.747083333333336,
+            "bias": 6.262083333333336
+          },
+          "blend": {
+            "miss": 10.403472222222227,
+            "bias": 6.262083333333339
+          },
+          "both": {
+            "miss": 13.664166666666672,
+            "bias": 13.531666666666668
+          },
+          "recent": {
+            "miss": 11.394621693121692,
+            "bias": 9.441932539682535
+          }
+        },
+        "selection": {
+          "line": 68.75,
+          "both": 68.75,
+          "random": 60.02,
+          "highest": 75.32000000000001
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2012,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 7,
+        "present": 8,
+        "n": 7,
+        "scores": {
+          "site": {
+            "miss": 7.717908163265308,
+            "bias": -0.9439285714285778
+          },
+          "line": {
+            "miss": 5.786071428571437,
+            "bias": -0.9439285714285737
+          },
+          "blend": {
+            "miss": 6.173010204081639,
+            "bias": -0.9439285714285737
+          },
+          "both": {
+            "miss": 7.701071428571431,
+            "bias": -7.175000000000002
+          },
+          "recent": {
+            "miss": 11.663322704081624,
+            "bias": -11.593937499999987
+          }
+        },
+        "selection": {
+          "line": 100.975,
+          "both": 100.975,
+          "random": 84.14928571428571,
+          "highest": 100.975
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2013,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 6,
+        "present": 8,
+        "n": 2,
+        "scores": {
+          "site": {
+            "miss": 23.678749999999994,
+            "bias": -23.678749999999994
+          },
+          "line": {
+            "miss": 11.663749999999993,
+            "bias": -11.663749999999993
+          },
+          "blend": {
+            "miss": 17.671249999999993,
+            "bias": -17.671249999999993
+          },
+          "both": {
+            "miss": 2.941874999999989,
+            "bias": -2.941874999999989
+          },
+          "recent": {
+            "miss": 23.847055555555542,
+            "bias": -23.847055555555542
+          }
+        },
+        "selection": {
+          "line": 85.3,
+          "both": 82.0975,
+          "random": 83.69874999999999,
+          "highest": 85.3
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2013,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 8,
+        "present": 8,
+        "n": 3,
+        "scores": {
+          "site": {
+            "miss": 18.962291666666665,
+            "bias": 18.962291666666665
+          },
+          "line": {
+            "miss": 22.142500000000013,
+            "bias": 22.142500000000013
+          },
+          "blend": {
+            "miss": 20.55239583333334,
+            "bias": 20.55239583333334
+          },
+          "both": {
+            "miss": 16.327916666666678,
+            "bias": 16.327916666666678
+          },
+          "recent": {
+            "miss": 11.887327380952378,
+            "bias": 11.887327380952378
+          }
+        },
+        "selection": {
+          "line": 65.79249999999999,
+          "both": 66.4925,
+          "random": 64.96333333333332,
+          "highest": 66.4925
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2014,
+        "plots": 28,
+        "planned": 7,
+        "missing": 2,
+        "complete": 5,
+        "prior": 8,
+        "present": 5,
+        "n": 3,
+        "scores": {
+          "site": {
+            "miss": 10.417604166666658,
+            "bias": -5.972812499999994
+          },
+          "line": {
+            "miss": 9.399999999999999,
+            "bias": -3.4016666666666637
+          },
+          "blend": {
+            "miss": 5.367968749999998,
+            "bias": -4.687239583333327
+          },
+          "both": {
+            "miss": 8.289583333333335,
+            "bias": -7.726250000000003
+          },
+          "recent": {
+            "miss": 11.082858796296287,
+            "bias": -7.968576388888882
+          }
+        },
+        "selection": {
+          "line": 73.1,
+          "both": 73.1,
+          "random": 72.1175,
+          "highest": 83.77499999999999
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2014,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 8,
+        "present": 8,
+        "n": 5,
+        "scores": {
+          "site": {
+            "miss": 23.967562499999996,
+            "bias": -23.967562499999996
+          },
+          "line": {
+            "miss": 24.3835,
+            "bias": -24.3835
+          },
+          "blend": {
+            "miss": 24.17553125,
+            "bias": -24.17553125
+          },
+          "both": {
+            "miss": 17.777499999999996,
+            "bias": -17.777499999999996
+          },
+          "recent": {
+            "miss": 14.26337202380952,
+            "bias": -6.852860119047611
+          }
+        },
+        "selection": {
+          "line": 87.9875,
+          "both": 106.19749999999999,
+          "random": 81.86099999999999,
+          "highest": 106.19749999999999
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2015,
+        "plots": 28,
+        "planned": 7,
+        "missing": 3,
+        "complete": 4,
+        "prior": 5,
+        "present": 4,
+        "n": 2,
+        "scores": {
+          "site": {
+            "miss": 9.084999999999997,
+            "bias": 5.58349999999999
+          },
+          "line": {
+            "miss": 5.177499999999998,
+            "bias": 3.744999999999994
+          },
+          "blend": {
+            "miss": 7.131249999999998,
+            "bias": 4.664249999999985
+          },
+          "both": {
+            "miss": 11.871875,
+            "bias": 11.871875
+          },
+          "recent": {
+            "miss": 9.084999999999997,
+            "bias": 0.2843958333333241
+          }
+        },
+        "selection": {
+          "line": 74.5325,
+          "both": 74.5325,
+          "random": 65.4475,
+          "highest": 74.5325
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2015,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 8,
+        "present": 8,
+        "n": 5,
+        "scores": {
+          "site": {
+            "miss": 9.000624999999994,
+            "bias": 8.75537499999999
+          },
+          "line": {
+            "miss": 14.045999999999996,
+            "bias": 14.045999999999996
+          },
+          "blend": {
+            "miss": 11.400687499999998,
+            "bias": 11.400687499999998
+          },
+          "both": {
+            "miss": 12.6875,
+            "bias": 10.997499999999997
+          },
+          "recent": {
+            "miss": 6.224770833333335,
+            "bias": 1.3771458333333186
+          }
+        },
+        "selection": {
+          "line": 69.84,
+          "both": 69.84,
+          "random": 73.22150000000002,
+          "highest": 82.59
+        }
+      }
+    ],
+    "commercial_complete": [
+      {
+        "site": "Clinton",
+        "year": 2008,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 0,
+        "present": 8,
+        "n": 0,
+        "scores": null,
+        "selection": null
+      },
+      {
+        "site": "Cunningham",
+        "year": 2008,
+        "plots": 24,
+        "planned": 6,
+        "missing": 0,
+        "complete": 6,
+        "prior": 0,
+        "present": 6,
+        "n": 0,
+        "scores": null,
+        "selection": null
+      },
+      {
+        "site": "Clinton",
+        "year": 2009,
+        "plots": 32,
+        "planned": 8,
+        "missing": 1,
+        "complete": 7,
+        "prior": 8,
+        "present": 7,
+        "n": 4,
+        "scores": {
+          "site": {
+            "miss": 48.38718749999999,
+            "bias": -48.38718749999999
+          },
+          "line": {
+            "miss": 39.074999999999996,
+            "bias": -39.074999999999996
+          },
+          "blend": {
+            "miss": 43.73109374999999,
+            "bias": -43.73109374999999
+          },
+          "both": {
+            "miss": 33.356562499999995,
+            "bias": -33.356562499999995
+          },
+          "recent": {
+            "miss": 48.38718749999999,
+            "bias": -48.38718749999999
+          }
+        },
+        "selection": {
+          "line": 123.315,
+          "both": 123.315,
+          "random": 99.30125,
+          "highest": 123.315
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2009,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 6,
+        "present": 8,
+        "n": 5,
+        "scores": {
+          "site": {
+            "miss": 10.538000000000004,
+            "bias": -6.854666666666676
+          },
+          "line": {
+            "miss": 3.9960000000000035,
+            "bias": -3.425
+          },
+          "blend": {
+            "miss": 6.2765,
+            "bias": -5.1398333333333355
+          },
+          "both": {
+            "miss": 9.593499999999997,
+            "bias": -7.932500000000002
+          },
+          "recent": {
+            "miss": 10.538000000000004,
+            "bias": -6.854666666666676
+          }
+        },
+        "selection": {
+          "line": 87.0375,
+          "both": 87.0375,
+          "random": 75.4105,
+          "highest": 87.0375
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2010,
+        "plots": 20,
+        "planned": 5,
+        "missing": 0,
+        "complete": 5,
+        "prior": 7,
+        "present": 5,
+        "n": 1,
+        "scores": {
+          "site": {
+            "miss": 29.518214285714272,
+            "bias": 29.518214285714272
+          },
+          "line": {
+            "miss": 38.2125,
+            "bias": 38.2125
+          },
+          "blend": {
+            "miss": 33.86535714285714,
+            "bias": 33.86535714285714
+          },
+          "both": {
+            "miss": 28.619999999999997,
+            "bias": 28.619999999999997
+          },
+          "recent": {
+            "miss": 10.549888392857135,
+            "bias": 10.549888392857135
+          }
+        },
+        "selection": null
+      },
+      {
+        "site": "Cunningham",
+        "year": 2010,
+        "plots": 20,
+        "planned": 5,
+        "missing": 0,
+        "complete": 5,
+        "prior": 8,
+        "present": 5,
+        "n": 2,
+        "scores": {
+          "site": {
+            "miss": 14.44125,
+            "bias": 11.450937499999998
+          },
+          "line": {
+            "miss": 16.8325,
+            "bias": 16.38
+          },
+          "blend": {
+            "miss": 15.636875,
+            "bias": 13.915468749999999
+          },
+          "both": {
+            "miss": 21.62875,
+            "bias": 21.17625
+          },
+          "recent": {
+            "miss": 14.44125,
+            "bias": 10.209010416666661
+          }
+        },
+        "selection": {
+          "line": 45.1475,
+          "both": 45.1475,
+          "random": 59.588750000000005,
+          "highest": 74.03
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2011,
+        "plots": 28,
+        "planned": 7,
+        "missing": 1,
+        "complete": 6,
+        "prior": 5,
+        "present": 6,
+        "n": 3,
+        "scores": {
+          "site": {
+            "miss": 18.251166666666666,
+            "bias": -18.251166666666666
+          },
+          "line": {
+            "miss": 17.250000000000004,
+            "bias": -17.250000000000004
+          },
+          "blend": {
+            "miss": 17.750583333333335,
+            "bias": -17.750583333333335
+          },
+          "both": {
+            "miss": 13.202500000000002,
+            "bias": -13.202500000000002
+          },
+          "recent": {
+            "miss": 7.164907738095242,
+            "bias": -7.164907738095242
+          }
+        },
+        "selection": {
+          "line": 71.0475,
+          "both": 68.0325,
+          "random": 71.50416666666666,
+          "highest": 75.4325
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2011,
+        "plots": 28,
+        "planned": 7,
+        "missing": 0,
+        "complete": 7,
+        "prior": 5,
+        "present": 7,
+        "n": 3,
+        "scores": {
+          "site": {
+            "miss": 17.437333333333328,
+            "bias": -17.437333333333328
+          },
+          "line": {
+            "miss": 18.50916666666667,
+            "bias": -18.50916666666667
+          },
+          "blend": {
+            "miss": 17.973249999999997,
+            "bias": -17.973249999999997
+          },
+          "both": {
+            "miss": 22.556666666666672,
+            "bias": -22.556666666666672
+          },
+          "recent": {
+            "miss": 13.186159722222214,
+            "bias": -13.186159722222214
+          }
+        },
+        "selection": {
+          "line": 93.39,
+          "both": 70.3875,
+          "random": 80.85833333333333,
+          "highest": 93.39
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2012,
+        "plots": 32,
+        "planned": 8,
+        "missing": 2,
+        "complete": 6,
+        "prior": 6,
+        "present": 6,
+        "n": 6,
+        "scores": {
+          "site": {
+            "miss": 10.097361111111118,
+            "bias": 6.262083333333346
+          },
+          "line": {
+            "miss": 13.747083333333336,
+            "bias": 6.262083333333336
+          },
+          "blend": {
+            "miss": 10.403472222222227,
+            "bias": 6.262083333333339
+          },
+          "both": {
+            "miss": 13.664166666666672,
+            "bias": 13.531666666666668
+          },
+          "recent": {
+            "miss": 11.394621693121692,
+            "bias": 9.441932539682535
+          }
+        },
+        "selection": {
+          "line": 68.75,
+          "both": 68.75,
+          "random": 60.02,
+          "highest": 75.32000000000001
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2012,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 7,
+        "present": 8,
+        "n": 7,
+        "scores": {
+          "site": {
+            "miss": 7.717908163265308,
+            "bias": -0.9439285714285778
+          },
+          "line": {
+            "miss": 5.786071428571437,
+            "bias": -0.9439285714285737
+          },
+          "blend": {
+            "miss": 6.173010204081639,
+            "bias": -0.9439285714285737
+          },
+          "both": {
+            "miss": 7.701071428571431,
+            "bias": -7.175000000000002
+          },
+          "recent": {
+            "miss": 11.663322704081624,
+            "bias": -11.593937499999987
+          }
+        },
+        "selection": {
+          "line": 100.975,
+          "both": 100.975,
+          "random": 84.14928571428571,
+          "highest": 100.975
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2013,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 6,
+        "present": 8,
+        "n": 2,
+        "scores": {
+          "site": {
+            "miss": 23.678749999999994,
+            "bias": -23.678749999999994
+          },
+          "line": {
+            "miss": 11.663749999999993,
+            "bias": -11.663749999999993
+          },
+          "blend": {
+            "miss": 17.671249999999993,
+            "bias": -17.671249999999993
+          },
+          "both": {
+            "miss": 2.941874999999989,
+            "bias": -2.941874999999989
+          },
+          "recent": {
+            "miss": 23.847055555555542,
+            "bias": -23.847055555555542
+          }
+        },
+        "selection": {
+          "line": 85.3,
+          "both": 82.0975,
+          "random": 83.69874999999999,
+          "highest": 85.3
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2013,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 8,
+        "present": 8,
+        "n": 3,
+        "scores": {
+          "site": {
+            "miss": 18.962291666666665,
+            "bias": 18.962291666666665
+          },
+          "line": {
+            "miss": 22.142500000000013,
+            "bias": 22.142500000000013
+          },
+          "blend": {
+            "miss": 20.55239583333334,
+            "bias": 20.55239583333334
+          },
+          "both": {
+            "miss": 16.327916666666678,
+            "bias": 16.327916666666678
+          },
+          "recent": {
+            "miss": 11.887327380952378,
+            "bias": 11.887327380952378
+          }
+        },
+        "selection": {
+          "line": 65.79249999999999,
+          "both": 66.4925,
+          "random": 64.96333333333332,
+          "highest": 66.4925
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2014,
+        "plots": 28,
+        "planned": 7,
+        "missing": 2,
+        "complete": 5,
+        "prior": 8,
+        "present": 5,
+        "n": 3,
+        "scores": {
+          "site": {
+            "miss": 10.417604166666658,
+            "bias": -5.972812499999994
+          },
+          "line": {
+            "miss": 9.399999999999999,
+            "bias": -3.4016666666666637
+          },
+          "blend": {
+            "miss": 5.367968749999998,
+            "bias": -4.687239583333327
+          },
+          "both": {
+            "miss": 8.289583333333335,
+            "bias": -7.726250000000003
+          },
+          "recent": {
+            "miss": 11.082858796296287,
+            "bias": -7.968576388888882
+          }
+        },
+        "selection": {
+          "line": 73.1,
+          "both": 73.1,
+          "random": 72.1175,
+          "highest": 83.77499999999999
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2014,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 8,
+        "present": 8,
+        "n": 5,
+        "scores": {
+          "site": {
+            "miss": 23.967562499999996,
+            "bias": -23.967562499999996
+          },
+          "line": {
+            "miss": 24.3835,
+            "bias": -24.3835
+          },
+          "blend": {
+            "miss": 24.17553125,
+            "bias": -24.17553125
+          },
+          "both": {
+            "miss": 17.777499999999996,
+            "bias": -17.777499999999996
+          },
+          "recent": {
+            "miss": 14.26337202380952,
+            "bias": -6.852860119047611
+          }
+        },
+        "selection": {
+          "line": 87.9875,
+          "both": 106.19749999999999,
+          "random": 81.86099999999999,
+          "highest": 106.19749999999999
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2015,
+        "plots": 28,
+        "planned": 7,
+        "missing": 2,
+        "complete": 5,
+        "prior": 5,
+        "present": 5,
+        "n": 2,
+        "scores": {
+          "site": {
+            "miss": 9.084999999999997,
+            "bias": 5.58349999999999
+          },
+          "line": {
+            "miss": 5.177499999999998,
+            "bias": 3.744999999999994
+          },
+          "blend": {
+            "miss": 7.131249999999998,
+            "bias": 4.664249999999985
+          },
+          "both": {
+            "miss": 11.871875,
+            "bias": 11.871875
+          },
+          "recent": {
+            "miss": 9.084999999999997,
+            "bias": 0.2843958333333241
+          }
+        },
+        "selection": {
+          "line": 74.5325,
+          "both": 74.5325,
+          "random": 65.4475,
+          "highest": 74.5325
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2015,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 8,
+        "present": 8,
+        "n": 5,
+        "scores": {
+          "site": {
+            "miss": 9.000624999999994,
+            "bias": 8.75537499999999
+          },
+          "line": {
+            "miss": 14.045999999999996,
+            "bias": 14.045999999999996
+          },
+          "blend": {
+            "miss": 11.400687499999998,
+            "bias": 11.400687499999998
+          },
+          "both": {
+            "miss": 12.6875,
+            "bias": 10.997499999999997
+          },
+          "recent": {
+            "miss": 6.224770833333335,
+            "bias": 1.3771458333333186
+          }
+        },
+        "selection": {
+          "line": 69.84,
+          "both": 69.84,
+          "random": 73.22150000000002,
+          "highest": 82.59
+        }
+      }
+    ],
+    "commercial_partial": [
+      {
+        "site": "Clinton",
+        "year": 2008,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 0,
+        "present": 8,
+        "n": 0,
+        "scores": null,
+        "selection": null
+      },
+      {
+        "site": "Cunningham",
+        "year": 2008,
+        "plots": 24,
+        "planned": 6,
+        "missing": 0,
+        "complete": 6,
+        "prior": 0,
+        "present": 6,
+        "n": 0,
+        "scores": null,
+        "selection": null
+      },
+      {
+        "site": "Clinton",
+        "year": 2009,
+        "plots": 32,
+        "planned": 8,
+        "missing": 1,
+        "complete": 8,
+        "prior": 8,
+        "present": 8,
+        "n": 5,
+        "scores": {
+          "site": {
+            "miss": 50.10493749999999,
+            "bias": -50.10493749999999
+          },
+          "line": {
+            "miss": 38.0485,
+            "bias": -38.0485
+          },
+          "blend": {
+            "miss": 44.07671874999999,
+            "bias": -44.07671874999999
+          },
+          "both": {
+            "miss": 33.541,
+            "bias": -33.541
+          },
+          "recent": {
+            "miss": 50.10493749999999,
+            "bias": -50.10493749999999
+          }
+        },
+        "selection": {
+          "line": 123.315,
+          "both": 123.315,
+          "random": 101.01899999999999,
+          "highest": 123.315
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2009,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 6,
+        "present": 8,
+        "n": 5,
+        "scores": {
+          "site": {
+            "miss": 10.538000000000004,
+            "bias": -6.854666666666676
+          },
+          "line": {
+            "miss": 3.9960000000000035,
+            "bias": -3.425
+          },
+          "blend": {
+            "miss": 6.2765,
+            "bias": -5.1398333333333355
+          },
+          "both": {
+            "miss": 9.593499999999997,
+            "bias": -7.932500000000002
+          },
+          "recent": {
+            "miss": 10.538000000000004,
+            "bias": -6.854666666666676
+          }
+        },
+        "selection": {
+          "line": 87.0375,
+          "both": 87.0375,
+          "random": 75.4105,
+          "highest": 87.0375
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2010,
+        "plots": 20,
+        "planned": 5,
+        "missing": 0,
+        "complete": 5,
+        "prior": 8,
+        "present": 5,
+        "n": 2,
+        "scores": {
+          "site": {
+            "miss": 38.406874999999985,
+            "bias": 38.406874999999985
+          },
+          "line": {
+            "miss": 49.89375,
+            "bias": 49.89375
+          },
+          "blend": {
+            "miss": 44.150312499999984,
+            "bias": 44.150312499999984
+          },
+          "both": {
+            "miss": 36.519375,
+            "bias": 36.519375
+          },
+          "recent": {
+            "miss": 18.24859375,
+            "bias": 18.24859375
+          }
+        },
+        "selection": {
+          "line": 46.315,
+          "both": 46.315,
+          "random": 52.823750000000004,
+          "highest": 59.3325
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2010,
+        "plots": 20,
+        "planned": 5,
+        "missing": 0,
+        "complete": 5,
+        "prior": 8,
+        "present": 5,
+        "n": 2,
+        "scores": {
+          "site": {
+            "miss": 14.44125,
+            "bias": 11.450937499999998
+          },
+          "line": {
+            "miss": 16.8325,
+            "bias": 16.38
+          },
+          "blend": {
+            "miss": 15.636875,
+            "bias": 13.915468749999999
+          },
+          "both": {
+            "miss": 29.754374999999992,
+            "bias": 29.754374999999992
+          },
+          "recent": {
+            "miss": 14.44125,
+            "bias": 10.209010416666661
+          }
+        },
+        "selection": {
+          "line": 45.1475,
+          "both": 74.03,
+          "random": 59.588750000000005,
+          "highest": 74.03
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2011,
+        "plots": 28,
+        "planned": 7,
+        "missing": 1,
+        "complete": 7,
+        "prior": 5,
+        "present": 7,
+        "n": 3,
+        "scores": {
+          "site": {
+            "miss": 18.251166666666666,
+            "bias": -18.251166666666666
+          },
+          "line": {
+            "miss": 17.250000000000004,
+            "bias": -17.250000000000004
+          },
+          "blend": {
+            "miss": 17.750583333333335,
+            "bias": -17.750583333333335
+          },
+          "both": {
+            "miss": 13.202500000000002,
+            "bias": -13.202500000000002
+          },
+          "recent": {
+            "miss": 6.371604166666676,
+            "bias": -6.371604166666676
+          }
+        },
+        "selection": {
+          "line": 71.0475,
+          "both": 68.0325,
+          "random": 71.50416666666666,
+          "highest": 75.4325
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2011,
+        "plots": 28,
+        "planned": 7,
+        "missing": 0,
+        "complete": 7,
+        "prior": 5,
+        "present": 7,
+        "n": 3,
+        "scores": {
+          "site": {
+            "miss": 17.437333333333328,
+            "bias": -17.437333333333328
+          },
+          "line": {
+            "miss": 18.50916666666667,
+            "bias": -18.50916666666667
+          },
+          "blend": {
+            "miss": 17.973249999999997,
+            "bias": -17.973249999999997
+          },
+          "both": {
+            "miss": 22.556666666666672,
+            "bias": -22.556666666666672
+          },
+          "recent": {
+            "miss": 13.186159722222214,
+            "bias": -13.186159722222214
+          }
+        },
+        "selection": {
+          "line": 93.39,
+          "both": 70.3875,
+          "random": 80.85833333333333,
+          "highest": 93.39
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2012,
+        "plots": 32,
+        "planned": 8,
+        "missing": 2,
+        "complete": 8,
+        "prior": 7,
+        "present": 8,
+        "n": 7,
+        "scores": {
+          "site": {
+            "miss": 10.472465986394562,
+            "bias": 7.529404761904764
+          },
+          "line": {
+            "miss": 13.94511904761905,
+            "bias": 7.529404761904765
+          },
+          "blend": {
+            "miss": 10.14224489795919,
+            "bias": 7.5294047619047655
+          },
+          "both": {
+            "miss": 14.465000000000003,
+            "bias": 14.351428571428572
+          },
+          "recent": {
+            "miss": 11.238323979591836,
+            "bias": 9.316406746031737
+          }
+        },
+        "selection": {
+          "line": 74.10333333333334,
+          "both": 74.10333333333334,
+          "random": 62.03190476190476,
+          "highest": 75.32000000000001
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2012,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 7,
+        "present": 8,
+        "n": 7,
+        "scores": {
+          "site": {
+            "miss": 7.717908163265308,
+            "bias": -0.9439285714285778
+          },
+          "line": {
+            "miss": 5.786071428571437,
+            "bias": -0.9439285714285737
+          },
+          "blend": {
+            "miss": 6.173010204081639,
+            "bias": -0.9439285714285737
+          },
+          "both": {
+            "miss": 8.29202380952381,
+            "bias": -7.76595238095238
+          },
+          "recent": {
+            "miss": 11.663322704081624,
+            "bias": -11.593937499999987
+          }
+        },
+        "selection": {
+          "line": 100.975,
+          "both": 100.975,
+          "random": 84.14928571428571,
+          "highest": 100.975
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2013,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 8,
+        "present": 8,
+        "n": 3,
+        "scores": {
+          "site": {
+            "miss": 18.75791666666666,
+            "bias": -18.75791666666666
+          },
+          "line": {
+            "miss": 14.441666666666661,
+            "bias": -14.441666666666661
+          },
+          "blend": {
+            "miss": 16.599791666666658,
+            "bias": -16.599791666666658
+          },
+          "both": {
+            "miss": 3.357083333333321,
+            "bias": -3.357083333333321
+          },
+          "recent": {
+            "miss": 18.233424603174605,
+            "bias": -18.233424603174605
+          }
+        },
+        "selection": {
+          "line": 85.3,
+          "both": 82.0975,
+          "random": 79.37833333333333,
+          "highest": 85.3
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2013,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 8,
+        "present": 8,
+        "n": 3,
+        "scores": {
+          "site": {
+            "miss": 18.962291666666665,
+            "bias": 18.962291666666665
+          },
+          "line": {
+            "miss": 22.142500000000013,
+            "bias": 22.142500000000013
+          },
+          "blend": {
+            "miss": 20.55239583333334,
+            "bias": 20.55239583333334
+          },
+          "both": {
+            "miss": 11.057916666666678,
+            "bias": 11.057916666666678
+          },
+          "recent": {
+            "miss": 11.887327380952378,
+            "bias": 11.887327380952378
+          }
+        },
+        "selection": {
+          "line": 65.79249999999999,
+          "both": 65.79249999999999,
+          "random": 64.96333333333332,
+          "highest": 66.4925
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2014,
+        "plots": 28,
+        "planned": 7,
+        "missing": 2,
+        "complete": 7,
+        "prior": 8,
+        "present": 7,
+        "n": 5,
+        "scores": {
+          "site": {
+            "miss": 9.40922916666666,
+            "bias": -5.253812499999991
+          },
+          "line": {
+            "miss": 7.141333333333333,
+            "bias": -0.7089999999999946
+          },
+          "blend": {
+            "miss": 4.049447916666667,
+            "bias": -2.9814062499999934
+          },
+          "both": {
+            "miss": 7.652999999999997,
+            "bias": -7.314999999999998
+          },
+          "recent": {
+            "miss": 9.549739087301582,
+            "bias": -5.956362103174594
+          }
+        },
+        "selection": {
+          "line": 78.21666666666665,
+          "both": 78.21666666666665,
+          "random": 71.3985,
+          "highest": 83.77499999999999
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2014,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 8,
+        "present": 8,
+        "n": 5,
+        "scores": {
+          "site": {
+            "miss": 23.967562499999996,
+            "bias": -23.967562499999996
+          },
+          "line": {
+            "miss": 24.3835,
+            "bias": -24.3835
+          },
+          "blend": {
+            "miss": 24.17553125,
+            "bias": -24.17553125
+          },
+          "both": {
+            "miss": 17.777499999999996,
+            "bias": -17.777499999999996
+          },
+          "recent": {
+            "miss": 14.26337202380952,
+            "bias": -6.852860119047611
+          }
+        },
+        "selection": {
+          "line": 87.9875,
+          "both": 106.19749999999999,
+          "random": 81.86099999999999,
+          "highest": 106.19749999999999
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2015,
+        "plots": 28,
+        "planned": 7,
+        "missing": 2,
+        "complete": 7,
+        "prior": 7,
+        "present": 7,
+        "n": 3,
+        "scores": {
+          "site": {
+            "miss": 14.155952380952378,
+            "bias": 11.686190476190474
+          },
+          "line": {
+            "miss": 14.013888888888884,
+            "bias": 13.05888888888888
+          },
+          "blend": {
+            "miss": 14.084920634920634,
+            "bias": 12.37253968253968
+          },
+          "both": {
+            "miss": 23.140277777777772,
+            "bias": 23.140277777777772
+          },
+          "recent": {
+            "miss": 12.501440145502643,
+            "bias": 6.72265376984127
+          }
+        },
+        "selection": {
+          "line": 46.53,
+          "both": 46.53,
+          "random": 59.14166666666667,
+          "highest": 74.5325
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2015,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 8,
+        "present": 8,
+        "n": 5,
+        "scores": {
+          "site": {
+            "miss": 9.000624999999994,
+            "bias": 8.75537499999999
+          },
+          "line": {
+            "miss": 14.045999999999996,
+            "bias": 14.045999999999996
+          },
+          "blend": {
+            "miss": 11.400687499999998,
+            "bias": 11.400687499999998
+          },
+          "both": {
+            "miss": 9.889416666666666,
+            "bias": 8.19941666666666
+          },
+          "recent": {
+            "miss": 6.224770833333335,
+            "bias": 1.3771458333333186
+          }
+        },
+        "selection": {
+          "line": 69.84,
+          "both": 69.84,
+          "random": 73.22150000000002,
+          "highest": 82.59
+        }
+      }
+    ],
+    "commercial_test": [
+      {
+        "site": "Clinton",
+        "year": 2008,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 0,
+        "present": 6,
+        "n": 0,
+        "scores": null,
+        "selection": null
+      },
+      {
+        "site": "Cunningham",
+        "year": 2008,
+        "plots": 24,
+        "planned": 6,
+        "missing": 0,
+        "complete": 6,
+        "prior": 0,
+        "present": 4,
+        "n": 0,
+        "scores": null,
+        "selection": null
+      },
+      {
+        "site": "Clinton",
+        "year": 2009,
+        "plots": 32,
+        "planned": 8,
+        "missing": 1,
+        "complete": 7,
+        "prior": 6,
+        "present": 6,
+        "n": 3,
+        "scores": {
+          "site": {
+            "miss": 48.972604166666656,
+            "bias": -48.972604166666656
+          },
+          "line": {
+            "miss": 35.696666666666665,
+            "bias": -35.696666666666665
+          },
+          "blend": {
+            "miss": 42.334635416666664,
+            "bias": -42.334635416666664
+          },
+          "both": {
+            "miss": 31.838749999999994,
+            "bias": -31.838749999999994
+          },
+          "recent": {
+            "miss": 48.972604166666656,
+            "bias": -48.972604166666656
+          }
+        },
+        "selection": {
+          "line": 123.315,
+          "both": 123.315,
+          "random": 99.88666666666666,
+          "highest": 123.315
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2009,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 4,
+        "present": 6,
+        "n": 3,
+        "scores": {
+          "site": {
+            "miss": 12.62138888888889,
+            "bias": -6.482500000000009
+          },
+          "line": {
+            "miss": 4.084166666666671,
+            "bias": -3.132499999999998
+          },
+          "blend": {
+            "miss": 6.701944444444443,
+            "bias": -4.807500000000002
+          },
+          "both": {
+            "miss": 9.736250000000004,
+            "bias": -6.990416666666666
+          },
+          "recent": {
+            "miss": 12.62138888888889,
+            "bias": -6.482500000000009
+          }
+        },
+        "selection": {
+          "line": 87.0375,
+          "both": 87.0375,
+          "random": 75.03833333333334,
+          "highest": 87.0375
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2010,
+        "plots": 20,
+        "planned": 5,
+        "missing": 0,
+        "complete": 5,
+        "prior": 6,
+        "present": 3,
+        "n": 0,
+        "scores": null,
+        "selection": null
+      },
+      {
+        "site": "Cunningham",
+        "year": 2010,
+        "plots": 20,
+        "planned": 5,
+        "missing": 0,
+        "complete": 5,
+        "prior": 6,
+        "present": 3,
+        "n": 0,
+        "scores": null,
+        "selection": null
+      },
+      {
+        "site": "Clinton",
+        "year": 2011,
+        "plots": 28,
+        "planned": 7,
+        "missing": 1,
+        "complete": 6,
+        "prior": 3,
+        "present": 4,
+        "n": 1,
+        "scores": {
+          "site": {
+            "miss": 14.779499999999999,
+            "bias": -14.779499999999999
+          },
+          "line": {
+            "miss": 10.917500000000004,
+            "bias": -10.917500000000004
+          },
+          "blend": {
+            "miss": 12.848500000000001,
+            "bias": -12.848500000000001
+          },
+          "both": {
+            "miss": 5.540000000000006,
+            "bias": -5.540000000000006
+          },
+          "recent": {
+            "miss": 3.6932410714285737,
+            "bias": -3.6932410714285737
+          }
+        },
+        "selection": null
+      },
+      {
+        "site": "Cunningham",
+        "year": 2011,
+        "plots": 28,
+        "planned": 7,
+        "missing": 0,
+        "complete": 7,
+        "prior": 3,
+        "present": 5,
+        "n": 1,
+        "scores": {
+          "site": {
+            "miss": 6.966499999999996,
+            "bias": -6.966499999999996
+          },
+          "line": {
+            "miss": 2.5175000000000125,
+            "bias": -2.5175000000000125
+          },
+          "blend": {
+            "miss": 4.742000000000004,
+            "bias": -4.742000000000004
+          },
+          "both": {
+            "miss": 7.89500000000001,
+            "bias": -7.89500000000001
+          },
+          "recent": {
+            "miss": 2.715326388888883,
+            "bias": -2.715326388888883
+          }
+        },
+        "selection": null
+      },
+      {
+        "site": "Clinton",
+        "year": 2012,
+        "plots": 32,
+        "planned": 8,
+        "missing": 2,
+        "complete": 6,
+        "prior": 4,
+        "present": 4,
+        "n": 4,
+        "scores": {
+          "site": {
+            "miss": 12.269583333333347,
+            "bias": 12.269583333333347
+          },
+          "line": {
+            "miss": 17.881875,
+            "bias": 8.790625000000004
+          },
+          "blend": {
+            "miss": 13.41458333333334,
+            "bias": 10.530104166666675
+          },
+          "both": {
+            "miss": 16.481562500000006,
+            "bias": 16.481562500000006
+          },
+          "recent": {
+            "miss": 15.449432539682537,
+            "bias": 15.449432539682537
+          }
+        },
+        "selection": {
+          "line": 63.1575,
+          "both": 63.1575,
+          "random": 54.0125,
+          "highest": 63.1575
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2012,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 5,
+        "present": 6,
+        "n": 5,
+        "scores": {
+          "site": {
+            "miss": 8.295714285714283,
+            "bias": 1.1878571428571405
+          },
+          "line": {
+            "miss": 6.746500000000006,
+            "bias": 0.03250000000000171
+          },
+          "blend": {
+            "miss": 6.710535714285717,
+            "bias": 0.6101785714285739
+          },
+          "both": {
+            "miss": 6.856749999999996,
+            "bias": -6.120249999999996
+          },
+          "recent": {
+            "miss": 9.55929107142856,
+            "bias": -9.46215178571427
+          }
+        },
+        "selection": {
+          "line": 100.975,
+          "both": 100.975,
+          "random": 82.0175,
+          "highest": 100.975
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2013,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 4,
+        "present": 6,
+        "n": 0,
+        "scores": null,
+        "selection": null
+      },
+      {
+        "site": "Cunningham",
+        "year": 2013,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 6,
+        "present": 6,
+        "n": 1,
+        "scores": {
+          "site": {
+            "miss": 17.43312499999999,
+            "bias": 17.43312499999999
+          },
+          "line": {
+            "miss": 15.867500000000007,
+            "bias": 15.867500000000007
+          },
+          "blend": {
+            "miss": 16.6503125,
+            "bias": 16.6503125
+          },
+          "both": {
+            "miss": 15.867500000000007,
+            "bias": 15.867500000000007
+          },
+          "recent": {
+            "miss": 10.358160714285702,
+            "bias": 10.358160714285702
+          }
+        },
+        "selection": null
+      },
+      {
+        "site": "Clinton",
+        "year": 2014,
+        "plots": 28,
+        "planned": 7,
+        "missing": 2,
+        "complete": 5,
+        "prior": 6,
+        "present": 4,
+        "n": 2,
+        "scores": {
+          "site": {
+            "miss": 12.148749999999993,
+            "bias": -5.4815624999999955
+          },
+          "line": {
+            "miss": 9.601249999999997,
+            "bias": -9.601249999999997
+          },
+          "blend": {
+            "miss": 7.541406249999994,
+            "bias": -7.541406249999994
+          },
+          "both": {
+            "miss": 12.011875000000003,
+            "bias": -12.011875000000003
+          },
+          "recent": {
+            "miss": 12.148749999999993,
+            "bias": -7.4773263888888835
+          }
+        },
+        "selection": {
+          "line": 83.77499999999999,
+          "both": 83.77499999999999,
+          "random": 71.62625,
+          "highest": 83.77499999999999
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2014,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 6,
+        "present": 6,
+        "n": 3,
+        "scores": {
+          "site": {
+            "miss": 15.265729166666667,
+            "bias": -15.265729166666667
+          },
+          "line": {
+            "miss": 20.162499999999998,
+            "bias": -20.162499999999998
+          },
+          "blend": {
+            "miss": 17.714114583333338,
+            "bias": -17.714114583333338
+          },
+          "both": {
+            "miss": 15.652500000000002,
+            "bias": -15.652500000000002
+          },
+          "recent": {
+            "miss": 10.501879960317462,
+            "bias": 1.8489732142857207
+          }
+        },
+        "selection": {
+          "line": 87.9875,
+          "both": 87.9875,
+          "random": 73.15916666666666,
+          "highest": 87.9875
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2015,
+        "plots": 28,
+        "planned": 7,
+        "missing": 2,
+        "complete": 5,
+        "prior": 4,
+        "present": 4,
+        "n": 1,
+        "scores": {
+          "site": {
+            "miss": 14.668499999999987,
+            "bias": 14.668499999999987
+          },
+          "line": {
+            "miss": 8.922499999999992,
+            "bias": 8.922499999999992
+          },
+          "blend": {
+            "miss": 11.795499999999983,
+            "bias": 11.795499999999983
+          },
+          "both": {
+            "miss": 19.911250000000003,
+            "bias": 19.911250000000003
+          },
+          "recent": {
+            "miss": 9.369395833333321,
+            "bias": 9.369395833333321
+          }
+        },
+        "selection": null
+      },
+      {
+        "site": "Cunningham",
+        "year": 2015,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 6,
+        "present": 6,
+        "n": 3,
+        "scores": {
+          "site": {
+            "miss": 10.751041666666657,
+            "bias": 10.751041666666657
+          },
+          "line": {
+            "miss": 10.944166666666666,
+            "bias": 10.944166666666666
+          },
+          "blend": {
+            "miss": 10.847604166666665,
+            "bias": 10.847604166666665
+          },
+          "both": {
+            "miss": 7.618333333333335,
+            "bias": 7.618333333333335
+          },
+          "recent": {
+            "miss": 6.124618055555558,
+            "bias": 3.3728124999999856
+          }
+        },
+        "selection": {
+          "line": 77.3925,
+          "both": 77.3925,
+          "random": 71.22583333333334,
+          "highest": 77.3925
+        }
+      }
+    ],
+    "total_grades": [
+      {
+        "site": "Clinton",
+        "year": 2008,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 0,
+        "present": 8,
+        "n": 0,
+        "scores": null,
+        "selection": null
+      },
+      {
+        "site": "Cunningham",
+        "year": 2008,
+        "plots": 24,
+        "planned": 6,
+        "missing": 0,
+        "complete": 6,
+        "prior": 0,
+        "present": 6,
+        "n": 0,
+        "scores": null,
+        "selection": null
+      },
+      {
+        "site": "Clinton",
+        "year": 2009,
+        "plots": 32,
+        "planned": 8,
+        "missing": 1,
+        "complete": 7,
+        "prior": 8,
+        "present": 7,
+        "n": 4,
+        "scores": {
+          "site": {
+            "miss": 47.469687500000006,
+            "bias": -47.469687500000006
+          },
+          "line": {
+            "miss": 37.666250000000005,
+            "bias": -37.666250000000005
+          },
+          "blend": {
+            "miss": 42.56796875,
+            "bias": -42.56796875
+          },
+          "both": {
+            "miss": 31.947812500000005,
+            "bias": -31.947812500000005
+          },
+          "recent": {
+            "miss": 47.469687500000006,
+            "bias": -47.469687500000006
+          }
+        },
+        "selection": {
+          "line": 131.9225,
+          "both": 131.9225,
+          "random": 106.93625,
+          "highest": 131.9225
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2009,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 6,
+        "present": 8,
+        "n": 5,
+        "scores": {
+          "site": {
+            "miss": 7.832416666666663,
+            "bias": -1.778083333333322
+          },
+          "line": {
+            "miss": 3.997999999999999,
+            "bias": 2.2090000000000005
+          },
+          "blend": {
+            "miss": 2.925791666666669,
+            "bias": 0.21545833333333916
+          },
+          "both": {
+            "miss": 6.2989999999999995,
+            "bias": -1.8620000000000048
+          },
+          "recent": {
+            "miss": 7.832416666666663,
+            "bias": -1.778083333333322
+          }
+        },
+        "selection": {
+          "line": 89.5625,
+          "both": 89.5625,
+          "random": 77.6585,
+          "highest": 89.5625
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2010,
+        "plots": 20,
+        "planned": 5,
+        "missing": 0,
+        "complete": 5,
+        "prior": 7,
+        "present": 5,
+        "n": 1,
+        "scores": {
+          "site": {
+            "miss": 18.150357142857132,
+            "bias": 18.150357142857132
+          },
+          "line": {
+            "miss": 29.827499999999986,
+            "bias": 29.827499999999986
+          },
+          "blend": {
+            "miss": 23.98892857142856,
+            "bias": 23.98892857142856
+          },
+          "both": {
+            "miss": 15.711249999999978,
+            "bias": 15.711249999999978
+          },
+          "recent": {
+            "miss": 0.4365401785714482,
+            "bias": -0.4365401785714482
+          }
+        },
+        "selection": null
+      },
+      {
+        "site": "Cunningham",
+        "year": 2010,
+        "plots": 20,
+        "planned": 5,
+        "missing": 0,
+        "complete": 5,
+        "prior": 8,
+        "present": 5,
+        "n": 2,
+        "scores": {
+          "site": {
+            "miss": 2.772500000000001,
+            "bias": -1.8243750000000105
+          },
+          "line": {
+            "miss": 5.043749999999996,
+            "bias": 1.9637499999999974
+          },
+          "blend": {
+            "miss": 3.908124999999991,
+            "bias": 0.06968749999999346
+          },
+          "both": {
+            "miss": 12.101874999999993,
+            "bias": 9.021874999999994
+          },
+          "recent": {
+            "miss": 2.772500000000001,
+            "bias": -0.8969791666666609
+          }
+        },
+        "selection": {
+          "line": 73.0775,
+          "both": 73.0775,
+          "random": 75.85,
+          "highest": 78.6225
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2011,
+        "plots": 28,
+        "planned": 7,
+        "missing": 1,
+        "complete": 6,
+        "prior": 5,
+        "present": 6,
+        "n": 3,
+        "scores": {
+          "site": {
+            "miss": 14.231499999999983,
+            "bias": -14.231499999999983
+          },
+          "line": {
+            "miss": 11.880833333333326,
+            "bias": -11.880833333333326
+          },
+          "blend": {
+            "miss": 13.05616666666665,
+            "bias": -13.05616666666665
+          },
+          "both": {
+            "miss": 9.212499999999997,
+            "bias": -9.212499999999997
+          },
+          "recent": {
+            "miss": 8.01939781746031,
+            "bias": -6.273193452380937
+          }
+        },
+        "selection": {
+          "line": 89.30499999999999,
+          "both": 89.30499999999999,
+          "random": 80.3475,
+          "highest": 89.30499999999999
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2011,
+        "plots": 28,
+        "planned": 7,
+        "missing": 0,
+        "complete": 7,
+        "prior": 5,
+        "present": 7,
+        "n": 3,
+        "scores": {
+          "site": {
+            "miss": 14.110500000000007,
+            "bias": -14.110500000000007
+          },
+          "line": {
+            "miss": 12.696666666666673,
+            "bias": -12.696666666666673
+          },
+          "blend": {
+            "miss": 13.403583333333344,
+            "bias": -13.403583333333344
+          },
+          "both": {
+            "miss": 15.365000000000004,
+            "bias": -15.365000000000004
+          },
+          "recent": {
+            "miss": 13.240495370370374,
+            "bias": -12.401486111111117
+          }
+        },
+        "selection": {
+          "line": 96.1175,
+          "both": 90.5425,
+          "random": 86.5,
+          "highest": 96.1175
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2012,
+        "plots": 32,
+        "planned": 8,
+        "missing": 2,
+        "complete": 6,
+        "prior": 6,
+        "present": 6,
+        "n": 6,
+        "scores": {
+          "site": {
+            "miss": 7.264861111111112,
+            "bias": 4.51666666666667
+          },
+          "line": {
+            "miss": 4.687499999999997,
+            "bias": 4.516666666666663
+          },
+          "blend": {
+            "miss": 5.976180555555554,
+            "bias": 4.516666666666666
+          },
+          "both": {
+            "miss": 6.886666666666666,
+            "bias": 6.886666666666666
+          },
+          "recent": {
+            "miss": 7.178310846560848,
+            "bias": 4.386841269841274
+          }
+        },
+        "selection": {
+          "line": 89.8175,
+          "both": 89.8175,
+          "random": 77.05624999999999,
+          "highest": 89.8175
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2012,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 7,
+        "present": 8,
+        "n": 7,
+        "scores": {
+          "site": {
+            "miss": 11.884438775510205,
+            "bias": -10.953928571428573
+          },
+          "line": {
+            "miss": 10.953928571428566,
+            "bias": -10.953928571428566
+          },
+          "blend": {
+            "miss": 10.953928571428568,
+            "bias": -10.953928571428568
+          },
+          "both": {
+            "miss": 12.98535714285714,
+            "bias": -12.98535714285714
+          },
+          "recent": {
+            "miss": 21.268648809523803,
+            "bias": -21.268648809523803
+          }
+        },
+        "selection": {
+          "line": 117.5075,
+          "both": 117.5075,
+          "random": 99.63357142857144,
+          "highest": 117.5075
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2013,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 6,
+        "present": 8,
+        "n": 2,
+        "scores": {
+          "site": {
+            "miss": 12.468750000000007,
+            "bias": -12.468750000000007
+          },
+          "line": {
+            "miss": 7.077500000000001,
+            "bias": -7.077500000000001
+          },
+          "blend": {
+            "miss": 9.773125000000007,
+            "bias": -9.773125000000007
+          },
+          "both": {
+            "miss": 4.154374999999995,
+            "bias": 4.154374999999995
+          },
+          "recent": {
+            "miss": 14.609944444444444,
+            "bias": -14.609944444444444
+          }
+        },
+        "selection": {
+          "line": 91.155,
+          "both": 91.155,
+          "random": 89.525,
+          "highest": 91.155
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2013,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 8,
+        "present": 8,
+        "n": 3,
+        "scores": {
+          "site": {
+            "miss": 27.509270833333336,
+            "bias": 27.509270833333336
+          },
+          "line": {
+            "miss": 29.848333333333333,
+            "bias": 29.848333333333333
+          },
+          "blend": {
+            "miss": 28.678802083333334,
+            "bias": 28.678802083333334
+          },
+          "both": {
+            "miss": 22.360416666666666,
+            "bias": 22.360416666666666
+          },
+          "recent": {
+            "miss": 15.248360119047623,
+            "bias": 15.248360119047623
+          }
+        },
+        "selection": {
+          "line": 72.08000000000001,
+          "both": 67.745,
+          "random": 71.41666666666667,
+          "highest": 74.42499999999998
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2014,
+        "plots": 28,
+        "planned": 7,
+        "missing": 2,
+        "complete": 5,
+        "prior": 8,
+        "present": 5,
+        "n": 3,
+        "scores": {
+          "site": {
+            "miss": 10.579791666666665,
+            "bias": -8.312708333333338
+          },
+          "line": {
+            "miss": 10.625833333333334,
+            "bias": -5.702500000000008
+          },
+          "blend": {
+            "miss": 7.007604166666671,
+            "bias": -7.007604166666671
+          },
+          "both": {
+            "miss": 9.550000000000002,
+            "bias": -9.550000000000002
+          },
+          "recent": {
+            "miss": 8.568912037037038,
+            "bias": -2.280069444444455
+          }
+        },
+        "selection": {
+          "line": 80.51,
+          "both": 80.51,
+          "random": 78.57833333333333,
+          "highest": 88.36
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2014,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 8,
+        "present": 8,
+        "n": 5,
+        "scores": {
+          "site": {
+            "miss": 30.66393750000001,
+            "bias": -30.66393750000001
+          },
+          "line": {
+            "miss": 31.073500000000003,
+            "bias": -31.073500000000003
+          },
+          "blend": {
+            "miss": 30.868718750000006,
+            "bias": -30.868718750000006
+          },
+          "both": {
+            "miss": 24.70625,
+            "bias": -24.70625
+          },
+          "recent": {
+            "miss": 16.104023809523806,
+            "bias": -10.07811904761905
+          }
+        },
+        "selection": {
+          "line": 95.68,
+          "both": 95.68,
+          "random": 93.58800000000001,
+          "highest": 124.1325
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2015,
+        "plots": 28,
+        "planned": 7,
+        "missing": 3,
+        "complete": 4,
+        "prior": 5,
+        "present": 4,
+        "n": 2,
+        "scores": {
+          "site": {
+            "miss": 4.563749999999999,
+            "bias": -0.5142499999999899
+          },
+          "line": {
+            "miss": 8.334999999999994,
+            "bias": 2.4825000000000017
+          },
+          "blend": {
+            "miss": 6.449374999999989,
+            "bias": 0.9841250000000059
+          },
+          "both": {
+            "miss": 10.161874999999995,
+            "bias": 10.161874999999995
+          },
+          "recent": {
+            "miss": 5.596624999999989,
+            "bias": -5.596624999999989
+          }
+        },
+        "selection": {
+          "line": 77.235,
+          "both": 77.235,
+          "random": 81.79875,
+          "highest": 86.3625
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2015,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 8,
+        "present": 8,
+        "n": 5,
+        "scores": {
+          "site": {
+            "miss": 7.905312499999996,
+            "bias": 5.4285625000000035
+          },
+          "line": {
+            "miss": 12.001500000000002,
+            "bias": 12.001500000000002
+          },
+          "blend": {
+            "miss": 8.908218749999998,
+            "bias": 8.715031250000004
+          },
+          "both": {
+            "miss": 12.884249999999998,
+            "bias": 9.044749999999999
+          },
+          "recent": {
+            "miss": 8.8066875,
+            "bias": -3.064145833333336
+          }
+        },
+        "selection": {
+          "line": 87.5175,
+          "both": 87.5175,
+          "random": 88.2355,
+          "highest": 99.11499999999998
+        }
+      }
+    ],
+    "total_complete": [
+      {
+        "site": "Clinton",
+        "year": 2008,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 0,
+        "present": 8,
+        "n": 0,
+        "scores": null,
+        "selection": null
+      },
+      {
+        "site": "Cunningham",
+        "year": 2008,
+        "plots": 24,
+        "planned": 6,
+        "missing": 0,
+        "complete": 6,
+        "prior": 0,
+        "present": 6,
+        "n": 0,
+        "scores": null,
+        "selection": null
+      },
+      {
+        "site": "Clinton",
+        "year": 2009,
+        "plots": 32,
+        "planned": 8,
+        "missing": 1,
+        "complete": 7,
+        "prior": 8,
+        "present": 7,
+        "n": 4,
+        "scores": {
+          "site": {
+            "miss": 47.469687500000006,
+            "bias": -47.469687500000006
+          },
+          "line": {
+            "miss": 37.666250000000005,
+            "bias": -37.666250000000005
+          },
+          "blend": {
+            "miss": 42.56796875,
+            "bias": -42.56796875
+          },
+          "both": {
+            "miss": 31.947812500000005,
+            "bias": -31.947812500000005
+          },
+          "recent": {
+            "miss": 47.469687500000006,
+            "bias": -47.469687500000006
+          }
+        },
+        "selection": {
+          "line": 131.9225,
+          "both": 131.9225,
+          "random": 106.93625,
+          "highest": 131.9225
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2009,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 6,
+        "present": 8,
+        "n": 5,
+        "scores": {
+          "site": {
+            "miss": 7.832416666666663,
+            "bias": -1.778083333333322
+          },
+          "line": {
+            "miss": 3.997999999999999,
+            "bias": 2.2090000000000005
+          },
+          "blend": {
+            "miss": 2.925791666666669,
+            "bias": 0.21545833333333916
+          },
+          "both": {
+            "miss": 6.2989999999999995,
+            "bias": -1.8620000000000048
+          },
+          "recent": {
+            "miss": 7.832416666666663,
+            "bias": -1.778083333333322
+          }
+        },
+        "selection": {
+          "line": 89.5625,
+          "both": 89.5625,
+          "random": 77.6585,
+          "highest": 89.5625
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2010,
+        "plots": 20,
+        "planned": 5,
+        "missing": 0,
+        "complete": 5,
+        "prior": 7,
+        "present": 5,
+        "n": 1,
+        "scores": {
+          "site": {
+            "miss": 18.150357142857132,
+            "bias": 18.150357142857132
+          },
+          "line": {
+            "miss": 29.827499999999986,
+            "bias": 29.827499999999986
+          },
+          "blend": {
+            "miss": 23.98892857142856,
+            "bias": 23.98892857142856
+          },
+          "both": {
+            "miss": 15.711249999999978,
+            "bias": 15.711249999999978
+          },
+          "recent": {
+            "miss": 0.4365401785714482,
+            "bias": -0.4365401785714482
+          }
+        },
+        "selection": null
+      },
+      {
+        "site": "Cunningham",
+        "year": 2010,
+        "plots": 20,
+        "planned": 5,
+        "missing": 0,
+        "complete": 5,
+        "prior": 8,
+        "present": 5,
+        "n": 2,
+        "scores": {
+          "site": {
+            "miss": 2.772500000000001,
+            "bias": -1.8243750000000105
+          },
+          "line": {
+            "miss": 5.043749999999996,
+            "bias": 1.9637499999999974
+          },
+          "blend": {
+            "miss": 3.908124999999991,
+            "bias": 0.06968749999999346
+          },
+          "both": {
+            "miss": 12.101874999999993,
+            "bias": 9.021874999999994
+          },
+          "recent": {
+            "miss": 2.772500000000001,
+            "bias": -0.8969791666666609
+          }
+        },
+        "selection": {
+          "line": 73.0775,
+          "both": 73.0775,
+          "random": 75.85,
+          "highest": 78.6225
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2011,
+        "plots": 28,
+        "planned": 7,
+        "missing": 1,
+        "complete": 6,
+        "prior": 5,
+        "present": 6,
+        "n": 3,
+        "scores": {
+          "site": {
+            "miss": 14.231499999999983,
+            "bias": -14.231499999999983
+          },
+          "line": {
+            "miss": 11.880833333333326,
+            "bias": -11.880833333333326
+          },
+          "blend": {
+            "miss": 13.05616666666665,
+            "bias": -13.05616666666665
+          },
+          "both": {
+            "miss": 9.212499999999997,
+            "bias": -9.212499999999997
+          },
+          "recent": {
+            "miss": 8.01939781746031,
+            "bias": -6.273193452380937
+          }
+        },
+        "selection": {
+          "line": 89.30499999999999,
+          "both": 89.30499999999999,
+          "random": 80.3475,
+          "highest": 89.30499999999999
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2011,
+        "plots": 28,
+        "planned": 7,
+        "missing": 0,
+        "complete": 7,
+        "prior": 5,
+        "present": 7,
+        "n": 3,
+        "scores": {
+          "site": {
+            "miss": 14.110500000000007,
+            "bias": -14.110500000000007
+          },
+          "line": {
+            "miss": 12.696666666666673,
+            "bias": -12.696666666666673
+          },
+          "blend": {
+            "miss": 13.403583333333344,
+            "bias": -13.403583333333344
+          },
+          "both": {
+            "miss": 15.365000000000004,
+            "bias": -15.365000000000004
+          },
+          "recent": {
+            "miss": 13.240495370370374,
+            "bias": -12.401486111111117
+          }
+        },
+        "selection": {
+          "line": 96.1175,
+          "both": 90.5425,
+          "random": 86.5,
+          "highest": 96.1175
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2012,
+        "plots": 32,
+        "planned": 8,
+        "missing": 2,
+        "complete": 6,
+        "prior": 6,
+        "present": 6,
+        "n": 6,
+        "scores": {
+          "site": {
+            "miss": 7.264861111111112,
+            "bias": 4.51666666666667
+          },
+          "line": {
+            "miss": 4.687499999999997,
+            "bias": 4.516666666666663
+          },
+          "blend": {
+            "miss": 5.976180555555554,
+            "bias": 4.516666666666666
+          },
+          "both": {
+            "miss": 6.886666666666666,
+            "bias": 6.886666666666666
+          },
+          "recent": {
+            "miss": 7.178310846560848,
+            "bias": 4.386841269841274
+          }
+        },
+        "selection": {
+          "line": 89.8175,
+          "both": 89.8175,
+          "random": 77.05624999999999,
+          "highest": 89.8175
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2012,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 7,
+        "present": 8,
+        "n": 7,
+        "scores": {
+          "site": {
+            "miss": 11.884438775510205,
+            "bias": -10.953928571428573
+          },
+          "line": {
+            "miss": 10.953928571428566,
+            "bias": -10.953928571428566
+          },
+          "blend": {
+            "miss": 10.953928571428568,
+            "bias": -10.953928571428568
+          },
+          "both": {
+            "miss": 12.98535714285714,
+            "bias": -12.98535714285714
+          },
+          "recent": {
+            "miss": 21.268648809523803,
+            "bias": -21.268648809523803
+          }
+        },
+        "selection": {
+          "line": 117.5075,
+          "both": 117.5075,
+          "random": 99.63357142857144,
+          "highest": 117.5075
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2013,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 6,
+        "present": 8,
+        "n": 2,
+        "scores": {
+          "site": {
+            "miss": 12.468750000000007,
+            "bias": -12.468750000000007
+          },
+          "line": {
+            "miss": 7.077500000000001,
+            "bias": -7.077500000000001
+          },
+          "blend": {
+            "miss": 9.773125000000007,
+            "bias": -9.773125000000007
+          },
+          "both": {
+            "miss": 4.154374999999995,
+            "bias": 4.154374999999995
+          },
+          "recent": {
+            "miss": 14.609944444444444,
+            "bias": -14.609944444444444
+          }
+        },
+        "selection": {
+          "line": 91.155,
+          "both": 91.155,
+          "random": 89.525,
+          "highest": 91.155
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2013,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 8,
+        "present": 8,
+        "n": 3,
+        "scores": {
+          "site": {
+            "miss": 27.509270833333336,
+            "bias": 27.509270833333336
+          },
+          "line": {
+            "miss": 29.848333333333333,
+            "bias": 29.848333333333333
+          },
+          "blend": {
+            "miss": 28.678802083333334,
+            "bias": 28.678802083333334
+          },
+          "both": {
+            "miss": 22.360416666666666,
+            "bias": 22.360416666666666
+          },
+          "recent": {
+            "miss": 15.248360119047623,
+            "bias": 15.248360119047623
+          }
+        },
+        "selection": {
+          "line": 72.08000000000001,
+          "both": 67.745,
+          "random": 71.41666666666667,
+          "highest": 74.42499999999998
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2014,
+        "plots": 28,
+        "planned": 7,
+        "missing": 2,
+        "complete": 5,
+        "prior": 8,
+        "present": 5,
+        "n": 3,
+        "scores": {
+          "site": {
+            "miss": 10.579791666666665,
+            "bias": -8.312708333333338
+          },
+          "line": {
+            "miss": 10.625833333333334,
+            "bias": -5.702500000000008
+          },
+          "blend": {
+            "miss": 7.007604166666671,
+            "bias": -7.007604166666671
+          },
+          "both": {
+            "miss": 9.550000000000002,
+            "bias": -9.550000000000002
+          },
+          "recent": {
+            "miss": 8.568912037037038,
+            "bias": -2.280069444444455
+          }
+        },
+        "selection": {
+          "line": 80.51,
+          "both": 80.51,
+          "random": 78.57833333333333,
+          "highest": 88.36
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2014,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 8,
+        "present": 8,
+        "n": 5,
+        "scores": {
+          "site": {
+            "miss": 30.66393750000001,
+            "bias": -30.66393750000001
+          },
+          "line": {
+            "miss": 31.073500000000003,
+            "bias": -31.073500000000003
+          },
+          "blend": {
+            "miss": 30.868718750000006,
+            "bias": -30.868718750000006
+          },
+          "both": {
+            "miss": 24.70625,
+            "bias": -24.70625
+          },
+          "recent": {
+            "miss": 16.104023809523806,
+            "bias": -10.07811904761905
+          }
+        },
+        "selection": {
+          "line": 95.68,
+          "both": 95.68,
+          "random": 93.58800000000001,
+          "highest": 124.1325
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2015,
+        "plots": 28,
+        "planned": 7,
+        "missing": 2,
+        "complete": 5,
+        "prior": 5,
+        "present": 5,
+        "n": 2,
+        "scores": {
+          "site": {
+            "miss": 4.563749999999999,
+            "bias": -0.5142499999999899
+          },
+          "line": {
+            "miss": 8.334999999999994,
+            "bias": 2.4825000000000017
+          },
+          "blend": {
+            "miss": 6.449374999999989,
+            "bias": 0.9841250000000059
+          },
+          "both": {
+            "miss": 10.161874999999995,
+            "bias": 10.161874999999995
+          },
+          "recent": {
+            "miss": 5.596624999999989,
+            "bias": -5.596624999999989
+          }
+        },
+        "selection": {
+          "line": 77.235,
+          "both": 77.235,
+          "random": 81.79875,
+          "highest": 86.3625
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2015,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 8,
+        "present": 8,
+        "n": 5,
+        "scores": {
+          "site": {
+            "miss": 7.905312499999996,
+            "bias": 5.4285625000000035
+          },
+          "line": {
+            "miss": 12.001500000000002,
+            "bias": 12.001500000000002
+          },
+          "blend": {
+            "miss": 8.908218749999998,
+            "bias": 8.715031250000004
+          },
+          "both": {
+            "miss": 12.884249999999998,
+            "bias": 9.044749999999999
+          },
+          "recent": {
+            "miss": 8.8066875,
+            "bias": -3.064145833333336
+          }
+        },
+        "selection": {
+          "line": 87.5175,
+          "both": 87.5175,
+          "random": 88.2355,
+          "highest": 99.11499999999998
+        }
+      }
+    ],
+    "total_partial": [
+      {
+        "site": "Clinton",
+        "year": 2008,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 0,
+        "present": 8,
+        "n": 0,
+        "scores": null,
+        "selection": null
+      },
+      {
+        "site": "Cunningham",
+        "year": 2008,
+        "plots": 24,
+        "planned": 6,
+        "missing": 0,
+        "complete": 6,
+        "prior": 0,
+        "present": 6,
+        "n": 0,
+        "scores": null,
+        "selection": null
+      },
+      {
+        "site": "Clinton",
+        "year": 2009,
+        "plots": 32,
+        "planned": 8,
+        "missing": 1,
+        "complete": 8,
+        "prior": 8,
+        "present": 8,
+        "n": 5,
+        "scores": {
+          "site": {
+            "miss": 49.00510416666667,
+            "bias": -49.00510416666667
+          },
+          "line": {
+            "miss": 36.74616666666667,
+            "bias": -36.74616666666667
+          },
+          "blend": {
+            "miss": 42.87563541666667,
+            "bias": -42.87563541666667
+          },
+          "both": {
+            "miss": 32.67516666666667,
+            "bias": -32.67516666666667
+          },
+          "recent": {
+            "miss": 49.00510416666667,
+            "bias": -49.00510416666667
+          }
+        },
+        "selection": {
+          "line": 131.9225,
+          "both": 131.9225,
+          "random": 108.47166666666666,
+          "highest": 131.9225
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2009,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 6,
+        "present": 8,
+        "n": 5,
+        "scores": {
+          "site": {
+            "miss": 7.832416666666663,
+            "bias": -1.778083333333322
+          },
+          "line": {
+            "miss": 3.997999999999999,
+            "bias": 2.2090000000000005
+          },
+          "blend": {
+            "miss": 2.925791666666669,
+            "bias": 0.21545833333333916
+          },
+          "both": {
+            "miss": 6.2989999999999995,
+            "bias": -1.8620000000000048
+          },
+          "recent": {
+            "miss": 7.832416666666663,
+            "bias": -1.778083333333322
+          }
+        },
+        "selection": {
+          "line": 89.5625,
+          "both": 89.5625,
+          "random": 77.6585,
+          "highest": 89.5625
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2010,
+        "plots": 20,
+        "planned": 5,
+        "missing": 0,
+        "complete": 5,
+        "prior": 8,
+        "present": 5,
+        "n": 2,
+        "scores": {
+          "site": {
+            "miss": 28.97322916666666,
+            "bias": 28.97322916666666
+          },
+          "line": {
+            "miss": 41.55166666666666,
+            "bias": 41.55166666666666
+          },
+          "blend": {
+            "miss": 35.26244791666666,
+            "bias": 35.26244791666666
+          },
+          "both": {
+            "miss": 24.72583333333333,
+            "bias": 24.72583333333333
+          },
+          "recent": {
+            "miss": 9.263020833333332,
+            "bias": 9.263020833333332
+          }
+        },
+        "selection": {
+          "line": 61.3375,
+          "both": 61.3375,
+          "random": 69.91375000000001,
+          "highest": 78.49000000000001
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2010,
+        "plots": 20,
+        "planned": 5,
+        "missing": 0,
+        "complete": 5,
+        "prior": 8,
+        "present": 5,
+        "n": 2,
+        "scores": {
+          "site": {
+            "miss": 2.772500000000001,
+            "bias": -1.8243750000000105
+          },
+          "line": {
+            "miss": 5.043749999999996,
+            "bias": 1.9637499999999974
+          },
+          "blend": {
+            "miss": 3.908124999999991,
+            "bias": 0.06968749999999346
+          },
+          "both": {
+            "miss": 18.789583333333333,
+            "bias": 18.789583333333333
+          },
+          "recent": {
+            "miss": 2.772500000000001,
+            "bias": -0.8969791666666609
+          }
+        },
+        "selection": {
+          "line": 73.0775,
+          "both": 78.6225,
+          "random": 75.85,
+          "highest": 78.6225
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2011,
+        "plots": 28,
+        "planned": 7,
+        "missing": 1,
+        "complete": 7,
+        "prior": 5,
+        "present": 7,
+        "n": 3,
+        "scores": {
+          "site": {
+            "miss": 14.231499999999983,
+            "bias": -14.231499999999983
+          },
+          "line": {
+            "miss": 11.880833333333326,
+            "bias": -11.880833333333326
+          },
+          "blend": {
+            "miss": 13.05616666666665,
+            "bias": -13.05616666666665
+          },
+          "both": {
+            "miss": 9.212499999999997,
+            "bias": -9.212499999999997
+          },
+          "recent": {
+            "miss": 7.769773148148147,
+            "bias": -5.524319444444444
+          }
+        },
+        "selection": {
+          "line": 89.30499999999999,
+          "both": 89.30499999999999,
+          "random": 80.3475,
+          "highest": 89.30499999999999
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2011,
+        "plots": 28,
+        "planned": 7,
+        "missing": 0,
+        "complete": 7,
+        "prior": 5,
+        "present": 7,
+        "n": 3,
+        "scores": {
+          "site": {
+            "miss": 14.110500000000007,
+            "bias": -14.110500000000007
+          },
+          "line": {
+            "miss": 12.696666666666673,
+            "bias": -12.696666666666673
+          },
+          "blend": {
+            "miss": 13.403583333333344,
+            "bias": -13.403583333333344
+          },
+          "both": {
+            "miss": 15.365000000000004,
+            "bias": -15.365000000000004
+          },
+          "recent": {
+            "miss": 13.240495370370374,
+            "bias": -12.401486111111117
+          }
+        },
+        "selection": {
+          "line": 96.1175,
+          "both": 90.5425,
+          "random": 86.5,
+          "highest": 96.1175
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2012,
+        "plots": 32,
+        "planned": 8,
+        "missing": 2,
+        "complete": 8,
+        "prior": 7,
+        "present": 8,
+        "n": 7,
+        "scores": {
+          "site": {
+            "miss": 8.528401360544217,
+            "bias": 5.944285714285714
+          },
+          "line": {
+            "miss": 6.090714285714283,
+            "bias": 5.94428571428571
+          },
+          "blend": {
+            "miss": 6.7578741496598616,
+            "bias": 5.944285714285712
+          },
+          "both": {
+            "miss": 7.966666666666664,
+            "bias": 7.966666666666664
+          },
+          "recent": {
+            "miss": 7.918860969387751,
+            "bias": 4.522024801587294
+          }
+        },
+        "selection": {
+          "line": 88.49666666666667,
+          "both": 88.49666666666667,
+          "random": 78.69059523809524,
+          "highest": 89.8175
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2012,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 7,
+        "present": 8,
+        "n": 7,
+        "scores": {
+          "site": {
+            "miss": 11.884438775510205,
+            "bias": -10.953928571428573
+          },
+          "line": {
+            "miss": 10.953928571428566,
+            "bias": -10.953928571428566
+          },
+          "blend": {
+            "miss": 10.953928571428568,
+            "bias": -10.953928571428568
+          },
+          "both": {
+            "miss": 12.97630952380952,
+            "bias": -12.97630952380952
+          },
+          "recent": {
+            "miss": 21.268648809523803,
+            "bias": -21.268648809523803
+          }
+        },
+        "selection": {
+          "line": 117.5075,
+          "both": 117.5075,
+          "random": 99.63357142857144,
+          "highest": 117.5075
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2013,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 8,
+        "present": 8,
+        "n": 3,
+        "scores": {
+          "site": {
+            "miss": 9.552604166666669,
+            "bias": -6.734479166666669
+          },
+          "line": {
+            "miss": 6.5313888888888885,
+            "bias": -6.5313888888888885
+          },
+          "blend": {
+            "miss": 6.632934027777783,
+            "bias": -6.632934027777783
+          },
+          "both": {
+            "miss": 5.344722222222221,
+            "bias": 5.344722222222221
+          },
+          "recent": {
+            "miss": 9.982436838624338,
+            "bias": -8.023977182539676
+          }
+        },
+        "selection": {
+          "line": 91.155,
+          "both": 91.155,
+          "random": 84.04416666666667,
+          "highest": 91.155
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2013,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 8,
+        "present": 8,
+        "n": 3,
+        "scores": {
+          "site": {
+            "miss": 27.509270833333336,
+            "bias": 27.509270833333336
+          },
+          "line": {
+            "miss": 29.848333333333333,
+            "bias": 29.848333333333333
+          },
+          "blend": {
+            "miss": 28.678802083333334,
+            "bias": 28.678802083333334
+          },
+          "both": {
+            "miss": 17.972222222222218,
+            "bias": 17.972222222222218
+          },
+          "recent": {
+            "miss": 15.248360119047623,
+            "bias": 15.248360119047623
+          }
+        },
+        "selection": {
+          "line": 72.08000000000001,
+          "both": 67.745,
+          "random": 71.41666666666667,
+          "highest": 74.42499999999998
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2014,
+        "plots": 28,
+        "planned": 7,
+        "missing": 2,
+        "complete": 7,
+        "prior": 8,
+        "present": 7,
+        "n": 5,
+        "scores": {
+          "site": {
+            "miss": 10.433208333333335,
+            "bias": -8.328041666666667
+          },
+          "line": {
+            "miss": 7.228666666666665,
+            "bias": -3.3446666666666673
+          },
+          "blend": {
+            "miss": 5.836354166666666,
+            "bias": -5.836354166666666
+          },
+          "both": {
+            "miss": 9.711916666666664,
+            "bias": -9.711916666666664
+          },
+          "recent": {
+            "miss": 9.00565376984127,
+            "bias": -1.1902688492063505
+          }
+        },
+        "selection": {
+          "line": 88.83,
+          "both": 80.51,
+          "random": 78.59366666666666,
+          "highest": 88.83
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2014,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 8,
+        "present": 8,
+        "n": 5,
+        "scores": {
+          "site": {
+            "miss": 30.66393750000001,
+            "bias": -30.66393750000001
+          },
+          "line": {
+            "miss": 31.073500000000003,
+            "bias": -31.073500000000003
+          },
+          "blend": {
+            "miss": 30.868718750000006,
+            "bias": -30.868718750000006
+          },
+          "both": {
+            "miss": 24.70625,
+            "bias": -24.70625
+          },
+          "recent": {
+            "miss": 16.104023809523806,
+            "bias": -10.07811904761905
+          }
+        },
+        "selection": {
+          "line": 95.68,
+          "both": 95.68,
+          "random": 93.58800000000001,
+          "highest": 124.1325
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2015,
+        "plots": 28,
+        "planned": 7,
+        "missing": 2,
+        "complete": 7,
+        "prior": 7,
+        "present": 7,
+        "n": 3,
+        "scores": {
+          "site": {
+            "miss": 8.706587301587293,
+            "bias": 4.813095238095222
+          },
+          "line": {
+            "miss": 13.989999999999993,
+            "bias": 10.088333333333331
+          },
+          "blend": {
+            "miss": 11.348293650793643,
+            "bias": 7.450714285714277
+          },
+          "both": {
+            "miss": 21.091666666666658,
+            "bias": 21.091666666666658
+          },
+          "recent": {
+            "miss": 8.011658399470901,
+            "bias": 0.3233581349206176
+          }
+        },
+        "selection": {
+          "line": 63.53000000000001,
+          "both": 63.53000000000001,
+          "random": 75.70916666666666,
+          "highest": 86.3625
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2015,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 8,
+        "present": 8,
+        "n": 5,
+        "scores": {
+          "site": {
+            "miss": 7.905312499999996,
+            "bias": 5.4285625000000035
+          },
+          "line": {
+            "miss": 12.001500000000002,
+            "bias": 12.001500000000002
+          },
+          "blend": {
+            "miss": 8.908218749999998,
+            "bias": 8.715031250000004
+          },
+          "both": {
+            "miss": 9.353999999999996,
+            "bias": 5.514499999999998
+          },
+          "recent": {
+            "miss": 8.8066875,
+            "bias": -3.064145833333336
+          }
+        },
+        "selection": {
+          "line": 87.5175,
+          "both": 87.5175,
+          "random": 88.2355,
+          "highest": 99.11499999999998
+        }
+      }
+    ],
+    "total_test": [
+      {
+        "site": "Clinton",
+        "year": 2008,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 0,
+        "present": 6,
+        "n": 0,
+        "scores": null,
+        "selection": null
+      },
+      {
+        "site": "Cunningham",
+        "year": 2008,
+        "plots": 24,
+        "planned": 6,
+        "missing": 0,
+        "complete": 6,
+        "prior": 0,
+        "present": 4,
+        "n": 0,
+        "scores": null,
+        "selection": null
+      },
+      {
+        "site": "Clinton",
+        "year": 2009,
+        "plots": 32,
+        "planned": 8,
+        "missing": 1,
+        "complete": 7,
+        "prior": 6,
+        "present": 6,
+        "n": 3,
+        "scores": {
+          "site": {
+            "miss": 47.00927083333334,
+            "bias": -47.00927083333334
+          },
+          "line": {
+            "miss": 35.748333333333335,
+            "bias": -35.748333333333335
+          },
+          "blend": {
+            "miss": 41.37880208333334,
+            "bias": -41.37880208333334
+          },
+          "both": {
+            "miss": 30.70416666666667,
+            "bias": -30.70416666666667
+          },
+          "recent": {
+            "miss": 47.00927083333334,
+            "bias": -47.00927083333334
+          }
+        },
+        "selection": {
+          "line": 131.9225,
+          "both": 131.9225,
+          "random": 106.47583333333334,
+          "highest": 131.9225
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2009,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 4,
+        "present": 6,
+        "n": 3,
+        "scores": {
+          "site": {
+            "miss": 11.539861111111108,
+            "bias": -1.6745833333333213
+          },
+          "line": {
+            "miss": 6.242499999999997,
+            "bias": 3.260833333333333
+          },
+          "blend": {
+            "miss": 4.007152777777786,
+            "bias": 0.7931250000000034
+          },
+          "both": {
+            "miss": 6.854166666666664,
+            "bias": -1.7833333333333385
+          },
+          "recent": {
+            "miss": 11.539861111111108,
+            "bias": -1.6745833333333213
+          }
+        },
+        "selection": {
+          "line": 89.5625,
+          "both": 89.5625,
+          "random": 77.55499999999999,
+          "highest": 89.5625
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2010,
+        "plots": 20,
+        "planned": 5,
+        "missing": 0,
+        "complete": 5,
+        "prior": 6,
+        "present": 3,
+        "n": 0,
+        "scores": null,
+        "selection": null
+      },
+      {
+        "site": "Cunningham",
+        "year": 2010,
+        "plots": 20,
+        "planned": 5,
+        "missing": 0,
+        "complete": 5,
+        "prior": 6,
+        "present": 3,
+        "n": 0,
+        "scores": null,
+        "selection": null
+      },
+      {
+        "site": "Clinton",
+        "year": 2011,
+        "plots": 28,
+        "planned": 7,
+        "missing": 1,
+        "complete": 6,
+        "prior": 3,
+        "present": 4,
+        "n": 1,
+        "scores": {
+          "site": {
+            "miss": 5.338999999999984,
+            "bias": -5.338999999999984
+          },
+          "line": {
+            "miss": 5.882499999999993,
+            "bias": -5.882499999999993
+          },
+          "blend": {
+            "miss": 5.610749999999982,
+            "bias": -5.610749999999982
+          },
+          "both": {
+            "miss": 3.813749999999999,
+            "bias": -3.813749999999999
+          },
+          "recent": {
+            "miss": 2.619306547619061,
+            "bias": 2.619306547619061
+          }
+        },
+        "selection": null
+      },
+      {
+        "site": "Cunningham",
+        "year": 2011,
+        "plots": 28,
+        "planned": 7,
+        "missing": 0,
+        "complete": 7,
+        "prior": 3,
+        "present": 5,
+        "n": 1,
+        "scores": {
+          "site": {
+            "miss": 0.45050000000000523,
+            "bias": -0.45050000000000523
+          },
+          "line": {
+            "miss": 3.1300000000000097,
+            "bias": -3.1300000000000097
+          },
+          "blend": {
+            "miss": 1.7902500000000146,
+            "bias": -1.7902500000000146
+          },
+          "both": {
+            "miss": 5.198750000000004,
+            "bias": -5.198750000000004
+          },
+          "recent": {
+            "miss": 1.258513888888885,
+            "bias": 1.258513888888885
+          }
+        },
+        "selection": null
+      },
+      {
+        "site": "Clinton",
+        "year": 2012,
+        "plots": 32,
+        "planned": 8,
+        "missing": 2,
+        "complete": 6,
+        "prior": 4,
+        "present": 4,
+        "n": 4,
+        "scores": {
+          "site": {
+            "miss": 7.212291666666669,
+            "bias": 7.212291666666669
+          },
+          "line": {
+            "miss": 5.601874999999996,
+            "bias": 5.601874999999996
+          },
+          "blend": {
+            "miss": 6.407083333333333,
+            "bias": 6.407083333333333
+          },
+          "both": {
+            "miss": 7.022812499999997,
+            "bias": 7.022812499999997
+          },
+          "recent": {
+            "miss": 7.082466269841273,
+            "bias": 7.082466269841273
+          }
+        },
+        "selection": {
+          "line": 79.6275,
+          "both": 79.6275,
+          "random": 74.360625,
+          "highest": 79.755
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2012,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 5,
+        "present": 6,
+        "n": 5,
+        "scores": {
+          "site": {
+            "miss": 10.14557142857143,
+            "bias": -8.842857142857145
+          },
+          "line": {
+            "miss": 10.702999999999998,
+            "bias": -10.702999999999998
+          },
+          "blend": {
+            "miss": 9.772928571428569,
+            "bias": -9.772928571428569
+          },
+          "both": {
+            "miss": 11.839749999999999,
+            "bias": -11.839749999999999
+          },
+          "recent": {
+            "miss": 19.15757738095238,
+            "bias": -19.15757738095238
+          }
+        },
+        "selection": {
+          "line": 117.5075,
+          "both": 117.5075,
+          "random": 97.52250000000001,
+          "highest": 117.5075
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2013,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 4,
+        "present": 6,
+        "n": 0,
+        "scores": null,
+        "selection": null
+      },
+      {
+        "site": "Cunningham",
+        "year": 2013,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 6,
+        "present": 6,
+        "n": 1,
+        "scores": {
+          "site": {
+            "miss": 24.50093750000002,
+            "bias": 24.50093750000002
+          },
+          "line": {
+            "miss": 19.547500000000028,
+            "bias": 19.547500000000028
+          },
+          "blend": {
+            "miss": 22.024218750000017,
+            "bias": 22.024218750000017
+          },
+          "both": {
+            "miss": 19.547500000000028,
+            "bias": 19.547500000000028
+          },
+          "recent": {
+            "miss": 12.240026785714306,
+            "bias": 12.240026785714306
+          }
+        },
+        "selection": null
+      },
+      {
+        "site": "Clinton",
+        "year": 2014,
+        "plots": 28,
+        "planned": 7,
+        "missing": 2,
+        "complete": 5,
+        "prior": 6,
+        "present": 4,
+        "n": 2,
+        "scores": {
+          "site": {
+            "miss": 10.747499999999995,
+            "bias": -7.346875000000004
+          },
+          "line": {
+            "miss": 12.246250000000007,
+            "bias": -12.246250000000007
+          },
+          "blend": {
+            "miss": 9.7965625,
+            "bias": -9.7965625
+          },
+          "both": {
+            "miss": 14.063750000000006,
+            "bias": -14.063750000000006
+          },
+          "recent": {
+            "miss": 10.747499999999995,
+            "bias": -1.3142361111111214
+          }
+        },
+        "selection": {
+          "line": 88.36,
+          "both": 88.36,
+          "random": 77.61250000000001,
+          "highest": 88.36
+        }
+      },
+      {
+        "site": "Cunningham",
+        "year": 2014,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 6,
+        "present": 6,
+        "n": 3,
+        "scores": {
+          "site": {
+            "miss": 19.78510416666668,
+            "bias": -19.78510416666668
+          },
+          "line": {
+            "miss": 25.126666666666676,
+            "bias": -25.126666666666676
+          },
+          "blend": {
+            "miss": 22.45588541666668,
+            "bias": -22.45588541666668
+          },
+          "both": {
+            "miss": 21.05208333333334,
+            "bias": -21.05208333333334
+          },
+          "recent": {
+            "miss": 9.242460317460313,
+            "bias": 0.8007142857142829
+          }
+        },
+        "selection": {
+          "line": 96.1725,
+          "both": 96.1725,
+          "random": 82.70916666666666,
+          "highest": 96.1725
+        }
+      },
+      {
+        "site": "Clinton",
+        "year": 2015,
+        "plots": 28,
+        "planned": 7,
+        "missing": 2,
+        "complete": 5,
+        "prior": 4,
+        "present": 4,
+        "n": 1,
+        "scores": {
+          "site": {
+            "miss": 4.049500000000009,
+            "bias": 4.049500000000009
+          },
+          "line": {
+            "miss": 10.817499999999995,
+            "bias": 10.817499999999995
+          },
+          "blend": {
+            "miss": 7.433499999999995,
+            "bias": 7.433499999999995
+          },
+          "both": {
+            "miss": 18.591249999999988,
+            "bias": 18.591249999999988
+          },
+          "recent": {
+            "miss": 1.03287499999999,
+            "bias": -1.03287499999999
+          }
+        },
+        "selection": null
+      },
+      {
+        "site": "Cunningham",
+        "year": 2015,
+        "plots": 32,
+        "planned": 8,
+        "missing": 0,
+        "complete": 8,
+        "prior": 6,
+        "present": 6,
+        "n": 3,
+        "scores": {
+          "site": {
+            "miss": 10.879687499999994,
+            "bias": 7.245729166666673
+          },
+          "line": {
+            "miss": 7.372500000000002,
+            "bias": 7.372500000000002
+          },
+          "blend": {
+            "miss": 7.631093749999995,
+            "bias": 7.30911458333334
+          },
+          "both": {
+            "miss": 7.165416666666663,
+            "bias": 4.972916666666667
+          },
+          "recent": {
+            "miss": 10.817881944444443,
+            "bias": -1.246979166666667
+          }
+        },
+        "selection": {
+          "line": 99.11499999999998,
+          "both": 89.325,
+          "random": 86.41833333333334,
+          "highest": 99.11499999999998
+        }
+      }
+    ]
+  }
+}
