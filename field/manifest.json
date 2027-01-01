@@ -335,8 +335,8 @@
     ],
     [
       "Other traits",
-      "Open",
-      "No calibrated color, taste, nutrients, storage disease, pest, flooding, cold or salt forecasts.",
+      "Partial",
+      "Earlier quality, color, nutrition, storage and damage measurements can constrain the shortlist. They cannot predict future values or certify food safety. Cold, salt and flooding responses remain uncalibrated.",
       "Standardized assays, tasting results, exposure and site-specific loss records",
       "Check each trait independently across sites and seasons."
     ],
@@ -544,9 +544,156 @@
     "dates": "All jobs are draft offsets in calendar days. 1000 is harvest day, 1001 the next day. Each row gives offset, task, role, base hours and hours per plot.",
     "search": "Optimize three of up to eleven candidates, one fixed comparison, rain only and optional automatic watering up to a seasonal cap, three planting dates and 95, 105, 115 days plus the current age. Keep all other constraints fixed. Missing markers preclude a positive diversity floor.",
     "controls": "The starting year, site, plot order seed, labels, active lines, form ranges, 2–4 repeats and allowable dates are design choices, not observed facts.",
-    "forecast": "Low and high multipliers are one minus and plus margin. Cases are [direction, probability]. Missing observations are dropped. Zero harvest is a failure. Past results are not corrected for weather.",
+    "forecast": "Low and high multipliers are one minus and plus margin. Cases are [direction, probability]. Missing observations are dropped. Zero harvest is a failure. Past results are not corrected for weather. Every planting option uses prior plot data available strictly before May 1.",
     "costs": "One buyer and one price. No fixed costs beyond the user input, no interest, capital purchases, insurance or research value. Include setup separately if needed.",
     "weights": "The effective sample is 35 historical seasons. Three shared residual cases per year create 105 weighted scenarios, not 105 independent years. Neither weather frequency nor error weights are calibrated.",
-    "defaults": "Practice site, year 2027, May 15, 105 days, rain only, 3 repeats, 100% of historical rainfall, unchanged high temperatures, first three non-check lines, random layout seed 11, maximize accepted weight. The default price and yield round NC historical means to 4 and 0 decimal places."
+    "defaults": "Practice site, year 2027, May 15, 105 days, rain only, 3 repeats, 100% of historical rainfall, unchanged high temperatures, first three non-check lines, random layout seed 11, maximize accepted weight. The default price and yield round NC historical means to 4 and 0 decimal places.",
+    "quality": "Optional requirements use inclusive bounds for each plot. Only earlier harvest years known before May 1 qualify. All eligible readings must fit. Missing values or conflicting methods block qualification. The user chooses 1–10 required years. This rule is an unvalidated policy choice. Catalog limits are input bounds only, not buyer or legal thresholds. Timely plot sheets contribute dry matter alongside quality records. Matching readings count once. Contradictory plot records put the line on hold.",
+    "followUp": "One independent uniform draw per nonempty group of held lines. Incomplete evidence takes priority over out-of-range values. This optional research sample is separate from the planned trial. A single draw cannot estimate reliability.",
+    "screenStudy": "SP-12 thresholds of 25%, 30% and 35% dry matter are illustrative guesses. No buyer requirements are active by default. The site study differs from the app’s local years and cannot estimate its error rate."
+  },
+  "traits": {
+    "dry_pct": {
+      "name": "Dry matter",
+      "unit": "% of raw root weight",
+      "low": 0.01,
+      "high": 100
+    },
+    "sweetness": {
+      "name": "Cooked sweetness",
+      "unit": "panel rating, 1 to 9",
+      "low": 1,
+      "high": 9
+    },
+    "texture": {
+      "name": "Cooked texture liking",
+      "unit": "panel rating, 1 to 9",
+      "low": 1,
+      "high": 9
+    },
+    "sugars": {
+      "name": "Total sugar",
+      "unit": "g per 100 g cooked root",
+      "low": 0,
+      "high": 100
+    },
+    "protein": {
+      "name": "Protein",
+      "unit": "g per 100 g fresh root",
+      "low": 0,
+      "high": 100
+    },
+    "fiber": {
+      "name": "Fiber",
+      "unit": "g per 100 g fresh root",
+      "low": 0,
+      "high": 100
+    },
+    "starch": {
+      "name": "Starch",
+      "unit": "g per 100 g fresh root",
+      "low": 0,
+      "high": 100
+    },
+    "lightness": {
+      "name": "Raw flesh lightness",
+      "unit": "L* from 0 black to 100 white",
+      "low": 0,
+      "high": 100
+    },
+    "redness": {
+      "name": "Raw flesh red to green",
+      "unit": "a* positive red, negative green",
+      "low": -150,
+      "high": 150
+    },
+    "yellowness": {
+      "name": "Raw flesh yellow to blue",
+      "unit": "b* positive yellow, negative blue",
+      "low": -150,
+      "high": 150
+    },
+    "beta": {
+      "name": "Beta-carotene",
+      "unit": "mg per 100 g fresh root",
+      "low": 0,
+      "high": 100000
+    },
+    "skin": {
+      "name": "Skinned roots",
+      "unit": "% by count at packing",
+      "low": 0,
+      "high": 100
+    },
+    "damage": {
+      "name": "Pest-damaged roots",
+      "unit": "% by count at harvest",
+      "low": 0,
+      "high": 100
+    },
+    "decay": {
+      "name": "Roots with decay",
+      "unit": "% by count after 30 days",
+      "low": 0,
+      "high": 100
+    },
+    "storage": {
+      "name": "Weight retained",
+      "unit": "% after 30 days",
+      "low": 0,
+      "high": 100
+    }
+  },
+  "practiceQuality": {
+    "basis": "Invented readings and thresholds for the practice trial only. Each pair gives dry matter percent and cooked sweetness. Two invented seasons repeat the pairs.",
+    "buyer": {
+      "years": 2,
+      "rules": [
+        {
+          "key": "dry_pct",
+          "min": 30,
+          "max": 100
+        },
+        {
+          "key": "sweetness",
+          "min": 5,
+          "max": 9
+        }
+      ]
+    },
+    "readings": [
+      [
+        29,
+        8
+      ],
+      [
+        31,
+        6
+      ],
+      [
+        32,
+        4
+      ],
+      [
+        35,
+        7
+      ],
+      [
+        32,
+        null
+      ],
+      [
+        30,
+        5
+      ],
+      [
+        28,
+        5
+      ],
+      [
+        31,
+        7
+      ]
+    ]
   }
 }

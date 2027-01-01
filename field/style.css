@@ -65,3 +65,6 @@ footer{border-top:1px solid var(--line);padding:22px 0;margin-top:26px}
  .cols>div.sheet{align-self:start}td,th{padding:11px 10px}#hero .metrics{gap:15px 9px}
 }
 @media print{nav,header,.actions,button,#notice,.skip,footer{display:none}body{padding:0}.sheet,.job{break-inside:avoid}*{color:black!important;background:white!important}}
+#comparison h3{margin:18px 0 2px}
+#buyer summary,#limits,#buyer .tile,#ruleSummary{overflow-wrap:anywhere}
+#buyer{scroll-margin-top:84px}

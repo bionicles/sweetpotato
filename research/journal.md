@@ -74,3 +74,21 @@ The old simulations, published-data checks and planning arithmetic are separate.
 31 tests passed. The planner completed offline file, navigation and assignment checks at 390 pixels in light mode and 1,280 pixels in both modes. The 320-pixel dark screen also passed navigation and width checks. The axe-core 4.10.3 automated accessibility scan reported no violations on those five active screens at all four settings. The full 24-page PDF cleared the footer checks. The research page retained its separate offline browser tests.
 
 A numerical replay started before the measured irrigation trade-off panel was added. All outputs matched except the planner page. Inspection confirmed the running process had loaded the previous Python renderer, which omitted the new panel data and code. Rebuilt SP-11 and both pages from the independent replay directory using the final renderer. All 69 files then matched byte for byte. These tests verify the software and calculation, not predictions for a local breeding program.
+
+### 18 · 1 January 2027 · A buyer's minimum
+
+[SP-12](SP12.md) fixed three ranking rules, three dry matter targets and two interpretations of zero before making the shortlists. The underlying data were already known from SP-11. Every site served once as the unseen location for each combination. At 30%, the stricter rule produced 10.93 versus 5.30 qualifying tonnes per hectare per planned place at Rubona and 1.83 versus 2.67 at Masoro. Masoro had no eligible choices at 35%. This prompted the additional count of exclusions recorded at af333ab.
+
+At Rubona the strict 30% rule screened out 33 of 43 locally qualifying families before ranking by yield. At Masoro it excluded all 21 local successes at 35%. Success among selected families does not measure what was lost from the wider population. A separate calculation using decimal arithmetic agreed on rankings, qualifying yields and all exclusion counts. See the [paper](quality.md).
+
+### 19 · Local decision and verification
+
+Added optional ranges for 15 measured qualities and a check across earlier harvest years. The strict rule is a design choice. The researcher can still observe a line that the automated search skips. New follow-up draws sample lines missing comparable evidence separately from those with known out-of-range values. Keep the first draw file. The draw does not revise the trial or predict its success.
+
+Found that a later planting date could previously use information unavailable at the earliest date. All options now use imported results available before May 1. A saved practice trial from the tagged 0.5.0 page loaded with identical starting forecast and recommended lines. The importer rejects old plans with potentially changed information. Keep the original version for those plans. Historical public reference values still use all published years.
+
+### 20 · Release 0.6.0 verification
+
+34 tests passed. Offline browser exercises passed at widths 320 and 390 for the two-group follow-up draw, eligibility changes, file round trips, missed-family display and empty search. The broader field workflow ran at 390 and 1,280 pixels. Automated accessibility checks ran on the five initial tabs at 390 light, 320 dark and 1,280 in both themes. Earlier research interactions passed at 390 and 1,380. Inspected the two additional pages in the 26-page report. Automated checks leave user testing open.
+
+The numerical replay started before the exploratory follow-up and page changes were complete. Its first comparison flagged the planner HTML. All numerical files already included in that process matched. The new missed-family file was absent from that process. Repeated SP-12 and both page builds in the replay folder with the final modules. All 72 outputs then matched byte for byte. The two published PDF copies also match each other. Printed metadata and random follow-up draws remain outside the numerical replay.

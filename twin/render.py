@@ -11,6 +11,11 @@ def rows(path):
         return list(csv.DictReader(f))
 
 
+def field_library():
+    modules=('quality','model','records','landscape','nursery','tradeoffs','buyer')
+    return '\n'.join(Path('field',f'{name}.js').read_text() for name in modules)
+
+
 def render(out=OUT):
     root=out/'SP10'
     data=dict(chart=json.loads((root/'chart.json').read_text()),
@@ -29,11 +34,11 @@ def render(out=OUT):
     (docs/'research.html').write_text(template.replace('/*ATLAS*/',serialized))
 
     field=Path('field')
-    program='\n'.join((field/f'{k}.js').read_text() for k in ('model','records','landscape','nursery','tradeoffs'))
+    program=field_library()
     planner=(field/'index.html').read_text().replace('/*LIBRARY*/',program)
     planner=planner.replace('/*APP*/',(field/'ui.js').read_text()).replace('/*STYLE*/',(field/'style.css').read_text())
     planner=planner.replace('@TREE@',f'https://github.com/bionicles/sweetpotato/tree/v{version}')
-    dataset=json.dumps(dict(version=version,**pack(out)),separators=(',',':')).replace('<',r'\u003c')
+    dataset=json.dumps(dict(version=version,screening=rows(out/'SP12/summary.csv'),missed=rows(out/'SP12/missed.csv'),**pack(out)),separators=(',',':')).replace('<',r'\u003c')
     (docs/'index.html').write_text(planner.replace('@VERSION@',version).replace('/*DATA*/',dataset))
 
 

@@ -10,14 +10,21 @@ RULES=('yield','average','both')
 COUNTS=('meets','below','failed','unknown','absent','empty')
 
 
+def screen(cells,train,floor,rule):
+    if rule=='yield':
+        return 'kept'
+    dm=[float(cells[i+3]) for i in train if cells[i+3]!='NA' and float(cells[i+3])>0]
+    if len(dm)<2:
+        return 'missing'
+    return 'kept' if (mean(dm) if rule=='average' else min(dm))>=floor else 'low'
+
+
 def choose(rows,held,floor,rule,omit):
     choices=[]
     for name,*cells in rows:
         train=[i for i in range(3) if i!=held]
         weight=[float(cells[i]) for i in train if not omit or float(cells[i])>0]
-        dm=[float(cells[i+3]) for i in train if cells[i+3]!='NA' and float(cells[i+3])>0]
-        if not weight or (rule!='yield' and (len(dm)<2 or
-                (mean(dm) if rule=='average' else min(dm))<floor)):
+        if not weight or screen(cells,train,floor,rule)!='kept':
             continue
         choices.append((name,mean(weight)))
     ranked=sorted(choices,key=lambda r:-r[1])[:3]
@@ -60,6 +67,16 @@ def study(out=OUT):
                                status=status,weight=weight,dry_pct=dm))
         summary.append(dict(**meta,**counts,observed=bulk/3,lower=passed/3,
                             upper=None if counts['absent'] else possible/3))
+    missed=[]
+    for held,floor,rule in product(range(3),(25,30,35),RULES):
+        train=[i for i in range(3) if i!=held]
+        counts=dict.fromkeys(('kept','missing','low'),0)
+        for name,*cells in raw:
+            status,_,_=inspect(name,cells,held,floor,False)
+            if status=='meets':
+                counts[screen(cells,train,floor,rule)]+=1
+        missed.append(dict(site=SITES[held],minimum=floor,rule=rule,qualified=sum(counts.values()),**counts))
+    export(missed,dest/'missed.csv')
     export(summary,dest/'summary.csv')
     export(places,dest/'choices.csv')
 

@@ -1,6 +1,6 @@
 # Is this a digital twin of a breeding program?
 
-**Field planner · version 0.5.0 · 1 January 2027**
+**Field planner · version 0.6.0 · 1 January 2027**
 
 The earlier software was a selection experiment. It could test how to choose parents over many simulated generations. It had no record of a particular farm's plants, field work or actual harvests.
 
@@ -9,7 +9,7 @@ The new planner can track one trial across seasons from local files. It can gene
 ### Where to start
 
 1. Open the [planner](https://bionicles.github.io/sweetpotato/) and choose the planting date, harvest age, land, staff time and water limit. Change the starting yield, price, sorting losses and costs to match your records. All starting values are examples or transfers from other regions.
-2. In Trials, choose three lines beside the comparison. A line is a group of plants tracked under one name. A block is a group of four plots. Each line appears once per block. Shuffle before printing labels. Do not shuffle after associating a plot with planted material.
+2. In Trials, set optional [buyer requirements](quality.md) and choose three lines beside the comparison. A line is a group of plants tracked under one name. A block is a group of four plots. Each line appears once per block. Shuffle before printing labels. Do not shuffle after associating a plot with planted material.
 3. In Jobs, assign an owner, review the dates and download the calendar. A staff hour is one person's work for one hour. The limit applies to total staff hours per day. It does not check staff absences, travel, equipment or competing work.
 4. In Records, save the plan and export the forecast and blank plot sheet. Keep an independent dated copy before planting. The files stay on the device unless you share them. Files contain names and farm information. Store them appropriately. Closing the page loses unsaved work.
 5. Reopen the original plan before loading results. Check errors, then advance to the next season and save again. Review the [gap list and assumptions](https://bionicles.github.io/sweetpotato/#audit) as evidence arrives.
@@ -87,7 +87,7 @@ A probability forecast can be assessed by its Brier score. Subtract the outcome,
 
 ### Second priority — verify what a new observation changes
 
-The next year uses earlier measured plots of the same line at the same named site that were available before planting. The initial estimate has the weight of three plots by default. The update adds the sum of observations to the weighted starting estimate and divides by total weight. Measured sorting shares require a positive harvest. No weight enters for missing plots. This simple averaging mixes inherited performance with site and management. A historical plan still uses the complete public reference data. Only the imported plot results have an availability cutoff.
+The next year uses earlier measured plots of the same line at the same named site available before May 1 for all planting options. The initial estimate has the weight of three plots by default. The update adds the sum of observations to the weighted starting estimate and divides by total weight. Measured sorting shares require a positive harvest. No weight enters for missing plots. This simple averaging mixes inherited performance with site and management. A historical plan still uses the complete public reference data. Only imported records have a date limit.
 
 Use repeated lines at multiple sites before separating family, site and weather effects. Withhold an entire site, later year and related families in separate checks. Compare with previous local averages and the program's actual choices. Agree on acceptable errors and costs before seeing new results.
 

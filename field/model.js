@@ -7,9 +7,10 @@ function makePlanner(data) {
  const ft=43560, lines=data.panel;
  const defaults={...cfg,site:'Demo farm',year:2027,start:'05-15',days:105,water:0,reps:3,
    rain:100,warming:0,price:+data.bench.price.toFixed(4),yield:+data.bench.baseYield.toFixed(0),
-   owners:data.jobs.map(j=>j[2]),picks:lines.slice(1,4).map(l=>l.id),objective:'paid',seed:11};
+   buyer:emptyBuyer(),owners:data.jobs.map(j=>j[2]),picks:lines.slice(1,4).map(l=>l.id),objective:'paid',seed:11};
  const plant=p=>p.year+'-'+p.start;
- const age=p=>Math.round((Date.parse(plant(p))-Date.parse(p.year+'-05-01'))/86400000);
+ const cutoff=p=>p.year+'-'+data.bounds.start[0];
+ const age=p=>Math.round((Date.parse(plant(p))-Date.parse(cutoff(p)))/86400000);
  const harvest=p=>day(plant(p),p.days);
  function climate(p,season){
    let store=p.initial*p.capacity,added=0,deficit=0,need=0,heat=0,rain=0;
@@ -54,7 +55,7 @@ function makePlanner(data) {
    return {variety:variety/30,variable,kept}
  }
  function estimates(p,line,history){
-   const obs=history.filter(r=>r.site===p.site&&r.id===line.id&&r.available<plant(p)&&r.status!=='missing');
+   const obs=history.filter(r=>r.site===p.site&&r.id===line.id&&r.available<cutoff(p)&&r.status!=='missing');
    const [bulk,quality,tolerance]=line.factors||[0,0,0];
    const pool=(initial,values)=>(initial*p.prior+total(values))/(p.prior+values.length);
    const normal=pool(p.yield*(1+p.lineYield*bulk),obs.map(r=>r.pounds*ft/r.area));
@@ -93,7 +94,8 @@ function makePlanner(data) {
    function quantile(q){let sum=0;for(const [v,w] of cases)if((sum+=w)>=q-1e-12)return v}
    return {low:quantile(.1),high:quantile(.9),prob:total(cases.map(([v,w])=>v>=p.minSale?w:0))}
  }
- function run(p,roster,history){
+ function run(p,roster,history,screen){
+   if(p.buyer.rules.length&&!screen)throw Error('Check the quality requirements before ranking lines.');
    const weather=histories(p),res=resources(p,weather);
    const rows=roster.map(l=>predict(p,l,history,weather));
    return picks=>{
@@ -104,16 +106,20 @@ function makePlanner(data) {
      const paid=mean(series),net=paid*p.price*res.area/ft-res.cost;
      const dry=mean(selected.map(r=>r.paid*r.dm/100));
      const stats=genetics(pool),risks=[...res.risks];
+     if(screen){
+       const blocked=picks.filter(id=>!screen.eligible.includes(id));
+       if(blocked.length)risks.push('Quality hold for '+blocked.join(', ')+'. Check the evidence under Trials.');
+     }
      if(stats&&stats.variety<p.minVariety)risks.push('The three lines fall below the genetic variety minimum.');
      if(!stats&&p.minVariety>0)risks.push('Genetic counts are missing. Supply them or set the minimum to zero.');
      return {p:{...p,picks},weather,rows,selected,series,paid,dry,net,stats,...res,risks,...distribution(p,series)}
    }
  }
- function search(p,roster,history){
+ function search(p,roster,history,screen){
    let tried=0,feasible=0,best=null;
-   for(const start of new Set(['05-01','05-15','06-01',p.start]))
+   for(const start of data.bounds.start)
     for(const days of new Set([95,105,115,p.days]))for(const water of (p.waterBudget?[0,1]:[0])){
-     const evaluate=run({...p,start,days,water},roster,history);
+     const evaluate=run({...p,start,days,water},roster,history,screen);
      for(let a=1;a<roster.length-2;a++)for(let b=a+1;b<roster.length-1;b++)for(let c=b+1;c<roster.length;c++){
        tried++;
        const result=evaluate([a,b,c].map(i=>roster[i].id));
@@ -137,5 +143,5 @@ function makePlanner(data) {
      return order.map((id,j)=>({id,plot:p.year+'-'+(i+1)+'-'+(j+1)}))
    }).flat()
  }
- return {defaults,lines,day,plant,harvest,plots,run,search,tasks,genetics,distribution,histories,estimates}
+ return {defaults,lines,day,plant,cutoff,harvest,plots,run,search,tasks,genetics,distribution,histories,estimates}
 }

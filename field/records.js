@@ -6,18 +6,20 @@ function recordTools(data,M){
  const csv=rows=>rows.map(row=>row.join(',')).join('\r\n')+'\r\n';
  const clean=text=>text.replace(/^\uFEFF/,'').trimEnd().split(/\r?\n/);
  function number(v,low,high,label){
-   require(typeof v==='string'&&/^\d+(\.\d+)?$/.test(v)&&Number.isFinite(+v)&&+v>=low&&+v<=high,'Check '+label+' ('+low+' to '+high+').');
+   require(typeof v==='string'&&/^-?\d+(\.\d+)?$/.test(v)&&Number.isFinite(+v)&&+v>=low&&+v<=high,'Check '+label+' ('+low+' to '+high+').');
    return +v
  }
  function validDate(v){
    return /^\d{4}-\d\d-\d\d$/.test(v)&&Number.isFinite(Date.parse(v))&&M.day(v,0)===v
  }
+ const quality=qualityTools(data,{require,number,validDate,validName,csv,clean,decision:M.cutoff});
  function check(p,roster){
    require(p&&Object.keys(p).length===Object.keys(M.defaults).length&&
      Object.keys(M.defaults).every(k=>Object.hasOwn(p,k)),'Unexpected plan fields.');
    for(const [key,base] of Object.entries(M.defaults)){
      const v=p[key],b=data.bounds[key];
-     if(key==='owners')require(Array.isArray(v)&&v.length===data.jobs.length&&v.every(validName),'Check team names. Use letters, numbers, spaces, dashes, underscores or periods.');
+     if(key==='buyer')quality.validate(v);
+     else if(key==='owners')require(Array.isArray(v)&&v.length===data.jobs.length&&v.every(validName),'Check team names. Use letters, numbers, spaces, dashes, underscores or periods.');
      else if(key==='picks')require(Array.isArray(v)&&v.length===3&&new Set(v).size===3&&
        v.every(id=>roster.slice(1).some(l=>l.id===id)),'Pick exactly three lines.');
      else if(key==='site')require(validName(v),'Use a short site name starting with a number or letter.');
@@ -84,7 +86,15 @@ function recordTools(data,M){
  }
  function restore(text){
    const s=JSON.parse(text);
-   require(s.version===data.version&&typeof s.demo==='boolean'&&Array.isArray(s.completed)&&s.completed.length<=99,'Open a saved plan from version '+data.version+'.');
+   const legacy=s.version==='0.5.0'&&data.version==='0.6.0';
+   if(legacy){
+     for(const p of [s.p,...s.completed.map(c=>c.p)]){
+       require(!Object.hasOwn(p,'buyer'),'Unexpected requirements in an older plan.');
+       p.buyer=quality.fresh()
+     }
+     s.version=data.version;s.quality=''
+   }
+   require(s.version===data.version&&typeof s.quality==='string'&&typeof s.demo==='boolean'&&Array.isArray(s.completed)&&s.completed.length<=99,'Open a saved plan from version '+data.version+'.');
    const roster=s.demo?M.lines:rosterCSV('line,markers\n'+csv(s.roster.map(r=>[r.id,r.markers===null?'':r.markers.join('')])));
    require(JSON.stringify(roster)===JSON.stringify(s.roster),'The line registry has changed.');
    let previous=0;
@@ -93,9 +103,14 @@ function recordTools(data,M){
      require(entry.p.year>previous&&entry.p.site===s.p.site,'Keep all seasons in order for the same site.');
      previous=entry.p.year
    }
-   ledger(s);
+   quality.records(s.quality,s.p.site,roster);
+   const past=ledger(s);
+   if(legacy)for(const p of [...s.completed.map(c=>c.p),s.p]){
+     require(!past.some(r=>r.status!=='missing'&&r.available>=M.cutoff(p)&&r.available<M.plant(p)),
+       'This plan used records after the new cutoff. Open it with version 0.5.0 to preserve the forecast.')
+   }
    require(Array.isArray(s.done)&&s.done.every(i=>Number.isInteger(i)&&i>=0&&i<data.jobs.length),'Invalid work list.');
-   return {version:data.version,roster,demo:s.demo,p:s.p,completed:s.completed.map(c=>({p:c.p,csv:c.csv})),done:s.done}
+   return {version:data.version,quality:s.quality,roster,demo:s.demo,p:s.p,completed:s.completed.map(c=>({p:c.p,csv:c.csv})),done:s.done}
  }
  function ical(p){
    const date=d=>d.replaceAll('-','');
@@ -105,5 +120,5 @@ function recordTools(data,M){
      'DESCRIPTION:'+j.role+' / '+j.hours+' staff hours','END:VEVENT']);
    return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sweetpotato//Planner//EN',...items,'END:VCALENDAR',''].join('\r\n')
  }
- return {check,csv,rosterCSV,template,observations,score,delivery,ledger,restore,ical}
+ return {quality,check,csv,rosterCSV,template,observations,score,delivery,ledger,restore,ical}
 }

@@ -8,6 +8,7 @@ from statistics import mean
 import numpy as np
 from twin.field import benchmark,pack,read_data
 from twin.weather import climate
+from twin.render import field_library
 from twin.model import Dosage, Design
 
 
@@ -41,6 +42,6 @@ class Field(unittest.TestCase):
     def test_planning(self):
         data=dict(version=Path('VERSION').read_text().strip(),**pack())
         data['expected']=Dosage().diversity(np.array([[l['markers'] for l in data['panel'][1:4]]]),Design())[0]
-        code='\n'.join(Path('field/'+name+'.js').read_text() for name in ['model','records','nursery','tradeoffs'])
+        code=field_library()
         checks=Path('checks/field.cjs').read_text()
         subprocess.run(['node','-e',code+'\n'+checks],input=json.dumps(data),check=True,text=True)

@@ -52,7 +52,7 @@ for(const bad of ['ok,0,0,','ok,50,51,','ok,,,','missing,1,,','failed,1,0,','ok,
 }
 for(const date of ['2027-01-01','2027-09-31','2027-1-1'])assert.throws(()=>t.observations(filled.replace('2027-09-30',date),p,roster));
 assert.throws(()=>t.observations(filled.replace(plots[0].plot,plots[1].plot),p,roster));
-const state={version:data.version,p:next,completed:[{p,csv:filled}],demo:true,roster,done:[]};
+const state={version:data.version,quality:"",p:next,completed:[{p,csv:filled}],demo:true,roster,done:[]};
 assert.deepEqual(t.restore(JSON.stringify(state)),state);
 assert.throws(()=>t.restore(JSON.stringify({...state,p})));
 assert.throws(()=>t.restore(JSON.stringify({...state,p:{...next,pass:102}})));
@@ -89,3 +89,52 @@ assert(severe.paid<test({...p,rain:0,water:1,waterBudget:20}).paid);
 assert(severe.paid<test({...p,rain:25}).paid);
 assert.equal(test({...p,initial:0,rain:0}).paid,0);
 near(r.paid,14053.88475502518);
+
+const q=t.quality;
+const spec={years:1,rules:[{key:'dry_pct',min:30,max:35}]};
+const restricted={...p,buyer:spec},header=q.template(restricted,roster).split('\r')[0];
+const quality=[header,...roster.slice(1,6).map((l,i)=>[p.site,l.id,'2026-10-10','2027-04-30','Plot-'+i,'dry_pct','Plot sheet',[30,35,33,29,null][i]].join(','))].join('\n');
+const evaluate=(text,plan=restricted,ledger=[])=>q.screen(plan,roster,ledger,text);
+const audit=evaluate(quality);
+assert.deepEqual(audit.eligible,p.picks);
+assert.match(audit.tests[4].checks[0].reason,/missing/);
+assert.equal(m.search(restricted,roster,[],audit).feasible,18);
+assert.throws(()=>m.search(restricted,roster,[]));
+const late=quality.replaceAll('2027-04-30','2027-05-01');
+assert.equal(evaluate(late).excluded,5);
+assert.equal(m.search(restricted,roster,[],evaluate(late)).best,null);
+assert.equal(evaluate(quality.replace('Plot sheet','Scale')).eligible.length,0);
+assert.equal(evaluate(quality,{...p,buyer:{...spec,years:2}}).eligible.length,0);
+assert.equal(evaluate(quality.replaceAll('2026-10-10','2027-01-01')).eligible.length,0);
+assert.equal(evaluate(quality.replaceAll('2026-10-10','2027-01-01')).excluded,5);
+assert.equal(q.records(quality.replace('dry_pct,Plot sheet,30','redness,Color,-30'),p.site,roster)[0].value,-30);
+for(const bad of [quality.replace('Plot-1','Plot-0'),quality.replace('Plot-1,dry_pct','Plot-0,texture'),
+  quality.replace('2026-10-10','2026-11-31'),quality.replace('30\n','-2\n'),quality.replace(p.site,'Elsewhere'),
+  quality.replace('dry_pct','__proto__'),quality.replace('Plot sheet','=1+1')])assert.throws(()=>evaluate(bad));
+assert.throws(()=>q.validate({...spec,rules:spec.rules.concat(spec.rules)}));
+assert.throws(()=>q.validate({...spec,years:0}));
+const known={...obs[2],id:p.picks[0],date:'2026-10-10',available:'2027-04-30',plot:'Plot-0',dm:31};
+assert.deepEqual(evaluate('',restricted,[known]).eligible,[p.picks[0]]);
+assert.deepEqual(evaluate(quality,restricted,[known]).eligible,p.picks.slice(1));
+assert.equal(evaluate(quality,restricted,[{...known,dm:null}]).tests[0].checks[0].plots,1);
+assert.deepEqual(evaluate(quality,restricted,[{...known,plot:'Extra',dm:27}]).eligible,p.picks.slice(1));
+assert.deepEqual(evaluate(quality,restricted,[{...known,available:'2027-05-01'}]),audit);
+for(const start of data.bounds.start)assert.deepEqual(test({...p,start},[{...known,available:'2027-05-01'}]),test({...p,start}));
+const saved={...state,quality,p:{...next,buyer:spec}};
+assert.deepEqual(t.restore(JSON.stringify(saved)),saved);
+const legacy=structuredClone(state);
+legacy.version='0.5.0';delete legacy.quality;delete legacy.p.buyer;delete legacy.completed[0].p.buyer;
+assert.deepEqual(t.restore(JSON.stringify(legacy)),state);
+legacy.completed[0].csv=filled.replaceAll('2027-09-30','2028-05-03');
+assert.throws(()=>t.restore(JSON.stringify(legacy)),/cutoff/);
+
+const words=[0,4294967295,3];
+const draw=q.sample(restricted,audit,()=>words.shift());
+assert.equal(words.length,1);
+assert.deepEqual(draw.selected,[{group:'Outside range',id:'SP04',size:1},{group:'Check evidence',id:'SP08',size:4}]);
+assert.equal(draw.log.trim().split('\r\n').length,6);
+assert.equal(q.sample(p,evaluate('',p),()=>assert.fail()).selected.length,0);
+const indices=[4294967295,2];
+const three={tests:audit.tests.slice(4,7)};
+assert.equal(q.sample(restricted,three,()=>indices.shift()).selected[0].id,'SP07');
+assert.equal(indices.length,0);

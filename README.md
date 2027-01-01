@@ -1,8 +1,10 @@
 # Sweetpotato · Plan a breeding trial
 
-[**Open the planner**](https://bionicles.github.io/sweetpotato/) · [Trial guide](research/field.md) · [Validation audit](research/validation.md) · [Assumptions and gaps](field/manifest.json) · [Research and calculator](https://bionicles.github.io/sweetpotato/research.html) · [Printable report](reports/research.pdf) · [Reproduction](#reproduce-v050)
+[**Open the planner**](https://bionicles.github.io/sweetpotato/) · [Trial guide](research/field.md) · [Validation audit](research/validation.md) · [Assumptions and gaps](field/manifest.json) · [Research and calculator](https://bionicles.github.io/sweetpotato/research.html) · [Printable report](reports/research.pdf) · [Reproduction](#reproduce-v060)
 
-**Version 0.5.0 is a scenario planner with manual updates.** A digital twin should track the state of a specific real program and demonstrate reliable predictions on new data. We have no verified connection to a Charleston breeding program or evidence of local forecast accuracy. None of these results represents an endorsement, release recommendation, food safety decision or prediction of commercial gain.
+**Version 0.6.0 is a scenario planner with manual updates.** A digital twin should track the state of a specific real program and demonstrate reliable predictions on new data. We have no verified connection to a Charleston breeding program or evidence of local forecast accuracy. None of these results represents an endorsement, release recommendation, food safety decision or prediction of commercial gain.
+
+**A high-yielding shortlist can hide useful lines.** At one Rwandan site a strict dry matter check more than doubled the qualifying yield of three choices while excluding 33 of 43 families that met the target locally. See the [cross-site study](research/quality.md) and [every choice](reports/SP12/choices.csv). The result supports checking some rejected lines locally.
 
 ## What you can do
 
@@ -10,6 +12,7 @@
 2. Check the plot list, genetic variety, likely demand for nursery space and draft work dates. Assign owners and download a spreadsheet or calendar. Dates, costs and probabilities are examples until verified.
 3. Use Records to save a local copy and export a forecast before harvest. Reopen that copy to score actual plot outcomes. Keep failures separate from missing measurements. Advance the season and save again. Imports stay in the browser. The model never promotes itself to verified status.
 4. Check the [published data extracts](evidence/trials), [460 retrospective comparisons](reports/SP11/external.csv) and [manifest](field/manifest.json). Four of eight leading irrigated lines also ranked in the top eight under drought in one study. A three-site yield comparison reversed when printed zeros were excluded. The studies do not validate the full planner.
+5. Open Trials to try invented measurements or load your own for up to 15 qualities. Require each candidate to meet all buyer limits, then compare plans. Check the reasons for every hold and draw a sample for separate review. Save the draw before updating the plan. All dates use imported results available before May 1.
 
 The field guide describes what remains open, including compatibility, nursery and field histories, soil measurements, storage grades, safety, quality and weather-related losses. [Program plan](research/plan.md) · [Record formats and units](research/data.md) · [Glossary](research/glossary.md)
 
@@ -64,14 +67,14 @@ Two experiments each evaluated 24 rounds of choosing eight of 48 simulated candi
 * [SP-01 results](reports/) and [SP-02 results](reports/SP02/) include every development and validation run, averaged trajectories, world-level differences and decision summaries. The [Blood audit](blood/README.md) checks paired sums in a separate language.
 * [Glossary](research/glossary.md) defines crop science, statistics and software terms. The site works offline from [docs/index.html](docs/index.html) with no remote code or data requests.
 
-## Reproduce v0.5.0
+## Reproduce v0.6.0
 
 For SP-10 alone, run `python3 -m twin.islands.study development`, `python3 -m twin.islands.study validation`, `python3 -m twin.islands.analysis` and `python3 -m twin.islands.delay` in sequence after setup in a disposable copy. These write to reports/SP10. The full replay below keeps the archived results separate.
 
 Use Git, Node.js 24.22 for the JavaScript tests, g++ 14.2.0 with C++17 support, Python 3.12.14 and the pinned numerical packages. The tested computer ran 64-bit Debian Linux. Run these commands from a fresh directory. The file check verifies the downloaded copy. The replay rebuilds the evidence in a separate folder and compares it with the archived results.
 
 ```sh
-git clone --branch v0.5.0 --depth 1 https://github.com/bionicles/sweetpotato.git
+git clone --branch v0.6.0 --depth 1 https://github.com/bionicles/sweetpotato.git
 cd sweetpotato
 sha256sum -c SHA256SUMS
 python3 -m venv .venv
@@ -81,11 +84,11 @@ python3 -m unittest discover -s checks -v
 OPENBLAS_NUM_THREADS=1 python3 -m checks.replay
 ```
 
-Exact reproduction covers 69 files including arrays, tables, decisions and both web pages. Arithmetic libraries and processor differences can affect the last digits. Investigate differences before citing results. Checksums identify file changes relative to this version. They cannot establish scientific validity.
+Exact reproduction covers 72 files including arrays, tables, decisions and both web pages. Arithmetic libraries and processor differences can affect the last digits. Investigate differences before citing results. Checksums identify file changes relative to this version. They cannot establish scientific validity.
 
 **Optional report checks.** Install `requirements-reports.txt` in the same environment. The tested setup used Chromium 156 at `/usr/bin/chromium`, Playwright 1.62.0, Pandoc 3.1.11.1 and Liberation fonts. Run `python3 -m checks.planner` for local file and layout tests. Install optional accessibility checks first with `npm install --prefix .build/a11y axe-core@4.10.3`. Run `python3 -m checks.browser` to exercise the earlier interactive report offline and `python3 -m checks.print_report` to reprint the study manuscripts. PDF metadata and screenshots can vary by device and date. Check the archived files before reprinting. See [Blood instructions](blood/README.md) for the optional independent calculation.
 
-To regenerate just SP-11 and the two pages, run `python3 -m twin.field` then `python3 -m twin.render` from the repository root. These commands replace the SP-11 summary, its table of predictions and both web pages. They use the published extracts in this repository. The standalone planner requires no server, cookies, account or data submission. Save both pages and the report together for offline navigation.
+To regenerate SP-11, SP-12 and the two pages, run `python3 -m twin.field`, `python3 -m twin.requirements` and `python3 -m twin.render` from the repository root. These commands replace the SP-11 summary, its table of predictions, three SP-12 tables and both web pages. They use the published extracts in this repository. The standalone planner requires no server, cookies, account or data submission. Save both pages and the report together for offline navigation.
 
 ### How to read the data
 
@@ -103,4 +106,4 @@ SP-01 and SP-02 use independent simulated populations for development and valida
 
 ### Version history and updates
 
-The SP-01 design was recorded at `920efc0` and its choice at `b97e38b`. The SP-02 design and choice are `13523cb` and `30fda85`. The SP-04 comparison and amendment are `0b37abc` and `57f6a5d`. The long-run plan and training locks are `af1efdf` and `8f8e0ef`. Additional prospective checks were defined in `b09d45e`, `6780061` and `feff106`. The release tag identifies the complete analysis and public page. Before publishing a new version, update VERSION and the dated interpretation, rerun the checks, review the changed assumptions, refresh SHA256SUMS, create a new tag and publish only the checked docs directory to the gh-pages branch. Keep prior study locks and release tags intact.
+The SP-12 plan is in `87a2918` and its exploratory follow-up in `af333ab`. The SP-01 design was recorded at `920efc0` and its choice at `b97e38b`. The SP-02 design and choice are `13523cb` and `30fda85`. The SP-04 comparison and amendment are `0b37abc` and `57f6a5d`. The long-run plan and training locks are `af1efdf` and `8f8e0ef`. Additional prospective checks were defined in `b09d45e`, `6780061` and `feff106`. The release tag identifies the complete analysis and public page. Before publishing a new version, update VERSION and the dated interpretation, rerun the checks, review the changed assumptions, refresh SHA256SUMS, create a new tag and publish only the checked docs directory to the gh-pages branch. Keep prior study locks and release tags intact.

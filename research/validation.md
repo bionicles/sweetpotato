@@ -1,6 +1,6 @@
 # What would make the planner a verified twin?
 
-Version 0.5.0 · Read this before using an output for a program decision.
+Version 0.6.0 · Read this before using an output for a program decision.
 
 A credible twin needs a real counterpart, a way of keeping its records current and an independent test that the forecasts improve decisions. This software passes a narrower test. It can take a trial from an initial plan to a matched harvest and into a new season. Its local forecast accuracy is unknown. A file import is never evidence of institutional affiliation.
 
@@ -11,6 +11,7 @@ A credible twin needs a real counterpart, a way of keeping its records current a
 | Inputs | Published numerical rows and station data in the repository. Daily values checked against 175 monthly summaries. | Rounding, zero coding, unobserved management differences, station versus field conditions. |
 | Inheritance | Six-copy calculation checked on identical and opposite parents. Candidate variety compared with the Python implementation. | Missing chromosome relationships, double reduction (inheriting copies descended from the same chromosome), fertility and local variant effects. |
 | Decisions | Same 35 weather histories and constraints for every choice. Checks on land, peak hours, costs, no available water, empty feasible sets and known reference plans. | Favorable guesses can cause a plan to win. No independent comparison of selected plans. |
+| Buyer requirements | [SP-12](quality.md) checked choices across sites. Tests cover missing values, mixed methods, signed color readings, conflicting plots, cutoff dates and empty shortlists. | Local choice of requirements, completeness, future accuracy and the cost of dropping useful lines remain unknown. |
 | Operations | Verified task dates, calendar events, editable ownership, repeated blocks and plot identities. | A worker can still be unavailable. Planting stock, equipment, storage and neighboring work are not booked. |
 | Records | Synthetic trial round trip with a saved plan, failed crop, unmeasured plot, invalid weights and a later season. Date ordering and delayed availability checked. | The app cannot know if the plan was saved before harvest or if someone changed IDs outside the program. |
 | Prediction checks | Absolute errors for total and graded weights and dry matter. Probability score only with full accepted weights at the planned areas. | Missing delivery lots can bias the sample. Calibration needs independent seasons with a range of conditions. |

@@ -27,6 +27,61 @@ def upload(page,which,text):
     request.value.set_files(dict(name=file,mimeType='text/plain',buffer=text.encode()))
 
 
+def buyer_check(page,width,theme):
+    open_tab(page,'trials')
+    page.click('#example')
+    assert '4 of 8' in page.inner_text('#buyerStatus')
+    assert 'SP05' in page.inner_text('#checks')
+    page.screenshot(path=str(WORK/f'buyer-{width}-{theme}.png'))
+    page.click('#sampling summary')
+    page.click('#sample')
+    assert 'SP05 · 1 in 1' in page.inner_text('#pickedAudit')
+    assert '1 in 3' in page.inner_text('#pickedAudit')
+    with page.expect_download() as job:
+        page.click('#sampleLog')
+    assert job.value.path().read_text().count(',yes')==2
+    assert page.locator('#sample').is_disabled()
+    records=download(page,'checks')
+    assert 'missing values' in records and len(records.splitlines())==17
+    page.click('#qualityFiles summary')
+    assert len(download(page,'qualities').splitlines())==17
+    assert len(download(page,'currentQuality').splitlines())==33
+    open_tab(page,'plan')
+    page.click('#find')
+    page.click('#accept')
+    open_tab(page,'records')
+    saved=download(page,'plan')
+    chosen=json.loads(saved)
+    assert set(chosen['p']['picks'])<={'SP02','SP04','SP06','SP08'}
+    open_tab(page,'trials')
+    page.click('#editBuyer summary')
+    page.fill('#ruleMin','36')
+    page.click('#ruleForm button')
+    assert '0 of 8' in page.inner_text('#buyerStatus')
+    open_tab(page,'plan')
+    page.click('#find')
+    assert 'Fewer than three' in page.inner_text('#best') and page.locator('#accept').count()==0
+    open_tab(page,'trials')
+    page.click('#clearQuality')
+    upload(page,'quality',chosen['quality'])
+    page.wait_for_function("document.querySelector('#fileStatus').innerText.startsWith('32 rows')")
+    for key in ('dry_pct','sweetness'):
+        page.click('[data-remove='+key+']')
+    assert 'No buyer' in page.inner_text('#buyerStatus')
+    open_tab(page,'records')
+    upload(page,'plan',saved)
+    page.locator('#plan').wait_for(state='visible')
+    assert '4 of 8' in page.inner_text('#ruleSummary')
+    open_tab(page,'audit')
+    page.select_option('#studyFloor','35')
+    assert '1.40' in page.inner_text('#comparison')
+    assert '0 of 21 kept' in page.inner_text('#missed')
+    page.select_option('#studyZeros','exclude')
+    page.select_option('#studyFloor','25')
+    assert 'or more' in page.inner_text('#comparison')
+    assert page.evaluate('document.body.scrollWidth<=innerWidth')
+
+
 def exercise(page):
     page.set_default_timeout(5000)
     page.click('#find')
@@ -106,6 +161,11 @@ with sync_playwright() as pw:
                   type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']
                   }})).violations.map(x=>[x.id,x.nodes.map(n=>n.target).slice(0,5)])""")
                 assert not violations,(name,theme,violations)
+        if width in (390,320):
+            buyer_check(page,width,theme)
+            open_tab(page,'plan')
+            page.goto('about:blank')
+            page.set_content(Path('docs/index.html').read_text())
         if width in (390,1280):
             exercise(page)
         assert not errors,errors

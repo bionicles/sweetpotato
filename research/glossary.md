@@ -116,3 +116,8 @@ Here “synthetic” or “in silico” means made by computer simulation. A **d
 | Absolute error and baseline | Absolute error is the distance from a prediction to a measurement, ignoring the sign. A baseline is a simpler way of predicting used to check whether the added complexity helps. |
 | Calibration | A 70% forecast is calibrated if about 70% of comparable cases reach the target over time. Entering a precise probability does not establish calibration. |
 | Partial, open, implemented | Partial means a feature exists but still lacks necessary evidence or operations. Open means the stated prediction or clearance cannot be provided. Implemented means the specified software feature works in tests, without implying local scientific validation. |
+| Buyer requirement | A limit chosen for a specific outlet, such as a minimum amount of dry matter. Software entry limits have no commercial or legal standing. |
+| On hold | The line has missing, inconsistent or out-of-range evidence for a required quality. The automated search leaves it out. A researcher can still select it for observation. |
+| Cutoff | The date by which a record must have been available. Here, anything first known on May 1 or later is left out of the seasonal comparison. |
+| Panel rating | A score given by a group of tasters under an agreed procedure. A sweetness rating and a chemical measurement of sugar describe different things. |
+| Qualifying weight per planned place | Total yield known to meet a requirement divided by the original number of places. Unfilled places contribute zero. |

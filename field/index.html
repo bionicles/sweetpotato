@@ -13,6 +13,7 @@
 <div id="notice" role="status"></div>
 <section id="plan">
 <h1>Plan the season</h1>
+<p>Choose lines, check buyer requirements and plan field work. Save a forecast before planting to compare it with the harvest.</p>
 <p id="intro"></p>
 <div class="dashboard">
 <div>
@@ -39,7 +40,8 @@
 <div><div class="sheet"><h2>Find a better plan</h2>
 <p>Try every group of three candidates with three planting dates, three harvest ages plus your own, and two watering options. Keep the comparison line and the number of repeats fixed.</p>
 <label>What matters most?<select id="goal"><option value="paid">Pounds the buyer accepts</option><option value="low">Pounds in a poor season</option><option value="dry">Dry matter in accepted roots</option><option value="net">Money left after trial costs</option></select></label>
-<p class="small">Automatic watering assumes equipment is available. Set the seasonal allowance to zero to exclude it. All estimates depend on assumptions.</p>
+<p class="small">Automatic watering assumes equipment is available. Set the seasonal allowance to zero to exclude it. Every date uses records available before May 1. All estimates depend on assumptions.</p>
+<p id="ruleSummary"></p>
 <button id="find">Compare plans</button><div id="best" aria-live="polite"></div></div>
 <div class="sheet"><h2>What would change the result?</h2><div id="sensitivity"></div>
 <p class="small">Each row changes one setting. Changes may interact on a real farm.</p></div></div>
@@ -55,8 +57,44 @@
 <section id="trials" hidden>
 <h1>Choose the trial lines</h1>
 <p>Compare the same line in every block. A block is a group of nearby plots. Repeating the comparison helps separate differences between plants from differences across a field.</p>
+<div class="sheet" id="buyer">
+<div class="eyebrow">Before comparing plans</div>
+<h2>What does the buyer require?</h2>
+<p>Give each quality a range. Every recorded result for a candidate must fall inside it, including the endpoints. You can still test a line that misses a requirement by picking it yourself. The comparison line always stays.</p>
+<div id="buyerStatus" role="status"></div>
+<div id="buyerRules"></div>
+<button id="example" class="light">Try two requirements with invented data</button>
+<details id="editBuyer"><summary>Set a requirement</summary>
+<form id="ruleForm">
+<label>Quality to check<select id="traitKey"></select></label>
+<p id="traitUnits"></p>
+<div class="fields">
+<label>Minimum<input id="ruleMin" required type="number" step="any"></label>
+<label>Maximum<input id="ruleMax" required type="number" step="any"></label>
+<label>Harvest years needed for every quality<input id="ruleYears" type="number" required min="1" max="10"></label>
+</div>
+<button>Apply requirement</button>
+<p class="small">Use a buyer’s actual limits. The full ranges shown for new qualities only check data entry. A panel rating is a group’s taste score. Higher numbers mean sweeter or better liked. Color uses the L*, a* and b* scale. A gram is g. A milligram (mg) is a thousandth of a gram.</p>
+</form></details>
+<details id="qualityFiles"><summary>Use your measurements</summary>
+<p>Set the site in Plan first. Download a blank sheet after choosing requirements. Add one row per plot, harvest year and quality, including missing readings. Keep the plot name and line consistent. Give the method a short name that identifies how the reading was taken. Use the same method for all lines.</p>
+<p>Enter harvest and result dates like 2026-10-01. A blank value or mixed methods puts a line on hold. Include every plot. The app cannot detect a row you left out. We also check earlier dry matter readings from your plot sheets. Give the method the name “Plot sheet” if measured the same way. Use the original plot name to add a missing reading.</p>
+<div class="actions"><button class="light" data-save="qualities">Blank quality sheet</button><button data-load="quality">Load or replace sheet</button><button id="downloadQuality" data-save="currentQuality" class="light">Save current sheet</button><button id="clearQuality" class="light">Clear sheet</button></div>
+<p id="fileStatus" class="small"></p>
+<a href="@TREE@/research/data.md">File format and units</a></details>
+<div id="checks"></div>
+<details id="sampling" hidden><summary>Check what we might miss</summary>
+<p>Draw one line at random from each group on hold. “Check evidence” covers incomplete or conflicting records first. “Outside range” covers the rest. Each line has the same chance within its group.</p>
+<p>Save the first draw and the check results together. Drawing again to find a favorite would bias the sample. Review the records, permissions, identity and safety before considering any separate trial. The draw leaves the field plan, budget and calendar unchanged.</p>
+<button id="sample">Draw for follow-up</button>
+<div id="pickedAudit" role="status"></div>
+<button id="sampleLog" hidden class="light">Save draw and chances</button>
+<p class="small">The draw clears when the plan is recalculated. The saved draw lists all held lines in order with the positions drawn. Use those positions to repeat the selection.</p></details>
+<div class="actions"><button class="light" id="saveChecks" data-save="checks">Save check results</button><a href="#plan">Compare plans</a></div>
+<p class="small">These checks use earlier harvests. They cannot promise quality this season, verify resistance or clear food for sale. They limit the search. They do not change the estimated pounds after sorting and storage.</p>
+</div>
 <div class="sheet"><div id="lineTable"></div><div class="actions"><button id="choose">Use these three</button><span id="count" role="status"></span></div>
-<p class="small">Yield is total pounds per acre. Accepted means pounds left after sorting and storage. Dry matter is the percentage of root weight left after removing water. Records counts earlier measured plots available at planting.</p></div>
+<p class="small">Yield is total pounds per acre. Accepted means pounds left after sorting and storage. Dry matter is the percentage of root weight left after removing water. Records counts earlier measured plots available before May 1.</p></div>
 <div class="sheet"><div class="flex"><h2>Plot layout</h2><button class="light" id="shuffle">Shuffle positions</button></div>
 <p>Each block gets all four lines in a different random draw. This sketch has no surveyed coordinates. A new draw also changes plot labels in the records file.</p><div id="plots"></div>
 <div class="actions"><button data-save="plots" class="light">Download plot sheet</button><a href="#jobs">See work dates</a></div></div>
@@ -87,7 +125,7 @@
 <h1>Bring your own records</h1>
 <p>Files stay in this tab. Save a copy before closing it. Opening a plan or a new roster replaces your working copy. Only use records you have permission to handle.</p>
 <div class="sheet"><h2>1. Start or reopen a trial</h2>
-<p>Save your plan with its line list, settings, completed work and past harvests. Keep a dated copy somewhere independent before weighing roots. These files can be edited.</p>
+<p>Save your plan with its line list, settings, quality sheet, completed work and past harvests. Keep a dated copy somewhere independent before weighing roots. These files can be edited.</p>
 <div class="actions"><button data-save="plan">Save plan</button><button class="light" data-save="forecast">Export forecast</button><button class="light" data-load="plan">Open saved plan</button></div>
 <details><summary>Start fresh with my lines</summary>
 <p>Use a comma-separated text file with 4 to 12 lines. List the comparison first. Give each line a unique short name using letters, numbers, spaces, periods, dashes or underscores. The optional second column is exactly 30 digits from 0 to 6 in a common marker order. Keep leading zeros.</p>
@@ -99,7 +137,7 @@
 <div class="actions"><button class="light" data-save="plots">Blank plot sheet</button><button data-load="plots">Check completed sheet</button></div>
 <div id="review" role="status"></div></div>
 <div class="sheet"><h2>3. Track earlier seasons</h2><div id="log"></div>
-<p class="small">Only earlier records at this site available before planting influence estimates. Each measured plot counts once. The starting guess has the weight of three plots by default. Averages mix past growing conditions. This simple update cannot isolate inherited effects.</p></div>
+<p class="small">Only earlier records at this site available before May 1 influence estimates. Each measured plot counts once. The starting guess has the weight of three plots by default. Averages mix past growing conditions. This simple update cannot isolate inherited effects.</p></div>
 <input id="file" type="file" hidden>
 </section>
 <section id="audit" hidden>
@@ -107,6 +145,21 @@
 <div class="sheet"><h2>Still a planning model</h2>
 <p>The app can follow a named trial across seasons when you load records. It has no live connection to Clemson or the U.S. Department of Agriculture. No independent local study confirms these predictions. It cannot yet serve as a verified digital twin, a model kept in step with a real program and checked against later outcomes.</p>
 <div id="gaps"></div></div>
+<div class="sheet" id="buyerStudy">
+<div class="eyebrow">Published measurements · Rwanda</div>
+<h2>Would a buyer’s rule work at another farm?</h2>
+<p>We counted zero yields as failures and tried a 30% dry matter minimum. Requiring a pass at both other sites more than doubled the qualifying weight at Rubona. It cut the qualifying weight at Masoro. At 35%, both checks left every place empty for Masoro, where all three families chosen by yield alone passed.</p>
+<p>We used two sites to pick three families, groups of related plants. We then checked the third site. We repeated that for each site. Dry matter is the share of weight left after drying. “Average passes” checks the average of the two readings. “Both pass” requires each to meet the minimum. The minimums are examples.</p>
+<div class="fields"><label>Minimum dry matter<select id="studyFloor"><option>25</option><option selected>30</option><option>35</option></select></label>
+<label>Zero harvests<select id="studyZeros"><option value="keep">Count as failures</option><option value="exclude">Treat as missing</option></select></label></div>
+<div id="comparison" aria-live="polite"></div>
+<p class="small">Weight counts only measured harvests meeting the minimum, in metric tonnes per hectare divided across three planned places. Empty places contribute zero. An unknown harvest could add more. A hectare is about 2.47 acres. These families differ from your lines.</p>
+<h3>Which good families would we miss?</h3>
+<p>We looked again at every family that yielded roots and met the minimum at the test site. How many would pass both other sites before ranking by yield?</p>
+<div id="missed" aria-live="polite"></div>
+<p>Check a sample of rejected lines locally. A productive shortlist can still leave many useful families behind. Only measured positive yields count here, so changing how we handle zeros leaves these counts unchanged.</p>
+<a href="@TREE@/research/quality.md">Read the study</a> · <a href="@TREE@/reports/SP12/choices.csv">Every choice</a> · <a href="https://doi.org/10.3389/fpls.2016.01981">Rukundo and colleagues, Table 5</a> · <a href="https://creativecommons.org/licenses/by/4.0/">Attribution license</a>. We ranked and combined the published measurements.
+</div>
 <div class="sheet"><h2>Checks against published measurements</h2><div id="external"></div>
 <p>The first comparison uses the previous year as a simple guess. The drought check uses other lines’ average drought yield. The site checks use the average across other sites. Smaller errors are better. Each check tests just one idea, without validating the complete planner.</p>
 <a href="@TREE@/evidence/trials">Data sources and permissions</a> · <a href="@TREE@/reports/SP11/external.csv">Individual predictions</a></div>
