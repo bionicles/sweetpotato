@@ -1,0 +1,75 @@
+{
+  "results": [
+    {
+      "task": "NC lb/acre",
+      "n": 6,
+      "error": 1861.4087301587304,
+      "simple_error": 2916.6666666666665
+    },
+    {
+      "task": "Drought t/ha",
+      "n": 47,
+      "error": 2.5940311519742005,
+      "simple_error": 4.698593894542091
+    },
+    {
+      "task": "Yield t/ha \u00b7 Karama",
+      "n": 56,
+      "error": 2.709821428571429,
+      "simple_error": 3.593463010204082
+    },
+    {
+      "task": "Yield t/ha \u00b7 Masoro",
+      "n": 56,
+      "error": 2.6598214285714286,
+      "simple_error": 2.980325255102041
+    },
+    {
+      "task": "Yield t/ha \u00b7 Rubona",
+      "n": 56,
+      "error": 3.1,
+      "simple_error": 3.8535714285714286
+    },
+    {
+      "task": "Positive yield t/ha \u00b7 Karama",
+      "n": 37,
+      "error": 3.0054054054054054,
+      "simple_error": 2.9991093366093367
+    },
+    {
+      "task": "Positive yield t/ha \u00b7 Masoro",
+      "n": 41,
+      "error": 3.3134146341463415,
+      "simple_error": 3.0285423925667834
+    },
+    {
+      "task": "Positive yield t/ha \u00b7 Rubona",
+      "n": 42,
+      "error": 3.4511904761904764,
+      "simple_error": 3.24010989010989
+    },
+    {
+      "task": "Dry matter % \u00b7 Karama",
+      "n": 37,
+      "error": 4.690540540540541,
+      "simple_error": 4.945045045045046
+    },
+    {
+      "task": "Dry matter % \u00b7 Masoro",
+      "n": 40,
+      "error": 4.031250000000001,
+      "simple_error": 3.891964285714287
+    },
+    {
+      "task": "Dry matter % \u00b7 Rubona",
+      "n": 42,
+      "error": 3.1761904761904765,
+      "simple_error": 1.9619047619047614
+    }
+  ],
+  "retained": 4,
+  "droughtRatio": 0.6477281898151884,
+  "baseYield": 18111.11111111111,
+  "price": 0.1818888888888889,
+  "dm": 32.20241935483871
+}

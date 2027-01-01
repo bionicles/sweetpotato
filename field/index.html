@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Sweetpotato · Season planner</title>
+<style>/*STYLE*/</style>
+</head><body>
+<a class="skip" href="#main">Skip to the planner</a>
+<header><a class="brand" href="#plan"><svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><path fill="#cb603a" d="M27 9Q31 28 4 33Q4 11 27 9"/><path fill="#568249" d="M26 10Q9 9 13 2Q24 0 26 10M26 10Q25 0 36 2Q35 11 26 10"/><path d="M13 19l3 1m2 4l4-3" stroke="#ffd791" stroke-width="2"/></svg>Sweetpotato</a><div><a href="research.html">Research</a><a href="@TREE@">GitHub</a></div></header>
+<nav aria-label="Planner"><a href="#plan">Plan</a><a href="#trials">Trials</a><a href="#jobs">Jobs</a><a href="#records">Records</a><a href="#audit">Evidence</a></nav>
+<main id="main" tabindex="-1">
+<div class="stripe"><span id="site"></span><span>v@VERSION@ · Experimental</span></div>
+<div id="notice" role="status"></div>
+<section id="plan">
+<h1>Plan the season</h1>
+<p id="intro"></p>
+<div class="dashboard">
+<div>
+<div class="scene"><canvas width="384" height="152" id="farm" aria-label="Illustration of a sweetpotato farm, with a row of four plots for each repeat" role="img"></canvas><div id="caption"></div></div>
+<div class="sheet flush">
+<div class="flex"><h2>From planting to harvest</h2><a href="#jobs">All tasks</a></div>
+<div id="timeline"></div>
+<div id="next"></div></div></div>
+<div class="sheet forecast"><div class="eyebrow">Estimated weight a buyer accepts</div>
+<div id="hero"></div>
+<p class="small">These are what-if estimates. The model has not been verified on this farm. Even a 100% result means only that every simulated case met the target.</p>
+<a href="#audit">Check the evidence</a></div></div>
+<div id="limits"></div>
+<div class="cols">
+<div class="sheet"><h2>Set up the trial</h2>
+<p>One comparison line and three candidates. A line is a set of plants tracked under one name. The comparison stays in every plan.</p>
+<form id="settings">
+<div class="fields" id="season"></div>
+<details><summary>Weather and water</summary><div class="fields" id="water"></div></details>
+<details><summary>Land, staff and costs</summary><div class="fields" id="costs"></div></details>
+<details><summary>Yield, quality and uncertainty</summary><div class="fields" id="traits"></div></details>
+<div class="actions"><button>Update plan</button><a href="#trials">Change lines</a></div>
+</form></div>
+<div><div class="sheet"><h2>Find a better plan</h2>
+<p>Try every group of three candidates with three planting dates, three harvest ages plus your own, and two watering options. Keep the comparison line and the number of repeats fixed.</p>
+<label>What matters most?<select id="goal"><option value="paid">Pounds the buyer accepts</option><option value="low">Pounds in a poor season</option><option value="dry">Dry matter in accepted roots</option><option value="net">Money left after trial costs</option></select></label>
+<p class="small">Automatic watering assumes equipment is available. Set the seasonal allowance to zero to exclude it. All estimates depend on assumptions.</p>
+<button id="find">Compare plans</button><div id="best" aria-live="polite"></div></div>
+<div class="sheet"><h2>What would change the result?</h2><div id="sensitivity"></div>
+<p class="small">Each row changes one setting. Changes may interact on a real farm.</p></div></div>
+</div>
+<div class="sheet"><h2>What if past weather returned?</h2>
+<p>Each bar uses one year of daily rain and high temperatures at Charleston International Airport. Select a year for details. These are simulated harvests under those conditions.</p>
+<div id="bars"></div><label>Weather year <input id="yearbar" type="range" min="1991" max="2025" value="2025"></label><output id="historical"></output>
+<details><summary>How to read the range and chance</summary>
+<p>Each of 35 years has equal weight. In each year we give the central estimate a 60% chance and the low and high cases 20% each. Their distance from the center is adjustable. These probabilities are guesses. The displayed range goes from the 10th to the 90th percentile. About one in ten modeled outcomes lies on either side, allowing for ties.</p><p>All lines share each season and the same good or bad surprise. We assume a reference drought loss when 25% of water demand goes unmet. Beyond that we increase loss toward total crop failure, before multiplying by your drought setting. This rule has no local test yet. Unmeasured field damage, cold, floods and sudden price changes can put a harvest outside this range.</p></details>
+</div>
+<div class="sheet" id="economics"></div>
+</section>
+<section id="trials" hidden>
+<h1>Choose the trial lines</h1>
+<p>Compare the same line in every block. A block is a group of nearby plots. Repeating the comparison helps separate differences between plants from differences across a field.</p>
+<div class="sheet"><div id="lineTable"></div><div class="actions"><button id="choose">Use these three</button><span id="count" role="status"></span></div>
+<p class="small">Yield is total pounds per acre. Accepted means pounds left after sorting and storage. Dry matter is the percentage of root weight left after removing water. Records counts earlier measured plots available at planting.</p></div>
+<div class="sheet"><div class="flex"><h2>Plot layout</h2><button class="light" id="shuffle">Shuffle positions</button></div>
+<p>Each block gets all four lines in a different random draw. This sketch has no surveyed coordinates. A new draw also changes plot labels in the records file.</p><div id="plots"></div>
+<div class="actions"><button data-save="plots" class="light">Download plot sheet</button><a href="#jobs">See work dates</a></div></div>
+<div class="sheet"><h2>How much genetic variety remains?</h2><div id="genes"></div>
+<details><summary>How inheritance is estimated</summary><p>Each plant carries six copies at each of 30 measured positions. A marker is a recognizable genetic difference. The count shows how many copies have that difference. We draw three copies from each of two different candidate parents, giving all three possible pairs the same chance.</p>
+<p>Variety is the chance that two copies drawn from the candidate pool differ at a position, averaged over 30 positions. The offspring estimate counts positions where one new plant would have both versions on average. These are different measures. The comparison line is left out of both.</p>
+<p>Real chromosomes can travel together and different parents may not cross successfully. The 30 positions and their simulated effects are examples. Imported markers affect variety only. The model has no evidence linking those positions to your yields.</p></details></div>
+<div class="sheet" id="measured"><div class="eyebrow">Published measurements · Mozambique</div>
+<h2>What if drought becomes more common?</h2>
+<p>These 47 lines were measured under irrigation and midseason drought at Umbeluzi in 2015–17. The figures are total root weight in metric tonnes per hectare. Move the slider to give more weight to the dry conditions.</p>
+<label>Assumed chance of drought <output id="dryChoice" for="drySlider"></output><input type="range" id="drySlider" min="0" max="100" value="50"></label>
+<div id="frontier" aria-live="polite"></div>
+<details><summary>See all 47 lines, best average first</summary><div id="measuredTable"></div></details>
+<p class="small">The two cases are simplified alternatives. The chance comes from the slider. These published averages do not measure future odds, differences between farms or the cost of water. They do not affect your local plan. <a href="https://doi.org/10.3389/fsufs.2021.616674">Mwanga and colleagues, Table 7</a> · <a href="https://creativecommons.org/licenses/by/4.0/">Attribution license</a>. Columns selected, reordered and combined.</p></div>
+<div class="sheet"><h2>How many seedlings could we keep?</h2>
+<p>Suppose the three candidates became parents. Each pair can contribute in either order, giving six combinations. This separate planning exercise samples results from <a href="https://doi.org/10.3389/fpls.2016.01981">56 published combinations in Rwanda</a>. It does not predict which of your lines can produce seedlings together.</p>
+<form id="pipeline"><div id="capacity" class="fields"></div><button>Estimate nursery needs</button></form><div id="throughput" aria-live="polite"></div>
+<p class="small">A nursery is where young plants grow before field testing. Averages include failures. All 512 simulations use the same starting sequence for repeatability. Each seedling that fits gets an independent chance of moving forward. These assumptions and costs are separate from the current trial. Verify local survival, timing, space and staff before using these numbers.</p></div>
+<div class="sheet"><h2>Beyond the field trial</h2><p>Crossing, nurseries, supply of planting material and final release still need actual program records. Choosing a plant for a trial and choosing it as a parent are separate decisions.</p><a href="research.html#selection">Compare 48 parent selection rules over 2,400 simulated generations</a></div>
+</section>
+<section id="jobs" hidden>
+<h1>Work calendar</h1><p>Check off work as you go. Edit a role to assign a person or team. Dates and hours are draft estimates. Confirm field conditions, staffing, weekends and actual stock before assigning work.</p>
+<div id="work"></div><div class="actions"><button data-save="calendar">Download calendar</button><button class="light" data-save="jobs">Task sheet</button><button class="light" onclick="window.print()">Print</button></div>
+<p class="small">Calendar events are all-day reminders. No invitations are sent. Save your plan to keep checked items. Changing the work dates or plot layout resets those checks.</p>
+<div class="sheet"><h2>Before a line moves forward</h2><p>Check plant identity, local quality requirements, health records and independent food safety results. The planner cannot clear a lot for sale, recommend a variety for release or verify resistance to pests and disease.</p></div>
+</section>
+<section id="records" hidden>
+<h1>Bring your own records</h1>
+<p>Files stay in this tab. Save a copy before closing it. Opening a plan or a new roster replaces your working copy. Only use records you have permission to handle.</p>
+<div class="sheet"><h2>1. Start or reopen a trial</h2>
+<p>Save your plan with its line list, settings, completed work and past harvests. Keep a dated copy somewhere independent before weighing roots. These files can be edited.</p>
+<div class="actions"><button data-save="plan">Save plan</button><button class="light" data-save="forecast">Export forecast</button><button class="light" data-load="plan">Open saved plan</button></div>
+<details><summary>Start fresh with my lines</summary>
+<p>Use a comma-separated text file with 4 to 12 lines. List the comparison first. Give each line a unique short name using letters, numbers, spaces, periods, dashes or underscores. The optional second column is exactly 30 digits from 0 to 6 in a common marker order. Keep leading zeros.</p>
+<p>Unknown lines start with the same yield and quality estimates. They do not inherit invented differences. If markers are missing, the search needs an explicit zero minimum for genetic variety. Edit the site name in Plan before recording results.</p>
+<div class="actions"><button class="light" data-save="lines">Example line list</button><button data-load="lines">Start with line list</button></div></details></div>
+<div class="sheet"><h2>2. Compare predictions with harvests</h2>
+<p>Use the plot sheet from the saved plan. Keep site, plot and line unchanged. Enter actual area in square feet, harvest date and the date the results became available. Dates use four-digit year, month and day separated by dashes.</p>
+<p>Use <b>ok</b> for a harvest, <b>failed</b> with two zero weights for a lost crop, or <b>missing</b> with blank measurements. Record total pounds, pounds passing the first sort and optional dry matter percent. In the last column, record pounds accepted at delivery if known. Include a zero there for a failed plot. The target chance can be checked only with every final weight at the planned plot sizes. Use a decimal point and no thousands separators. Keep every row, including plots you could not measure.</p>
+<div class="actions"><button class="light" data-save="plots">Blank plot sheet</button><button data-load="plots">Check completed sheet</button></div>
+<div id="review" role="status"></div></div>
+<div class="sheet"><h2>3. Track earlier seasons</h2><div id="log"></div>
+<p class="small">Only earlier records at this site available before planting influence estimates. Each measured plot counts once. The starting guess has the weight of three plots by default. Averages mix past growing conditions. This simple update cannot isolate inherited effects.</p></div>
+<input id="file" type="file" hidden>
+</section>
+<section id="audit" hidden>
+<h1>What can we trust?</h1>
+<div class="sheet"><h2>Still a planning model</h2>
+<p>The app can follow a named trial across seasons when you load records. It has no live connection to Clemson or the U.S. Department of Agriculture. No independent local study confirms these predictions. It cannot yet serve as a verified digital twin, a model kept in step with a real program and checked against later outcomes.</p>
+<div id="gaps"></div></div>
+<div class="sheet"><h2>Checks against published measurements</h2><div id="external"></div>
+<p>The first comparison uses the previous year as a simple guess. The drought check uses other lines’ average drought yield. The site checks use the average across other sites. Smaller errors are better. Each check tests just one idea, without validating the complete planner.</p>
+<a href="@TREE@/evidence/trials">Data sources and permissions</a> · <a href="@TREE@/reports/SP11/external.csv">Individual predictions</a></div>
+<div class="sheet"><h2>Where the starting numbers come from</h2><div id="assumptions"></div></div>
+<div class="sheet"><h2>Repeat the work</h2><p>Save your plan and open it with this same version. The same settings and records give the same results. All research data are bundled with the app. To use the planner offline, download its single HTML file, a webpage you can open in a browser.</p><div class="actions"><a href="./index.html" download="sweetpotato-planner.html">Offline planner</a><a href="@TREE@">Code and setup</a><a href="@TREE@/research/field.md">Model guide</a><a href="./research.pdf">Printable report</a><a href="research.html#check">Earlier studies</a></div></div>
+</section>
+<footer><span>Sweetpotato · @VERSION@</span><a href="research.html#farm">Grower questions and calculator</a><a href="@TREE@/field/manifest.json">All assumptions and gaps</a></footer>
+</main>
+<script>
+/*LIBRARY*/
+const fieldData=/*DATA*/;
+/*APP*/
+</script></body></html>

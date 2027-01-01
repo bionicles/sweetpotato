@@ -9,7 +9,7 @@ with sync_playwright() as pw:
         page=browser.new_page(viewport=dict(width=width,height=940),offline=True)
         errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
-        page.set_content(Path('docs/index.html').read_text())
+        page.set_content(Path('docs/research.html').read_text())
         assert not errors,errors
         assert page.locator('#terrain polygon').count()==525
         assert page.locator('#graph polyline').count()==2

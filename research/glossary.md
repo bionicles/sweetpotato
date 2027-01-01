@@ -102,3 +102,17 @@ Here “synthetic” or “in silico” means made by computer simulation. A **d
 | Delay, reversal, burst | Delay means the announcement trails the actual goal change. A reversal returns to the starting goal. A burst is several changes close together. |
 | Sensitivity analysis | Repeating a comparison with a changed assumption, such as how quickly the program learns of a change. |
 | Kernel, compiler | The kernel is the code that repeats one simulation step. A compiler translates its source into instructions the computer can run. |
+
+## Planning a trial
+
+| Term | Meaning |
+|---|---|
+| Line, check, block | A line is plant material under one name. A check is the comparison line. A block groups nearby plots. Each of our blocks has every trial line once. |
+| Marker and dosage | A marker is a genetic difference counted at a known position. Dosage is how many of the six copies carry the version being counted. |
+| Parent order, capsule and germination | Parent order distinguishes which parent supplied the seed. A capsule is a fruit containing seeds. Germination is the start of seed growth. |
+| Soil water storage | The modeled amount of rain and irrigation still available to plants. A millimeter of water means one liter over a square meter. |
+| Forecast, case, percentile | A forecast is a prediction recorded before a measurement. A case represents one possible combination of events. The 10th percentile is the first value with at least 10% of the modeled weight at or below it. |
+| Probability error or Brier score | Subtract 1 from the forecast probability if the target was reached, or 0 otherwise. Square the result. Smaller is better across repeated predictions. |
+| Absolute error and baseline | Absolute error is the distance from a prediction to a measurement, ignoring the sign. A baseline is a simpler way of predicting used to check whether the added complexity helps. |
+| Calibration | A 70% forecast is calibrated if about 70% of comparable cases reach the target over time. Entering a precise probability does not establish calibration. |
+| Partial, open, implemented | Partial means a feature exists but still lacks necessary evidence or operations. Open means the stated prediction or clearance cannot be provided. Implemented means the specified software feature works in tests, without implying local scientific validation. |

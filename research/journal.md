@@ -52,3 +52,25 @@ The measured difference on the main comparison was −0.00044. The change from a
 The extra delay comparisons used the locked rules and the same 32 random paths. One-round delays cost 0.0053 for one group and 0.0051 for two. At twenty rounds the losses were 0.0773 for both after rounding. Two-group parent scores alone suggested a misleading gain. Keep the single group with two unusual places as the next benchmark. The review of practical questions distinguishes direct interviews, field trials, official standards and future research plans. No score was converted to a farm return.
 
 Verification used the separate replay tree for the new raw arrays, both analysis steps and the site together with the earlier reproduced studies. Compared 66 files byte for byte, including the web page. The PDF uses a separate visual and layout check. The page now provides shorter tables of the earlier experiments and links to the previous version for detailed historical controls. The full report retains earlier manuscripts.
+
+### 14 · 1 January 2027 · Audit and evidence
+
+At version 0.4.0 no plot ledger, work schedule or local forecast existed. The published 2,400-round scores had no physical units. The available Charleston airport observations did not affect the simulation. Reviewed the [plan](plan.md), records in the repository and supplied files before drawing the boundary around the new app. A local trial registry, soil profiles, staffing schedules and independent harvests were unavailable. No permission to speak for an institution is assumed.
+
+Recorded SP-11 at 1b8e17d before computing the errors. The published extracts from North Carolina, Rwanda and Mozambique are described in [source notes](../evidence/trials/README.md). A coastal South Carolina trial supports grade and injury as separate outcomes. Its abstract alone does not provide a plot dataset. The farmer review retains the distinction between direct interviews and inferred needs.
+
+### 15 · Results and revisions
+
+The family-mean yield comparison looked favorable at all three sites in Rwanda until restricting predictions to measured positive cells. The direction then reversed at all three. Retain both and distinguish failure from missing values. The paired field table in Mozambique has 47 named rows. Four of eight leading lines under irrigation overlapped with the top eight under drought. Among the two trade-off leaders, Atacana led under irrigation by 0.18 tonnes per hectare and Sumaia led under drought by 5.58. The straight-line weighting switches at 0.18 / (0.18 + 5.58), or 3.125%. Sampling error in such small differences could move that boundary substantially.
+
+A first unlimited watering search in the demonstration selected May 1 with up to 260 millimeters of added water. Introduced an adjustable seasonal allowance. At 100 millimeters the simulated choice moved to June 1. A no-rain check then found the model produced the same yield with no added water and with a 100-millimeter allowance. The first drought formula stopped changing at 25% unmet demand. Replaced that plateau with a straight decline toward crop failure at zero water. The estimated shortfall in possible trial receipts changed from $513 to $507 after rounding. This is a documented modeling decision, with no claim of measured response. Keep the original comparison and revised scenario out of any future independent test.
+
+### 16 · Verification boundary
+
+The old simulations, published-data checks and planning arithmetic are separate. The first answer which selection rules scored better under invented objectives. The second test simple estimates on published summaries. The third updates a trial plan with local files and explicit estimates. None proves that a new local forecast will be reliable. See the [14-part gap list](../field/manifest.json) for missing evidence and the check that could close each item. Additional controls can be evaluated against the [field guide](field.md).
+
+### 17 · Release verification
+
+31 tests passed. The planner completed offline file, navigation and assignment checks at 390 pixels in light mode and 1,280 pixels in both modes. The 320-pixel dark screen also passed navigation and width checks. The axe-core 4.10.3 automated accessibility scan reported no violations on those five active screens at all four settings. The full 24-page PDF cleared the footer checks. The research page retained its separate offline browser tests.
+
+A numerical replay started before the measured irrigation trade-off panel was added. All outputs matched except the planner page. Inspection confirmed the running process had loaded the previous Python renderer, which omitted the new panel data and code. Rebuilt SP-11 and both pages from the independent replay directory using the final renderer. All 69 files then matched byte for byte. These tests verify the software and calculation, not predictions for a local breeding program.

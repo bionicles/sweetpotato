@@ -1,0 +1,114 @@
+"""Exercise the offline app, including local file round trips in Chromium."""
+import json
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+WORK=Path('.build')
+WORK.mkdir(exist_ok=True)
+AXE=WORK/'a11y/node_modules/axe-core/axe.min.js'
+
+
+def open_tab(page,name):
+    page.locator(f'nav a[href="#{name}"]').click()
+    page.locator('#'+name).wait_for(state='visible')
+    assert page.evaluate('document.body.scrollWidth<=innerWidth'),name
+
+
+def download(page,which):
+    with page.expect_download() as job:
+        page.locator(f'[data-save={which}]:visible').first.click()
+    return job.value.path().read_text()
+
+
+def upload(page,which,text):
+    with page.expect_file_chooser() as request:
+        page.locator(f'[data-load={which}]').click()
+    file='example.'+('json' if which=='plan' else 'csv')
+    request.value.set_files(dict(name=file,mimeType='text/plain',buffer=text.encode()))
+
+
+def exercise(page):
+    page.set_default_timeout(5000)
+    page.click('#find')
+    assert '1,008' in page.inner_text('#best')
+    page.click('#accept')
+    assert 'Automatic' in page.inner_text('#caption')
+    page.locator('input[name=days]').fill('110')
+    page.click('#settings button')
+    assert 'updated' in page.inner_text('#notice')
+    open_tab(page,'trials')
+    assert page.locator('.bed').count()==12
+    page.locator('#drySlider').fill('0')
+    assert 'Atacana' in page.locator('#frontier .call').inner_text()
+    page.locator('#drySlider').fill('100')
+    assert 'Sumaia' in page.locator('#frontier .call').inner_text()
+    page.click('#shuffle')
+    page.locator('input[name=nursery]').fill('1')
+    page.click('#pipeline button')
+    assert '0.0%' in page.inner_text('#throughput')
+    open_tab(page,'jobs')
+    page.fill('input[data-owner="0"]','Field team 1')
+    page.keyboard.press('Tab')
+    page.locator('.job input[type=checkbox]').first.check()
+    assert 'Field team 1' in download(page,'calendar')
+    assert 'Field team 1' in download(page,'jobs')
+    open_tab(page,'records')
+    assert 'probability' in download(page,'forecast')
+    initial=download(page,'plan')
+    assert json.loads(initial)['done']==[0]
+    template=download(page,'plots').strip().splitlines()
+    rows=[s[:-5]+'2027-10-03,ok,60,45,31,41' for s in template[1:]]
+    rows[0]=template[1][:-5]+'2027-10-03,failed,0,0,,0'
+    rows[1]=template[2][:-5]+'2027-10-03,missing,,,,'
+    sample='\n'.join([template[0],*rows])
+    upload(page,'plots',sample.replace('60,45','60,90'))
+    page.wait_for_function("document.querySelector('#notice').innerText.includes('passing pounds')")
+    assert page.locator('#advance').count()==0
+    upload(page,'plots',sample)
+    page.click('#advance')
+    assert '11 measured' in page.locator('#log').text_content()
+    rolled=download(page,'plan')
+    assert json.loads(rolled)['p']['year']==2028
+    upload(page,'plan',initial)
+    page.locator('#plan').wait_for(state='visible')
+    assert '2027' in page.inner_text('#site')
+    open_tab(page,'records')
+    upload(page,'plan',rolled)
+    page.locator('#plan').wait_for(state='visible')
+    assert '2028' in page.inner_text('#site')
+    open_tab(page,'records')
+    page.locator('#records summary').first.click()
+    upload(page,'lines','line,markers\nControl,\nA,\nB,\nC,')
+    page.locator('#plan').wait_for(state='visible')
+    assert 'missing' in page.inner_text('#limits')
+    page.locator('input[name=minVariety]').fill('0')
+    page.click('#settings button')
+    page.click('#find')
+    assert '18 of 18' in page.inner_text('#best')
+
+
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+    for width,theme in [(390,'light'),(1280,'dark'),(320,'dark'),(1280,'light')]:
+        page=browser.new_page(viewport=dict(width=width,height=960),offline=True,color_scheme=theme)
+        errors=[]
+        page.on('pageerror',lambda e:errors.append(str(e)))
+        page.set_content(Path('docs/index.html').read_text())
+        assert not errors,errors
+        page.screenshot(path=str(WORK/f'field-{width}-{theme}.png'))
+        if AXE.exists():
+            page.add_script_tag(path=str(AXE))
+        for name in ('trials','jobs','records','audit','plan'):
+            open_tab(page,name)
+            assert 'NaN' not in page.inner_text('body')
+            if AXE.exists():
+                violations=page.evaluate("""async()=> (await axe.run(document,{runOnly:{
+                  type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']
+                  }})).violations.map(x=>[x.id,x.nodes.map(n=>n.target).slice(0,5)])""")
+                assert not violations,(name,theme,violations)
+        if width in (390,1280):
+            exercise(page)
+        assert not errors,errors
+        print('Passed',width,theme,'axe',AXE.exists(),flush=True)
+        page.close()
+    browser.close()

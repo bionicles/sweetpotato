@@ -3,7 +3,7 @@ from calendar import monthrange
 from pathlib import Path
 
 
-def climate(path=Path('evidence/charleston.dly')):
+def climate(path=Path('evidence/charleston.dly'), daily=False):
     data = {}
     for line in path.read_text().splitlines():
         year, month, field = int(line[11:15]), int(line[15:17]), line[17:21]
@@ -14,7 +14,11 @@ def climate(path=Path('evidence/charleston.dly')):
             raise ValueError('duplicate station month')
         days = monthrange(year, month)[1]
         slots = [line[21+8*i:29+8*i] for i in range(days)]
-        values = [int(x[:5])/10 for x in slots if int(x[:5]) != -9999 and x[6] == ' ']
+        series = [int(x[:5])/10 if int(x[:5]) != -9999 and x[6] == ' ' else None for x in slots]
+        values = [v for v in series if v is not None]
+        if daily:
+            row[field] = series
+            continue
         row[field+'_days'] = len(values)
         row[field] = (round(sum(values)/(days if field == 'TMAX' else 1), 3)
                       if len(values) == days else None)

@@ -3,6 +3,7 @@ import csv
 import json
 from pathlib import Path
 from .study import OUT
+from .field import pack
 
 
 def rows(path):
@@ -25,7 +26,15 @@ def render(out=OUT):
     docs=out.parent/'docs'
     docs.mkdir(exist_ok=True)
     serialized=json.dumps(data,separators=(',',':')).replace('<',r'\u003c')
-    (docs/'index.html').write_text(template.replace('/*ATLAS*/',serialized))
+    (docs/'research.html').write_text(template.replace('/*ATLAS*/',serialized))
+
+    field=Path('field')
+    program='\n'.join((field/f'{k}.js').read_text() for k in ('model','records','landscape','nursery','tradeoffs'))
+    planner=(field/'index.html').read_text().replace('/*LIBRARY*/',program)
+    planner=planner.replace('/*APP*/',(field/'ui.js').read_text()).replace('/*STYLE*/',(field/'style.css').read_text())
+    planner=planner.replace('@TREE@',f'https://github.com/bionicles/sweetpotato/tree/v{version}')
+    dataset=json.dumps(dict(version=version,**pack(out)),separators=(',',':')).replace('<',r'\u003c')
+    (docs/'index.html').write_text(planner.replace('@VERSION@',version).replace('/*DATA*/',dataset))
 
 
 if __name__=='__main__':

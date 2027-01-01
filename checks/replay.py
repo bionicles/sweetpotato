@@ -3,6 +3,7 @@ from filecmp import cmp
 from twin.study import study, OUT
 from twin.analysis import summarize
 from twin.render import render
+from twin.field import benchmark
 from twin.compare import compare
 from twin.horizon.replay import reproduce
 from pathlib import Path
@@ -23,9 +24,10 @@ def replay():
     validation(target/"SP10")
     analyze(target/"SP10")
     delay(target/"SP10")
+    benchmark(target)
     render(target)
     outputs = {p.relative_to(OUT) for p in OUT.rglob('*') if p.suffix in ('.json', '.csv', '.npy', '.npz', '.html')}
-    outputs.add(Path('../docs/index.html'))
+    outputs.update([Path('../docs/index.html'),Path('../docs/research.html')])
     for rel in sorted(outputs):
         if not cmp(OUT/rel, target/rel, shallow=False):
             raise ValueError(f'Drift in {rel}')

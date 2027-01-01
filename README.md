@@ -1,12 +1,21 @@
-# Sweetpotato · What makes a sweetpotato worth growing?
+# Sweetpotato · Plan a breeding trial
 
-[**Explore the atlas**](https://bionicles.github.io/sweetpotato/) · [Research plan](research/plan.md) · [Printable study](reports/research.pdf) · [Plain-language glossary](research/glossary.md) · [Reproduction](#reproduce-v040)
+[**Open the planner**](https://bionicles.github.io/sweetpotato/) · [Trial guide](research/field.md) · [Validation audit](research/validation.md) · [Assumptions and gaps](field/manifest.json) · [Research and calculator](https://bionicles.github.io/sweetpotato/research.html) · [Printable report](reports/research.pdf) · [Reproduction](#reproduce-v050)
 
-This repository asks how a hypothetical Charleston breeding program should spend its next testing dollar. The long-term aim is a digital twin, a model that stays connected to real decisions and is checked against new observations. Version 0.4.0 provides a synthetic starting point. The plant data are artificial. Only the regional weather display uses measured conditions. No affiliation, endorsement, food safety decision or field performance is implied.
+**Version 0.5.0 is a scenario planner with manual updates.** A digital twin should track the state of a specific real program and demonstrate reliable predictions on new data. We have no verified connection to a Charleston breeding program or evidence of local forecast accuracy. None of these results represents an endorsement, release recommendation, food safety decision or prediction of commercial gain.
+
+## What you can do
+
+1. Compare a fixed reference and three candidate lines across repeated plots. Set a water allowance, work hours, land, costs and a buyer target. Compare planting dates, harvest ages, watering and trial groups. A better plan inside the model can still be worse in the field.
+2. Check the plot list, genetic variety, likely demand for nursery space and draft work dates. Assign owners and download a spreadsheet or calendar. Dates, costs and probabilities are examples until verified.
+3. Use Records to save a local copy and export a forecast before harvest. Reopen that copy to score actual plot outcomes. Keep failures separate from missing measurements. Advance the season and save again. Imports stay in the browser. The model never promotes itself to verified status.
+4. Check the [published data extracts](evidence/trials), [460 retrospective comparisons](reports/SP11/external.csv) and [manifest](field/manifest.json). Four of eight leading irrigated lines also ranked in the top eight under drought in one study. A three-site yield comparison reversed when printed zeros were excluded. The studies do not validate the full planner.
+
+The field guide describes what remains open, including compatibility, nursery and field histories, soil measurements, storage grades, safety, quality and weather-related losses. [Program plan](research/plan.md) · [Record formats and units](research/data.md) · [Glossary](research/glossary.md)
 
 ## What growers and breeders can use
 
-[Farm questions and evidence](research/grower-needs.md) · [Compare two harvests](https://bionicles.github.io/sweetpotato/#calculator) · [New study](research/islands.md) · [Plan recorded in advance](research/SP10.md) · [Results](reports/SP10/summary.csv)
+[Farm questions and evidence](research/grower-needs.md) · [Compare two harvests](https://bionicles.github.io/sweetpotato/research.html#calculator) · [Two-group study](research/islands.md) · [Plan recorded in advance](research/SP10.md) · [Results](reports/SP10/summary.csv)
 
 **For growers**, compare the weight a buyer accepts after sorting and storage, the price paid and the full cost per acre. The page includes a local calculator for one outlet and links to field comparisons, interviews, grades and handling guidance. These questions come from published evidence, without a representative survey of South Carolina growers.
 
@@ -28,7 +37,7 @@ The long runs use four groups of three artificial benefits. Stable keeps 85% of 
 
 ## What does a random place buy in the earlier pilot?
 
-[Explore 12 rules](https://bionicles.github.io/sweetpotato/#earlier) · [SP-04 comparison](research/exploration.md) · [Design](research/SP04.md) · [Results](reports/SP04/contrasts.csv)
+[Explore 12 rules](https://bionicles.github.io/sweetpotato/research.html#earlier) · [SP-04 comparison](research/exploration.md) · [Design](research/SP04.md) · [Results](reports/SP04/contrasts.csv)
 
 **Stable** assigns 50% of the score to yield, 30% to dry matter and 20% to performance under stress for all 24 cycles. **Shift** starts with those same priorities. At cycle 13 it changes them to 20%, 20% and 60%. This changes the scoring rule. Neither scenario introduces a weather event.
 
@@ -55,14 +64,14 @@ Two experiments each evaluated 24 rounds of choosing eight of 48 simulated candi
 * [SP-01 results](reports/) and [SP-02 results](reports/SP02/) include every development and validation run, averaged trajectories, world-level differences and decision summaries. The [Blood audit](blood/README.md) checks paired sums in a separate language.
 * [Glossary](research/glossary.md) defines crop science, statistics and software terms. The site works offline from [docs/index.html](docs/index.html) with no remote code or data requests.
 
-## Reproduce v0.4.0
+## Reproduce v0.5.0
 
-For the new study alone, run `python3 -m twin.islands.study development`, `python3 -m twin.islands.study validation`, `python3 -m twin.islands.analysis` and `python3 -m twin.islands.delay` in sequence after setup in a disposable copy. These write to reports/SP10. The full replay below keeps the archived results separate.
+For SP-10 alone, run `python3 -m twin.islands.study development`, `python3 -m twin.islands.study validation`, `python3 -m twin.islands.analysis` and `python3 -m twin.islands.delay` in sequence after setup in a disposable copy. These write to reports/SP10. The full replay below keeps the archived results separate.
 
-Use Git, g++ 14.2.0 with C++17 support, Python 3.12.14 and the pinned numerical packages. The tested computer ran 64-bit Debian Linux. Run these commands from a fresh directory. The file check verifies the downloaded copy. The replay rebuilds the evidence in a separate folder and compares it with the archived results.
+Use Git, Node.js 24.22 for the JavaScript tests, g++ 14.2.0 with C++17 support, Python 3.12.14 and the pinned numerical packages. The tested computer ran 64-bit Debian Linux. Run these commands from a fresh directory. The file check verifies the downloaded copy. The replay rebuilds the evidence in a separate folder and compares it with the archived results.
 
 ```sh
-git clone --branch v0.4.0 --depth 1 https://github.com/bionicles/sweetpotato.git
+git clone --branch v0.5.0 --depth 1 https://github.com/bionicles/sweetpotato.git
 cd sweetpotato
 sha256sum -c SHA256SUMS
 python3 -m venv .venv
@@ -72,9 +81,11 @@ python3 -m unittest discover -s checks -v
 OPENBLAS_NUM_THREADS=1 python3 -m checks.replay
 ```
 
-Exact reproduction covers 66 files including arrays, tables, decisions and the interactive page. Arithmetic libraries and processor differences can affect the last digits. Investigate differences before citing results. Checksums identify file changes relative to this version. They cannot establish scientific validity.
+Exact reproduction covers 69 files including arrays, tables, decisions and both web pages. Arithmetic libraries and processor differences can affect the last digits. Investigate differences before citing results. Checksums identify file changes relative to this version. They cannot establish scientific validity.
 
-**Optional report checks.** Install `requirements-reports.txt` in the same environment. The tested setup used Chromium 156 at `/usr/bin/chromium`, Playwright 1.62.0, Pandoc 3.1.11.1 and Liberation fonts. Run `python3 -m checks.browser` to exercise both screen sizes offline and `python3 -m checks.print_report` to reprint the study manuscripts. PDF metadata and screenshots can vary by device and date. Check the archived files before reprinting. See [Blood instructions](blood/README.md) for the optional independent calculation.
+**Optional report checks.** Install `requirements-reports.txt` in the same environment. The tested setup used Chromium 156 at `/usr/bin/chromium`, Playwright 1.62.0, Pandoc 3.1.11.1 and Liberation fonts. Run `python3 -m checks.planner` for local file and layout tests. Install optional accessibility checks first with `npm install --prefix .build/a11y axe-core@4.10.3`. Run `python3 -m checks.browser` to exercise the earlier interactive report offline and `python3 -m checks.print_report` to reprint the study manuscripts. PDF metadata and screenshots can vary by device and date. Check the archived files before reprinting. See [Blood instructions](blood/README.md) for the optional independent calculation.
+
+To regenerate just SP-11 and the two pages, run `python3 -m twin.field` then `python3 -m twin.render` from the repository root. These commands replace the SP-11 summary, its table of predictions and both web pages. They use the published extracts in this repository. The standalone planner requires no server, cookies, account or data submission. Save both pages and the report together for offline navigation.
 
 ### How to read the data
 

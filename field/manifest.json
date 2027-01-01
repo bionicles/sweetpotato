@@ -1,0 +1,552 @@
+{
+  "assumptions": {
+    "area": [
+      200,
+      "Square feet per plot, excluding paths",
+      "guess"
+    ],
+    "hours": [
+      8,
+      "Staff hours available per day across the team",
+      "guess"
+    ],
+    "budget": [
+      1500,
+      "Total dollars available for this trial",
+      "guess"
+    ],
+    "wage": [
+      20,
+      "Dollars per staff hour",
+      "guess"
+    ],
+    "fixed": [
+      2000,
+      "Field and packing costs per acre, excluding trial labor and water",
+      "guess"
+    ],
+    "waterCost": [
+      0.65,
+      "Dollars per millimeter of added water per acre",
+      "guess"
+    ],
+    "minSale": [
+      13000,
+      "Target pounds accepted per acre",
+      "guess"
+    ],
+    "pass": [
+      80,
+      "Percent by weight passing the first sort",
+      "guess"
+    ],
+    "loss": [
+      8,
+      "Percent of sorted weight lost later",
+      "guess"
+    ],
+    "capacity": [
+      55,
+      "Soil water storage in millimeters",
+      "guess"
+    ],
+    "initial": [
+      0.65,
+      "Starting fraction of soil storage filled",
+      "guess"
+    ],
+    "capture": [
+      0.8,
+      "Rain fraction reaching the root zone",
+      "guess"
+    ],
+    "demand": [
+      4.3,
+      "Daily water use in millimeters at a high of 30 °C",
+      "guess"
+    ],
+    "slope": [
+      0.12,
+      "Extra millimeters used per degree above 30 °C, reversed below 30",
+      "guess"
+    ],
+    "hot": [
+      35,
+      "Daily high in °C above which heat loss starts",
+      "guess"
+    ],
+    "heatCost": [
+      0.002,
+      "Fraction lost per degree-day above the heat threshold, capped at 25%",
+      "guess"
+    ],
+    "dryLimit": [
+      0.25,
+      "One quarter of water demand unmet represents the published drought contrast",
+      "guess"
+    ],
+    "waterMax": [
+      5,
+      "Maximum added millimeters per day when automatic watering is available",
+      "guess"
+    ],
+    "waterTrigger": [
+      0.4,
+      "Water when less than this fraction of soil storage remains after rain",
+      "guess"
+    ],
+    "response": [
+      1,
+      "Scale for the assumed drought effect. Zero removes it",
+      "guess"
+    ],
+    "mature": [
+      105,
+      "Reference harvest age in days. One historical Beauregard study found 100–110 days suitable",
+      "Schultheis"
+    ],
+    "ageEffect": [
+      0.004,
+      "Daily yield change around 105 days over this short range",
+      "guess"
+    ],
+    "lateGrade": [
+      0.35,
+      "Percentage points lost per day away from 105 days",
+      "guess"
+    ],
+    "lineYield": [
+      0.12,
+      "Relative yield change per simulated yield unit",
+      "guess"
+    ],
+    "lineDM": [
+      2,
+      "Dry matter percentage points per simulated quality unit",
+      "guess"
+    ],
+    "lineDry": [
+      0.22,
+      "Water loss reduction per simulated tolerance unit",
+      "guess"
+    ],
+    "prior": [
+      3,
+      "Earlier estimate carries the weight of three independent plots when updating a line",
+      "guess"
+    ],
+    "margin": [
+      0.18,
+      "Fraction below or above central total yield in low and high cases",
+      "guess"
+    ],
+    "land": [
+      4000,
+      "Usable square feet after paths and buffers",
+      "guess"
+    ],
+    "minVariety": [
+      0.3,
+      "Minimum genetic variety for searches when all marker counts are available",
+      "guess"
+    ],
+    "attempts": [
+      60,
+      "Planned attempts per parent order for the following cycle",
+      "guess"
+    ],
+    "nursery": [
+      50,
+      "Places available for new seedlings",
+      "guess"
+    ],
+    "advance": [
+      5,
+      "Percent of seedlings kept for the next round",
+      "guess"
+    ],
+    "goalLines": [
+      3,
+      "New lines sought for the next trial",
+      "guess"
+    ],
+    "waterBudget": [
+      100,
+      "Seasonal millimeters available for added water. Set zero to exclude watering from searches",
+      "guess"
+    ]
+  },
+  "cases": [
+    [
+      -1,
+      0.2
+    ],
+    [
+      0,
+      0.6
+    ],
+    [
+      1,
+      0.2
+    ]
+  ],
+  "jobs": [
+    [
+      -28,
+      "Confirm stock, parent identities and permissions",
+      "Breeder",
+      1,
+      0.04
+    ],
+    [
+      -14,
+      "Reserve field space and prepare the plot list",
+      "Field lead",
+      1,
+      0.05
+    ],
+    [
+      -2,
+      "Label plots and check water access",
+      "Field lead",
+      0.5,
+      0.08
+    ],
+    [
+      0,
+      "Plant and record the actual count",
+      "Field crew",
+      1,
+      0.3
+    ],
+    [
+      14,
+      "Count living plants and record gaps",
+      "Field crew",
+      0.3,
+      0.1
+    ],
+    [
+      35,
+      "Record growth, root-zone moisture and weather",
+      "Field crew",
+      0.3,
+      0.1
+    ],
+    [
+      70,
+      "Review plant health and record visible damage",
+      "Field crew",
+      0.3,
+      0.1
+    ],
+    [
+      1000,
+      "Harvest and weigh each plot separately",
+      "Harvest crew",
+      1,
+      0.4
+    ],
+    [
+      1001,
+      "Sort by grade and weigh rejected roots",
+      "Packing crew",
+      0.5,
+      0.2
+    ],
+    [
+      1007,
+      "Measure dry matter and review quality records",
+      "Quality lead",
+      0.5,
+      0.16
+    ],
+    [
+      1030,
+      "Weigh stored lots and review losses",
+      "Packing crew",
+      0.5,
+      0.14
+    ],
+    [
+      1035,
+      "Review results, holds and next season’s candidates",
+      "Breeder",
+      1,
+      0.08
+    ]
+  ],
+  "gaps": [
+    [
+      "Identity",
+      "Partial",
+      "Import a named roster and a site. Each plot has a season, block and line. Local names and parentage still need verification.",
+      "Authorized line registry, aliases, family links and stock counts",
+      "Accept only IDs reconciled with the program ledger."
+    ],
+    [
+      "Field records",
+      "Partial",
+      "Manual dated plot import updates the next season. No connection to a program database.",
+      "Approved plot export, actual area, planting dates and crop failures",
+      "Reconcile every plot and correction across two seasons."
+    ],
+    [
+      "Field layout",
+      "Partial",
+      "Plots are assigned by chance within repeated groups. The field is a sketch.",
+      "Surveyed boundaries, usable beds, soil and drainage",
+      "Match the real field map and hold out whole beds."
+    ],
+    [
+      "Calendar",
+      "Partial",
+      "Dated work list, editable crew roles, staff limits and calendar export. No local availability feed.",
+      "Named shifts, weekends, field access, equipment and competing trials",
+      "Replay actual work dates and compare hours and delays."
+    ],
+    [
+      "Breeding pipeline",
+      "Partial",
+      "A separate, illustrative nursery estimate uses published family summaries. It cannot identify compatible local parents or forecast a cultivar release.",
+      "Cross dates, compatibility, nursery losses, multiplication, release and propagation limits",
+      "Reconstruct two cohorts from parent decisions to stock delivery."
+    ],
+    [
+      "Inheritance",
+      "Partial",
+      "Six copies at 30 positions and expected variation among offspring. Chromosome links and parent effects are uncertain.",
+      "Local marker counts, chromosome maps and offspring records",
+      "Test predicted inheritance and relatedness in unseen families."
+    ],
+    [
+      "Weather and water",
+      "Partial",
+      "Daily records from 35 seasons and a seasonal watering limit drive a simple soil water estimate. The airport is a proxy for the farm.",
+      "Field rain, daily highs, soil moisture, drainage and irrigation logs",
+      "Predict moisture and stress periods in a separate year."
+    ],
+    [
+      "Yield and dry matter",
+      "Partial",
+      "Published benchmarks and plot updates support scenarios. Local forecast accuracy is unknown.",
+      "Repeated local yields, checks, root weights and drying methods",
+      "Beat a simple comparison on future farms and years."
+    ],
+    [
+      "Other traits",
+      "Open",
+      "No calibrated color, taste, nutrients, storage disease, pest, flooding, cold or salt forecasts.",
+      "Standardized assays, tasting results, exposure and site-specific loss records",
+      "Check each trait independently across sites and seasons."
+    ],
+    [
+      "Safety",
+      "Open",
+      "Unverified for every plan. No score or import clears a lot for food or release.",
+      "Qualified review of contaminants, sampling, regulatory requirements and laboratory uncertainty",
+      "Independent clearance by the responsible authority."
+    ],
+    [
+      "Costs and constraints",
+      "Partial",
+      "Area, labor, budget, price, water and sorting are included. Expenses are placeholders.",
+      "Actual invoices, buyer grades, storage limits, stock and water rights",
+      "Reconstruct net returns and resource conflicts from farm accounts."
+    ],
+    [
+      "Forecast audit",
+      "Partial",
+      "Save a plan before results and score it later. The local file is editable.",
+      "Independent timestamped copies, true decision logs and later outcomes",
+      "Compare against the program’s existing method before adoption."
+    ],
+    [
+      "Long-run search",
+      "Partial",
+      "Search shortlists, dates and water choices. The 2,400-round study is separate.",
+      "Measured transition rates, family constraints and multi-year budgets",
+      "Verify decisions prospectively without future information."
+    ],
+    [
+      "Mobile planning",
+      "Implemented",
+      "Keyboard support, system colors, local files and printable plans are available.",
+      "User testing with field crews, including language and assistive technology needs",
+      "Check realistic tasks in sunlight and offline."
+    ]
+  ],
+  "bounds": {
+    "site": "name",
+    "year": [
+      2000,
+      2099,
+      1
+    ],
+    "start": [
+      "05-01",
+      "05-15",
+      "06-01"
+    ],
+    "days": [
+      95,
+      115,
+      1
+    ],
+    "water": [
+      0,
+      1,
+      1
+    ],
+    "reps": [
+      2,
+      4,
+      1
+    ],
+    "rain": [
+      0,
+      200,
+      1
+    ],
+    "warming": [
+      -5,
+      8,
+      0.5
+    ],
+    "price": [
+      0,
+      10,
+      0.0001
+    ],
+    "yield": [
+      0,
+      150000,
+      1
+    ],
+    "seed": [
+      1,
+      99999,
+      1
+    ],
+    "objective": [
+      "paid",
+      "low",
+      "net",
+      "dry"
+    ],
+    "area": [
+      10,
+      10000,
+      1
+    ],
+    "land": [
+      40,
+      1000000,
+      1
+    ],
+    "hours": [
+      1,
+      100,
+      1
+    ],
+    "budget": [
+      0,
+      1000000,
+      1
+    ],
+    "wage": [
+      0,
+      500,
+      1
+    ],
+    "fixed": [
+      0,
+      100000,
+      1
+    ],
+    "waterCost": [
+      0,
+      50,
+      0.01
+    ],
+    "minSale": [
+      0,
+      150000,
+      1
+    ],
+    "pass": [
+      0,
+      100,
+      1
+    ],
+    "loss": [
+      0,
+      100,
+      1
+    ],
+    "capacity": [
+      10,
+      200,
+      1
+    ],
+    "response": [
+      0,
+      2,
+      0.1
+    ],
+    "margin": [
+      0,
+      0.8,
+      0.01
+    ],
+    "minVariety": [
+      0,
+      0.5,
+      0.01
+    ],
+    "prior": [
+      1,
+      100,
+      1
+    ],
+    "attempts": [
+      1,
+      500,
+      1
+    ],
+    "nursery": [
+      1,
+      2000,
+      1
+    ],
+    "advance": [
+      1,
+      100,
+      1
+    ],
+    "goalLines": [
+      1,
+      100,
+      1
+    ],
+    "waterBudget": [
+      0,
+      600,
+      1
+    ]
+  },
+  "evidenceNotes": {
+    "histories": "35 airport seasons, each 1/35. Optional rain multiplier and temperature offset applied uniformly.",
+    "region": "North Carolina state yield and price 2017–25 are scale guesses for this trial. All years are used even when reviewing a historical plan.",
+    "genetics": "Simulated cohort 111, nine lines, 30 independent positions, six copies each. Counts on imported lines are used for diversity only.",
+    "water": "Soil and heat response are structural guesses. The endpoint is the Mozambique ratio, normalized to the demo season. Heat loss is capped at 0.25. Above 25% unmet demand the assumed loss rises linearly to total crop loss at 100% unmet demand, before applying the sensitivity multiplier.",
+    "nursery": "Six directed pairings given equal effort, sample one response row per pairing with replacement, 512 trials using seed 8191. Fractional seeds per capsule rounded at random. Survival before selection is assumed perfect. Nursery costs are excluded.",
+    "dates": "All jobs are draft offsets in calendar days. 1000 is harvest day, 1001 the next day. Each row gives offset, task, role, base hours and hours per plot.",
+    "search": "Optimize three of up to eleven candidates, one fixed comparison, rain only and optional automatic watering up to a seasonal cap, three planting dates and 95, 105, 115 days plus the current age. Keep all other constraints fixed. Missing markers preclude a positive diversity floor.",
+    "controls": "The starting year, site, plot order seed, labels, active lines, form ranges, 2–4 repeats and allowable dates are design choices, not observed facts.",
+    "forecast": "Low and high multipliers are one minus and plus margin. Cases are [direction, probability]. Missing observations are dropped. Zero harvest is a failure. Past results are not corrected for weather.",
+    "costs": "One buyer and one price. No fixed costs beyond the user input, no interest, capital purchases, insurance or research value. Include setup separately if needed.",
+    "weights": "The effective sample is 35 historical seasons. Three shared residual cases per year create 105 weighted scenarios, not 105 independent years. Neither weather frequency nor error weights are calibrated.",
+    "defaults": "Practice site, year 2027, May 15, 105 days, rain only, 3 repeats, 100% of historical rainfall, unchanged high temperatures, first three non-check lines, random layout seed 11, maximize accepted weight. The default price and yield round NC historical means to 4 and 0 decimal places."
+  }
+}

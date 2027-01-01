@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 version = Path('VERSION').read_text().strip()
 base = f'https://github.com/bionicles/sweetpotato/blob/v{version}/research/'
 pages = []
-for section, file in [('Farm questions', 'grower-needs'), ('Two groups', 'islands'), ('Long-run simulations', 'long'), ('Simulation results', 'paper'), ('Selection rules', 'exploration'), ('Next experiment', 'next')]:
+for section, file in [('Field planning', 'field'), ('Farm questions', 'grower-needs'), ('Two groups', 'islands'), ('Long-run simulations', 'long'), ('Simulation results', 'paper'), ('Selection rules', 'exploration'), ('Next experiment', 'next')]:
     md = Path(f'research/{file}.md').read_text()
     md = re.sub(r'\]\(([\w.-]+\.md)\)', r']('+base+r'\1)', md)
     for part in re.split(r'(?=^## )', md, flags=re.M):
@@ -34,12 +34,12 @@ td,th{vertical-align:top;padding:2.3mm;border-bottom:1px solid #c3d2c8}
 th{background:#1a504a;color:white;text-align:left;line-height:1.25}
 tr:nth-child(even){background:#eaf3eb}a{color:#00695d;text-decoration:none}
 ul{padding-left:6mm}li{margin-bottom:2mm}
-article:nth-child(6), article:nth-child(7){font-size:10.8pt;line-height:1.36}article:nth-child(6) td,article:nth-child(7) td{padding:1.6mm 2mm}
+article:nth-child(11), article:nth-child(12){font-size:10.8pt;line-height:1.36}article:nth-child(11) td,article:nth-child(12) td{padding:1.6mm 2mm}
 '''
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
     page = browser.new_page(offline=True)
-    page.set_content('<!doctype html><meta charset="utf-8"><title>What makes a sweetpotato worth growing?</title><style>'+style+'</style>'+''.join(pages))
+    page.set_content('<!doctype html><meta charset="utf-8"><title>Sweetpotato trial planner</title><style>'+style+'</style>'+''.join(pages))
     page.emulate_media(media='print')
     gaps = page.evaluate('''[...document.querySelectorAll("article")].map(a=>
        a.querySelector("footer").getBoundingClientRect().top-a.querySelector("main").getBoundingClientRect().bottom)''')
@@ -47,4 +47,4 @@ with sync_playwright() as pw:
     page.pdf(path='reports/research.pdf', print_background=True, prefer_css_page_size=True)
     browser.close()
     Path('docs/research.pdf').write_bytes(Path('reports/research.pdf').read_bytes())
-    assert len(gaps) == 19 and min(gaps) > 12
+    assert len(gaps) == 24 and min(gaps) > 12

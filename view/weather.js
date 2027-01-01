@@ -23,7 +23,7 @@ function terrain(){
  let a=p(x,y,z),b=p(x+.88,y,z),c=p(x+.88,y+.87,z),d=p(x,y+.87,z),e=p(x+.88,y,0),f=p(x+.88,y+.87,0),g=p(x,y+.87,0);
  h+='<g data-id="'+i+'">'+(flat?'':poly([b,e,f,c],color(t,.63))+poly([c,f,g,d],color(t,.85)))+poly([a,b,c,d],color(t,1));
  if(flat)h+=poly([p(x+.1,y+.85),p(x+.77,y+.85),p(x+.77,y+.85-z/480),p(x+.1,y+.85-z/480)],'#174240');
- h+='</g>' 
+ h+='</g>'
  });
  $('angle').disabled=flat;
  $('terrain').innerHTML=h+'<g id="marker" style="pointer-events:none"></g>';
